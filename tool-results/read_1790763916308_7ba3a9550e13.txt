@@ -1,0 +1,2002 @@
+     1→# PERFECT STONES
+     2→
+     3→## PREMIUM GRANITE & NATURAL STONE DIGITAL SHOWROOM
+     4→
+     5→Build a **production-ready, premium, highly visual Next.js website** for:
+     6→
+     7→**PERFECT STONES**
+     8→
+     9→A granite and natural stone supplier/showroom in the Krishnagiri–Shoolagiri region of Tamil Nadu, India.
+    10→
+    11→This must NOT look like a generic granite supplier website.
+    12→
+    13→The website should feel like a **luxury architectural material showroom brought to the web**.
+    14→
+    15→The core creative idea is:
+    16→
+    17→# "STONE THAT MAKES THE SPACE."
+    18→
+    19→The visitor should feel that they are exploring physical stone slabs, textures, colours and architectural applications rather than simply browsing a normal business website.
+    20→
+    21→---
+    22→
+    23→# 1. FINAL WEBSITE ARCHITECTURE
+    24→
+    25→Build exactly these **5 primary pages**:
+    26→
+    27→```text
+    28→/
+    29→ /about
+    30→ /products
+    31→ /gallery
+    32→ /contact
+    33→```
+    34→
+    35→Additionally, create dynamic product pages:
+    36→
+    37→```text
+    38→/products/[slug]
+    39→```
+    40→
+    41→Examples:
+    42→
+    43→```text
+    44→/products/black-galaxy
+    45→/products/absolute-black
+    46→/products/tan-brown
+    47→/products/steel-grey
+    48→/products/white-galaxy
+    49→```
+    50→
+    51→If there are 50 products, the site should automatically generate approximately:
+    52→
+    53→```text
+    54→5 primary pages
+    55→+
+    56→50 dynamic product pages
+    57→```
+    58→
+    59→Do NOT create 50 manually coded pages.
+    60→
+    61→The product pages must be generated from structured product data.
+    62→
+    63→---
+    64→
+    65→# 2. TECHNOLOGY STACK
+    66→
+    67→Use:
+    68→
+    69→* Next.js latest stable version
+    70→* App Router
+    71→* TypeScript
+    72→* Tailwind CSS
+    73→* React
+    74→* GSAP
+    75→* GSAP ScrollTrigger
+    76→* `next/image`
+    77→* `next/font`
+    78→* Web3Forms
+    79→* CSS 3D transforms
+    80→* CSS animations
+    81→* Server Components by default
+    82→
+    83→Use Client Components only where necessary.
+    84→
+    85→Do NOT use:
+    86→
+    87→* WordPress
+    88→* PHP
+    89→* custom backend
+    90→* database
+    91→* CMS
+    92→* Cloudflare R2
+    93→* Firebase
+    94→* Supabase
+    95→* authentication
+    96→* admin dashboard
+    97→* unnecessary APIs
+    98→
+    99→The product catalog should be maintained through structured local TypeScript data.
+   100→
+   101→---
+   102→
+   103→# 3. CORE CREATIVE DIRECTION
+   104→
+   105→Do NOT build a conventional:
+   106→
+   107→```text
+   108→Hero
+   109→↓
+   110→About
+   111→↓
+   112→Cards
+   113→↓
+   114→Services
+   115→↓
+   116→Testimonials
+   117→↓
+   118→Contact
+   119→```
+   120→
+   121→website.
+   122→
+   123→Instead, create a:
+   124→
+   125→# DIGITAL STONE SHOWROOM
+   126→
+   127→The website should combine:
+   128→
+   129→* cinematic stone photography
+   130→* layered parallax
+   131→* 3D transforms
+   132→* scroll-driven storytelling
+   133→* horizontal product movement
+   134→* pinned sections
+   135→* large editorial typography
+   136→* interactive stone textures
+   137→* subtle cursor interaction
+   138→* architectural grids
+   139→* premium whitespace
+   140→* carefully controlled transitions
+   141→
+   142→The website should feel:
+   143→
+   144→* luxurious
+   145→* architectural
+   146→* tactile
+   147→* sophisticated
+   148→* modern
+   149→* premium
+   150→* calm
+   151→* memorable
+   152→
+   153→Avoid:
+   154→
+   155→* generic construction aesthetics
+   156→* excessive dark mode
+   157→* neon colours
+   158→* gaming aesthetics
+   159→* excessive glassmorphism
+   160→* giant gradients
+   161→* excessive rounded cards
+   162→* cheap animations
+   163→* stock-photo-heavy layouts
+   164→* excessive 3D
+   165→* WebGL everywhere
+   166→
+   167→The **stone must remain the hero**.
+   168→
+   169→---
+   170→
+   171→# 4. DESIGN PHILOSOPHY
+   172→
+   173→The website should communicate:
+   174→
+   175→```text
+   176→STONE
+   177→↓
+   178→TEXTURE
+   179→↓
+   180→COLOUR
+   181→↓
+   182→MATERIAL
+   183→↓
+   184→SPACE
+   185→↓
+   186→ARCHITECTURE
+   187→↓
+   188→PROJECT
+   189→```
+   190→
+   191→Motion should support this story.
+   192→
+   193→Do not animate elements simply because animation is possible.
+   194→
+   195→Every major animation should communicate:
+   196→
+   197→* depth
+   198→* material
+   199→* transformation
+   200→* discovery
+   201→* movement through space
+   202→
+   203→---
+   204→
+   205→# 5. VISUAL LANGUAGE
+   206→
+   207→Primary palette:
+   208→
+   209→```text
+   210→Warm Ivory
+   211→Off White
+   212→Charcoal
+   213→Deep Stone Gray
+   214→Warm Bronze
+   215→Muted Sand
+   216→Taupe
+   217→```
+   218→
+   219→Suggested starting palette:
+   220→
+   221→```text
+   222→#F5F1EA
+   223→#FCFBF8
+   224→#1C1C1A
+   225→#6B6862
+   226→#9A7650
+   227→#D8CCBA
+   228→```
+   229→
+   230→These values can be refined during implementation.
+   231→
+   232→Bronze must remain an accent.
+   233→
+   234→Do not make the website brown/orange.
+   235→
+   236→---
+   237→
+   238→# 6. TYPOGRAPHY
+   239→
+   240→Use a modern premium sans-serif:
+   241→
+   242→Preferred:
+   243→
+   244→* Manrope
+   245→* Geist
+   246→* Inter
+   247→
+   248→Optional display typography:
+   249→
+   250→* Cormorant Garamond
+   251→
+   252→Use the display type only for selected editorial moments.
+   253→
+   254→Typography should feel:
+   255→
+   256→* architectural
+   257→* spacious
+   258→* confident
+   259→* premium
+   260→
+   261→Use `next/font`.
+   262→
+   263→Do not load unnecessary external font services.
+   264→
+   265→---
+   266→
+   267→# 7. GLOBAL HEADER
+   268→
+   269→Create a sophisticated sticky header.
+   270→
+   271→Desktop initial state:
+   272→
+   273→Transparent over hero.
+   274→
+   275→As the user scrolls:
+   276→
+   277→* ivory/white background
+   278→* subtle backdrop
+   279→* slight height reduction
+   280→* smooth transition
+   281→
+   282→Navigation:
+   283→
+   284→```text
+   285→Home
+   286→About
+   287→Products
+   288→Gallery
+   289→Contact
+   290→```
+   291→
+   292→Primary CTA:
+   293→
+   294→**Request a Quote**
+   295→
+   296→Mobile:
+   297→
+   298→* compact logo
+   299→* hamburger
+   300→* clean slide/fade menu
+   301→* Request Quote CTA
+   302→
+   303→Header should never feel oversized.
+   304→
+   305→---
+   306→
+   307→# 8. GLOBAL CUSTOM CURSOR
+   308→
+   309→Desktop only.
+   310→
+   311→Create a small premium cursor follower.
+   312→
+   313→Normal:
+   314→
+   315→small circular dot/ring.
+   316→
+   317→Hovering links:
+   318→
+   319→slightly expands.
+   320→
+   321→Hovering stone/product images:
+   322→
+   323→display:
+   324→
+   325→```text
+   326→VIEW STONE
+   327→```
+   328→
+   329→or:
+   330→
+   331→```text
+   332→EXPLORE
+   333→```
+   334→
+   335→Use `requestAnimationFrame`.
+   336→
+   337→Use transform only.
+   338→
+   339→Do not modify layout.
+   340→
+   341→Disable on:
+   342→
+   343→* touch devices
+   344→* reduced-motion preference
+   345→
+   346→Do not replace the normal browser cursor in a way that harms usability.
+   347→
+   348→---
+   349→
+   350→# 9. GLOBAL SCROLL PROGRESS
+   351→
+   352→Add a tiny top progress indicator.
+   353→
+   354→Use:
+   355→
+   356→```css
+   357→transform: scaleX(...)
+   358→```
+   359→
+   360→not width animation.
+   361→
+   362→It should be subtle.
+   363→
+   364→---
+   365→
+   366→# 10. SCROLL ANIMATION ENGINE
+   367→
+   368→Use GSAP + ScrollTrigger for the major scroll-driven experiences.
+   369→
+   370→Use:
+   371→
+   372→* scrub
+   373→* pin
+   374→* horizontal scrolling
+   375→* staggered reveals
+   376→* scale
+   377→* rotation
+   378→* parallax
+   379→* clip-path
+   380→* opacity
+   381→* transform
+   382→
+   383→Do NOT create hundreds of independent ScrollTriggers.
+   384→
+   385→Prefer consolidated timelines.
+   386→
+   387→Do not hijack native scrolling.
+   388→
+   389→Do not make scrolling feel laggy.
+   390→
+   391→Use responsive ScrollTrigger configurations.
+   392→
+   393→For mobile, simplify or disable expensive effects.
+   394→
+   395→Respect:
+   396→
+   397→```text
+   398→prefers-reduced-motion
+   399→```
+   400→
+   401→---
+   402→
+   403→# 11. HOME PAGE
+   404→
+   405→Route:
+   406→
+   407→```text
+   408→/
+   409→```
+   410→
+   411→This is the most visually experimental page.
+   412→
+   413→The Home page should feel like entering a premium stone showroom.
+   414→
+   415→Structure:
+   416→
+   417→```text
+   418→01 Hero
+   419→02 Material Introduction
+   420→03 Scroll-Driven Stone Experience
+   421→04 Texture Interaction
+   422→05 Colour Explorer
+   423→06 Horizontal Collection
+   424→07 Stone → Space
+   425→08 Featured Stones
+   426→09 Why Perfect Stones
+   427→10 Showroom
+   428→11 Final CTA
+   429→```
+   430→
+   431→---
+   432→
+   433→# 12. HOME HERO — CINEMATIC STONE
+   434→
+   435→Create a full-screen hero.
+   436→
+   437→Main visual:
+   438→
+   439→A huge high-resolution granite slab.
+   440→
+   441→Do NOT use a background video.
+   442→
+   443→Use a high-quality still image.
+   444→
+   445→Hero composition:
+   446→
+   447→```text
+   448→PERFECT
+   449→STONES
+   450→
+   451→STONE THAT
+   452→MAKES THE SPACE.
+   453→```
+   454→
+   455→Supporting text:
+   456→
+   457→"Explore carefully selected granite and natural stone for homes, interiors and projects in and around Krishnagiri."
+   458→
+   459→Primary CTA:
+   460→
+   461→**Explore Collection**
+   462→
+   463→Secondary CTA:
+   464→
+   465→**Visit Showroom**
+   466→
+   467→Location:
+   468→
+   469→**Krishnagiri • Shoolagiri • Tamil Nadu**
+   470→
+   471→---
+   472→
+   473→# 13. HERO MOTION
+   474→
+   475→On page load:
+   476→
+   477→* slab subtly scales from 1.04 → 1
+   478→* text enters with stagger
+   479→* thin architectural line draws in
+   480→* small navigation indicators appear
+   481→
+   482→On scroll:
+   483→
+   484→* slab moves slightly
+   485→* typography moves at a different speed
+   486→* image depth increases
+   487→* secondary information appears
+   488→
+   489→Do not overdo this.
+   490→
+   491→The hero should remain fast.
+   492→
+   493→---
+   494→
+   495→# 14. SIGNATURE SCROLL EXPERIENCE
+   496→
+   497→Create the website's signature section.
+   498→
+   499→Heading:
+   500→
+   501→# SEE THE STONE DIFFERENTLY.
+   502→
+   503→Pin a large stone slab while the visitor scrolls.
+   504→
+   505→As scroll progress increases:
+   506→
+   507→```text
+   508→0%
+   509→STONE
+   510→```
+   511→
+   512→↓
+   513→
+   514→```text
+   515→25%
+   516→TEXTURE
+   517→```
+   518→
+   519→↓
+   520→
+   521→```text
+   522→50%
+   523→COLOUR
+   524→```
+   525→
+   526→↓
+   527→
+   528→```text
+   529→75%
+   530→MATERIAL
+   531→```
+   532→
+   533→↓
+   534→
+   535→```text
+   536→100%
+   537→SPACE
+   538→```
+   539→
+   540→The slab should:
+   541→
+   542→* rotate slightly
+   543→* move across the viewport
+   544→* scale subtly
+   545→* reveal different visual layers
+   546→
+   547→Text should move independently using parallax.
+   548→
+   549→This must feel like a physical slab moving through space.
+   550→
+   551→Do not create a fake 3D model unless necessary.
+   552→
+   553→Use CSS 3D transforms and high-quality imagery first.
+   554→
+   555→---
+   556→
+   557→# 15. LAYERED PARALLAX
+   558→
+   559→Create depth using layers:
+   560→
+   561→```text
+   562→Layer 1 — background
+   563→Layer 2 — architectural lines
+   564→Layer 3 — stone texture
+   565→Layer 4 — main slab
+   566→Layer 5 — typography
+   567→Layer 6 — CTA
+   568→```
+   569→
+   570→Each layer should move at a slightly different rate.
+   571→
+   572→Use transform only.
+   573→
+   574→Do not animate layout properties continuously.
+   575→
+   576→---
+   577→
+   578→# 16. STONE TEXTURE INTERACTION
+   579→
+   580→Create a large stone image section.
+   581→
+   582→Desktop cursor interaction:
+   583→
+   584→A subtle circular lens follows the cursor.
+   585→
+   586→Inside the lens:
+   587→
+   588→higher-detail texture/image.
+   589→
+   590→Outside:
+   591→
+   592→normal product view.
+   593→
+   594→Purpose:
+   595→
+   596→Make granite feel tactile.
+   597→
+   598→The user should be able to visually inspect:
+   599→
+   600→* veins
+   601→* mineral patterns
+   602→* texture
+   603→* polish
+   604→* colour variation
+   605→
+   606→Do not artificially change the stone's colour.
+   607→
+   608→On mobile:
+   609→
+   610→replace with tap-to-zoom/fullscreen interaction.
+   611→
+   612→---
+   613→
+   614→# 17. COLOUR EXPLORER
+   615→
+   616→Create an immersive colour exploration section.
+   617→
+   618→Title:
+   619→
+   620→# FIND YOUR TONE.
+   621→
+   622→Instead of boring filter buttons, create large visual stone panels.
+   623→
+   624→Categories:
+   625→
+   626→```text
+   627→BLACK
+   628→WHITE
+   629→GREY
+   630→BROWN
+   631→RED
+   632→GREEN
+   633→BLUE
+   634→PINK
+   635→```
+   636→
+   637→Hover:
+   638→
+   639→* slab expands
+   640→* image zooms
+   641→* name appears
+   642→* background changes subtly
+   643→
+   644→Click:
+   645→
+   646→navigate/filter to matching products.
+   647→
+   648→Only show colour categories that have actual products.
+   649→
+   650→---
+   651→
+   652→# 18. HORIZONTAL STONE COLLECTION
+   653→
+   654→Create a pinned horizontal-scroll experience.
+   655→
+   656→Title:
+   657→
+   658→# THE COLLECTION
+   659→
+   660→As the visitor scrolls vertically, large product slabs move horizontally.
+   661→
+   662→Example:
+   663→
+   664→```text
+   665→BLACK GALAXY
+   666→       →
+   667→ABSOLUTE BLACK
+   668→       →
+   669→TAN BROWN
+   670→       →
+   671→STEEL GREY
+   672→       →
+   673→WHITE GALAXY
+   674→```
+   675→
+   676→Each product should occupy significant visual space.
+   677→
+   678→Hover:
+   679→
+   680→* subtle zoom
+   681→* product name
+   682→* colour
+   683→* finish
+   684→* "VIEW STONE →"
+   685→
+   686→Click:
+   687→
+   688→navigate to:
+   689→
+   690→```text
+   691→/products/[slug]
+   692→```
+   693→
+   694→Do not load all high-resolution gallery images.
+   695→
+   696→Only load the images needed for this section.
+   697→
+   698→---
+   699→
+   700→# 19. STONE → SPACE SECTION
+   701→
+   702→Create a visual storytelling section.
+   703→
+   704→Heading:
+   705→
+   706→# FROM STONE TO SPACE.
+   707→
+   708→Use scroll-driven transitions:
+   709→
+   710→```text
+   711→STONE
+   712→↓
+   713→KITCHEN
+   714→↓
+   715→STAIRCASE
+   716→↓
+   717→FLOOR
+   718→↓
+   719→WALL
+   720→↓
+   721→ARCHITECTURAL SPACE
+   722→```
+   723→
+   724→The stone image should transition into real application imagery where available.
+   725→
+   726→Do not fabricate project imagery.
+   727→
+   728→If genuine project images are unavailable, create the section using product/application visuals without falsely presenting them as Perfect Stones projects.
+   729→
+   730→---
+   731→
+   732→# 20. FEATURED PRODUCTS
+   733→
+   734→After the immersive sections, show a clean product selection.
+   735→
+   736→Title:
+   737→
+   738→# SELECTED STONES
+   739→
+   740→Show 6–8 products.
+   741→
+   742→Each card:
+   743→
+   744→* premium image
+   745→* product name
+   746→* colour
+   747→* finish
+   748→* short description
+   749→* arrow
+   750→
+   751→Hover:
+   752→
+   753→* image zoom 1.02–1.04
+   754→* card movement
+   755→* arrow movement
+   756→* subtle bronze accent
+   757→
+   758→CTA:
+   759→
+   760→**Explore All Stones**
+   761→
+   762→---
+   763→
+   764→# 21. WHY PERFECT STONES
+   765→
+   766→Do not make generic icon cards.
+   767→
+   768→Create an editorial layout.
+   769→
+   770→Heading:
+   771→
+   772→# WHY PERFECT STONES
+   773→
+   774→Use 5–6 factual points:
+   775→
+   776→* Wide Selection
+   777→* See Before You Decide
+   778→* Project-Fit Guidance
+   779→* Careful Handling
+   780→* Local Access
+   781→* Straightforward Enquiry
+   782→
+   783→Use oversized numbers or typography.
+   784→
+   785→Example:
+   786→
+   787→```text
+   788→01
+   789→SELECTION
+   790→
+   791→02
+   792→INSPECTION
+   793→
+   794→03
+   795→GUIDANCE
+   796→
+   797→04
+   798→HANDLING
+   799→
+   800→05
+   801→ACCESS
+   802→
+   803→06
+   804→ENQUIRY
+   805→```
+   806→
+   807→Animate each item into view.
+   808→
+   809→Do not invent statistics.
+   810→
+   811→---
+   812→
+   813→# 22. SHOWROOM SECTION
+   814→
+   815→Create:
+   816→
+   817→# SEE THE STONE. FEEL THE DIFFERENCE.
+   818→
+   819→Use real showroom photography if supplied.
+   820→
+   821→Add:
+   822→
+   823→* location
+   824→* showroom description
+   825→* visit CTA
+   826→* directions CTA
+   827→
+   828→Use an external Google Maps/directions link rather than a heavy map iframe where possible.
+   829→
+   830→Add subtle parallax.
+   831→
+   832→---
+   833→
+   834→# 23. HOME FINAL CTA
+   835→
+   836→Create a dramatic but minimal final section.
+   837→
+   838→Headline:
+   839→
+   840→# FIND THE STONE FOR YOUR SPACE.
+   841→
+   842→Supporting text:
+   843→
+   844→"Explore the collection or speak with Perfect Stones about your project."
+   845→
+   846→Buttons:
+   847→
+   848→**Explore Collection**
+   849→
+   850→**Request a Quote**
+   851→
+   852→Use a large stone texture in the background.
+   853→
+   854→---
+   855→
+   856→# 24. ABOUT PAGE
+   857→
+   858→Route:
+   859→
+   860→```text
+   861→/about
+   862→```
+   863→
+   864→The About page should feel editorial and architectural.
+   865→
+   866→Structure:
+   867→
+   868→```text
+   869→Hero
+   870→↓
+   871→Who We Are
+   872→↓
+   873→Our Approach
+   874→↓
+   875→Stone Selection
+   876→↓
+   877→Values
+   878→↓
+   879→Location
+   880→↓
+   881→Showroom
+   882→↓
+   883→CTA
+   884→```
+   885→
+   886→Hero:
+   887→
+   888→# THE PEOPLE BEHIND THE STONE.
+   889→
+   890→Use a large photographic composition.
+   891→
+   892→Add subtle parallax.
+   893→
+   894→---
+   895→
+   896→# 25. ABOUT STORY
+   897→
+   898→Explain:
+   899→
+   900→* what Perfect Stones does
+   901→* what type of stone is offered
+   902→* local presence
+   903→* approach to product selection
+   904→* customer experience
+   905→
+   906→Do not invent:
+   907→
+   908→* founding year
+   909→* employee count
+   910→* number of customers
+   911→* awards
+   912→* certifications
+   913→* exports
+   914→* factories
+   915→* mines
+   916→
+   917→unless verified.
+   918→
+   919→---
+   920→
+   921→# 26. ABOUT TIMELINE
+   922→
+   923→If verified historical milestones are available, create:
+   924→
+   925→```text
+   926→DISCOVER
+   927→↓
+   928→GROW
+   929→↓
+   930→SELECT
+   931→↓
+   932→SERVE
+   933→↓
+   934→TODAY
+   935→```
+   936→
+   937→If dates are unavailable, do not fabricate dates.
+   938→
+   939→Use a process timeline instead.
+   940→
+   941→---
+   942→
+   943→# 27. PRODUCTS PAGE
+   944→
+   945→Route:
+   946→
+   947→```text
+   948→/products
+   949→```
+   950→
+   951→This is the complete stone catalogue.
+   952→
+   953→Hero:
+   954→
+   955→# THE COLLECTION
+   956→
+   957→Subheading:
+   958→
+   959→"Explore granite and natural stone by colour, finish and application."
+   960→
+   961→Then:
+   962→
+   963→* search
+   964→* colour filters
+   965→* optional finish filters
+   966→* optional application filters
+   967→
+   968→---
+   969→
+   970→# 28. PRODUCT SEARCH
+   971→
+   972→Create:
+   973→
+   974→```text
+   975→Search stones...
+   976→```
+   977→
+   978→Search fields:
+   979→
+   980→* product name
+   981→* colour
+   982→* finish
+   983→* application
+   984→* SKU if available
+   985→
+   986→Client-side filtering.
+   987→
+   988→No database required.
+   989→
+   990→---
+   991→
+   992→# 29. PRODUCT FILTERS
+   993→
+   994→Primary:
+   995→
+   996→```text
+   997→ALL
+   998→BLACK
+   999→WHITE
+  1000→GREY
+  1001→BROWN
+  1002→RED
+  1003→GREEN
+  1004→BLUE
+  1005→PINK
+  1006→```
+  1007→
+  1008→Additional filters only when product data actually exists:
+  1009→
+  1010→```text
+  1011→FINISH
+  1012→APPLICATION
+  1013→ORIGIN
+  1014→AVAILABILITY
+  1015→```
+  1016→
+  1017→Filters should animate smoothly.
+  1018→
+  1019→Mobile:
+  1020→
+  1021→Use a filter drawer.
+  1022→
+  1023→---
+  1024→
+  1025→# 30. PRODUCT GRID
+  1026→
+  1027→Desktop:
+  1028→
+  1029→3-column grid.
+  1030→
+  1031→Large desktop:
+  1032→
+  1033→3–4 columns.
+  1034→
+  1035→Tablet:
+  1036→
+  1037→2 columns.
+  1038→
+  1039→Mobile:
+  1040→
+  1041→1 column.
+  1042→
+  1043→Every card must use `next/image`.
+  1044→
+  1045→Use:
+  1046→
+  1047→* responsive sizes
+  1048→* lazy loading
+  1049→* explicit aspect ratio
+  1050→* no layout shift
+  1051→
+  1052→Do not render huge images unnecessarily.
+  1053→
+  1054→---
+  1055→
+  1056→# 31. PRODUCT DATA
+  1057→
+  1058→Create:
+  1059→
+  1060→```text
+  1061→/data/products.ts
+  1062→```
+  1063→
+  1064→Use a typed interface:
+  1065→
+  1066→```ts
+  1067→export interface Product {
+  1068→  id: string;
+  1069→  name: string;
+  1070→  slug: string;
+  1071→  category: string;
+  1072→  colour: string;
+  1073→  finish?: string;
+  1074→  origin?: string;
+  1075→  thickness?: string[];
+  1076→  applications?: string[];
+  1077→  description: string;
+  1078→  images: string[];
+  1079→  featured?: boolean;
+  1080→  popular?: boolean;
+  1081→  availability?: "available" | "limited" | "enquire";
+  1082→  sku?: string;
+  1083→}
+  1084→```
+  1085→
+  1086→Allow optional fields.
+  1087→
+  1088→Do not display empty fields.
+  1089→
+  1090→---
+  1091→
+  1092→# 32. SUPPORT 50+ PRODUCTS
+  1093→
+  1094→The architecture must support:
+  1095→
+  1096→```text
+  1097→50
+  1098→75
+  1099→100+
+  1100→```
+  1101→
+  1102→products.
+  1103→
+  1104→Adding a product should require:
+  1105→
+  1106→1. Add images.
+  1107→2. Add one object to `products.ts`.
+  1108→
+  1109→Nothing else.
+  1110→
+  1111→No page component should need modification.
+  1112→
+  1113→---
+  1114→
+  1115→# 33. PRODUCT IMAGE STRUCTURE
+  1116→
+  1117→Use:
+  1118→
+  1119→```text
+  1120→/public/images/products/
+  1121→```
+  1122→
+  1123→Example:
+  1124→
+  1125→```text
+  1126→/products/
+  1127→  black-galaxy/
+  1128→    hero.jpg
+  1129→    01.jpg
+  1130→    02.jpg
+  1131→    03.jpg
+  1132→
+  1133→  absolute-black/
+  1134→    hero.jpg
+  1135→    01.jpg
+  1136→    02.jpg
+  1137→
+  1138→  tan-brown/
+  1139→    hero.jpg
+  1140→    01.jpg
+  1141→    02.jpg
+  1142→```
+  1143→
+  1144→Source images may be high-resolution JPEG/PNG.
+  1145→
+  1146→Do not force manual responsive image creation.
+  1147→
+  1148→Use `next/image`.
+  1149→
+  1150→Next.js should optimize delivery.
+  1151→
+  1152→---
+  1153→
+  1154→# 34. IMAGE OPTIMIZATION
+  1155→
+  1156→Use:
+  1157→
+  1158→```tsx
+  1159→import Image from "next/image";
+  1160→```
+  1161→
+  1162→for product and content imagery.
+  1163→
+  1164→Configure modern image formats appropriately.
+  1165→
+  1166→Use high-quality source images.
+  1167→
+  1168→Preserve:
+  1169→
+  1170→* granite colour
+  1171→* veins
+  1172→* texture
+  1173→* grain
+  1174→* polish
+  1175→* natural variation
+  1176→
+  1177→Do not aggressively compress visually important product imagery.
+  1178→
+  1179→Do not preload every product image.
+  1180→
+  1181→Only the true LCP/hero image should receive priority treatment.
+  1182→
+  1183→Use:
+  1184→
+  1185→* lazy loading
+  1186→* responsive sizing
+  1187→* correct `sizes`
+  1188→* explicit width/height or aspect ratio
+  1189→* optimized delivery
+  1190→
+  1191→---
+  1192→
+  1193→# 35. GALLERY PAGE
+  1194→
+  1195→Route:
+  1196→
+  1197→```text
+  1198→/gallery
+  1199→```
+  1200→
+  1201→This must NOT duplicate the Products page.
+  1202→
+  1203→Products answer:
+  1204→
+  1205→**What stones do you sell?**
+  1206→
+  1207→Gallery answers:
+  1208→
+  1209→**What can these materials look like in spaces?**
+  1210→
+  1211→Hero:
+  1212→
+  1213→# STONE IN SPACE.
+  1214→
+  1215→Create an editorial masonry/asymmetric gallery.
+  1216→
+  1217→Categories:
+  1218→
+  1219→```text
+  1220→ALL
+  1221→KITCHEN
+  1222→STAIRCASE
+  1223→FLOOR
+  1224→WALL
+  1225→COMMERCIAL
+  1226→SHOWROOM
+  1227→```
+  1228→
+  1229→Only use real project/showroom imagery when making claims about Perfect Stones projects.
+  1230→
+  1231→---
+  1232→
+  1233→# 36. GALLERY INTERACTION
+  1234→
+  1235→Create:
+  1236→
+  1237→* masonry/asymmetric grid
+  1238→* image reveal animations
+  1239→* parallax
+  1240→* fullscreen viewer
+  1241→* keyboard navigation
+  1242→* mobile swipe
+  1243→* subtle hover zoom
+  1244→
+  1245→Clicking an image opens a premium lightbox.
+  1246→
+  1247→Do not use a heavy gallery library unless necessary.
+  1248→
+  1249→---
+  1250→
+  1251→# 37. CONTACT PAGE
+  1252→
+  1253→Route:
+  1254→
+  1255→```text
+  1256→/contact
+  1257→```
+  1258→
+  1259→Hero:
+  1260→
+  1261→# LET'S FIND YOUR STONE.
+  1262→
+  1263→Create two-column desktop layout:
+  1264→
+  1265→Left:
+  1266→
+  1267→* address
+  1268→* phone
+  1269→* WhatsApp
+  1270→* email
+  1271→* showroom information
+  1272→
+  1273→Right:
+  1274→
+  1275→* enquiry form
+  1276→
+  1277→Mobile:
+  1278→
+  1279→single column.
+  1280→
+  1281→---
+  1282→
+  1283→# 38. CONTACT FORM
+  1284→
+  1285→Fields:
+  1286→
+  1287→```text
+  1288→Name *
+  1289→Phone *
+  1290→Email
+  1291→Product
+  1292→Quantity / Requirement
+  1293→Application
+  1294→Location
+  1295→Message
+  1296→```
+  1297→
+  1298→Make Product optional.
+  1299→
+  1300→If linked from a product page, prefill it.
+  1301→
+  1302→---
+  1303→
+  1304→# 39. WEB3FORMS
+  1305→
+  1306→Use:
+  1307→
+  1308→```text
+  1309→https://api.web3forms.com/submit
+  1310→```
+  1311→
+  1312→Use environment variable:
+  1313→
+  1314→```text
+  1315→NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
+  1316→```
+  1317→
+  1318→Implement:
+  1319→
+  1320→* fetch
+  1321→* FormData
+  1322→* validation
+  1323→* honeypot
+  1324→* loading state
+  1325→* disabled submit
+  1326→* duplicate prevention
+  1327→* success state
+  1328→* error state
+  1329→
+  1330→Only show success after confirmed API response.
+  1331→
+  1332→---
+  1333→
+  1334→# 40. SUCCESS EXPERIENCE
+  1335→
+  1336→After confirmed submission:
+  1337→
+  1338→Display:
+  1339→
+  1340→# THANK YOU.
+  1341→
+  1342→"Your stone enquiry has been received. We'll get back to you shortly."
+  1343→
+  1344→Then show a tiny premium celebration:
+  1345→
+  1346→* paper/confetti particles
+  1347→* 1–2 seconds
+  1348→* subtle
+  1349→* elegant
+  1350→* no giant balloons
+  1351→* no heavy canvas animation
+  1352→
+  1353→Disable/reduce animation for reduced-motion users.
+  1354→
+  1355→---
+  1356→
+  1357→# 41. WHATSAPP
+  1358→
+  1359→Create WhatsApp CTA.
+  1360→
+  1361→Do not invent the number.
+  1362→
+  1363→Use a central configuration variable.
+  1364→
+  1365→Prefilled message:
+  1366→
+  1367→```text
+  1368→Hello Perfect Stones,
+  1369→
+  1370→I am interested in [PRODUCT NAME].
+  1371→
+  1372→I would like to know about availability and pricing.
+  1373→```
+  1374→
+  1375→---
+  1376→
+  1377→# 42. DYNAMIC PRODUCT PAGES
+  1378→
+  1379→Route:
+  1380→
+  1381→```text
+  1382→/products/[slug]
+  1383→```
+  1384→
+  1385→Generate pages from:
+  1386→
+  1387→```text
+  1388→/data/products.ts
+  1389→```
+  1390→
+  1391→Use:
+  1392→
+  1393→```text
+  1394→generateStaticParams()
+  1395→```
+  1396→
+  1397→where appropriate.
+  1398→
+  1399→Every product must have:
+  1400→
+  1401→* unique URL
+  1402→* unique title
+  1403→* unique metadata
+  1404→* unique description
+  1405→* unique H1
+  1406→* unique gallery
+  1407→* structured data
+  1408→
+  1409→---
+  1410→
+  1411→# 43. PRODUCT PAGE DESIGN
+  1412→
+  1413→Do NOT make the product page a boring ecommerce template.
+  1414→
+  1415→Use a premium material presentation.
+  1416→
+  1417→Hero:
+  1418→
+  1419→Large full-screen or near-full-screen stone image.
+  1420→
+  1421→Overlay:
+  1422→
+  1423→```text
+  1424→BLACK GALAXY
+  1425→
+  1426→GRANITE
+  1427→
+  1428→Explore the character
+  1429→of this stone.
+  1430→```
+  1431→
+  1432→CTA:
+  1433→
+  1434→**Request a Quote**
+  1435→
+  1436→Secondary:
+  1437→
+  1438→**WhatsApp**
+  1439→
+  1440→---
+  1441→
+  1442→# 44. PRODUCT PAGE SCROLL STORY
+  1443→
+  1444→Create:
+  1445→
+  1446→```text
+  1447→01 MATERIAL
+  1448→02 TEXTURE
+  1449→03 CHARACTER
+  1450→04 APPLICATION
+  1451→05 SPECIFICATION
+  1452→06 ENQUIRE
+  1453→```
+  1454→
+  1455→As the user scrolls:
+  1456→
+  1457→* main image remains partially pinned
+  1458→* information changes
+  1459→* background moves
+  1460→* texture appears
+  1461→* specifications reveal
+  1462→* applications enter
+  1463→
+  1464→Use ScrollTrigger.
+  1465→
+  1466→Keep it smooth and performant.
+  1467→
+  1468→---
+  1469→
+  1470→# 45. PRODUCT IMAGE GALLERY
+  1471→
+  1472→Product detail page:
+  1473→
+  1474→Large hero image.
+  1475→
+  1476→Thumbnail strip.
+  1477→
+  1478→Features:
+  1479→
+  1480→* fullscreen
+  1481→* swipe
+  1482→* keyboard navigation
+  1483→* thumbnail navigation
+  1484→* zoom
+  1485→* accessible controls
+  1486→
+  1487→Only load secondary images when needed.
+  1488→
+  1489→---
+  1490→
+  1491→# 46. PRODUCT TEXTURE ZOOM
+  1492→
+  1493→Allow users to inspect the stone.
+  1494→
+  1495→Desktop:
+  1496→
+  1497→* hover magnification
+  1498→* cursor lens
+  1499→
+  1500→Mobile:
+  1501→
+  1502→* tap image
+  1503→* fullscreen zoom
+  1504→
+  1505→The goal is to make the stone feel tangible.
+  1506→
+  1507→---
+  1508→
+  1509→# 47. PRODUCT SPECIFICATIONS
+  1510→
+  1511→Use a clean editorial specification layout:
+  1512→
+  1513→```text
+  1514→COLOUR
+  1515→Black
+  1516→
+  1517→FINISH
+  1518→Polished
+  1519→
+  1520→ORIGIN
+  1521→...
+  1522→
+  1523→THICKNESS
+  1524→...
+  1525→
+  1526→APPLICATIONS
+  1527→...
+  1528→```
+  1529→
+  1530→Only show verified fields.
+  1531→
+  1532→Do not invent values.
+  1533→
+  1534→---
+  1535→
+  1536→# 48. PRODUCT APPLICATIONS
+  1537→
+  1538→Display only applicable uses.
+  1539→
+  1540→Examples:
+  1541→
+  1542→* Kitchen
+  1543→* Flooring
+  1544→* Staircase
+  1545→* Wall Cladding
+  1546→* Vanity
+  1547→* Commercial Interiors
+  1548→* Exterior
+  1549→
+  1550→Do not claim suitability without verified information.
+  1551→
+  1552→---
+  1553→
+  1554→# 49. PRODUCT STRUCTURED DATA
+  1555→
+  1556→Generate JSON-LD on individual product pages.
+  1557→
+  1558→Use:
+  1559→
+  1560→```text
+  1561→Product
+  1562→BreadcrumbList
+  1563→```
+  1564→
+  1565→Add only factual properties.
+  1566→
+  1567→Never fabricate:
+  1568→
+  1569→* price
+  1570→* ratings
+  1571→* reviews
+  1572→* availability
+  1573→* offers
+  1574→* SKU
+  1575→* brand
+  1576→* origin
+  1577→
+  1578→If those fields are unavailable, omit them.
+  1579→
+  1580→---
+  1581→
+  1582→# 50. RELATED PRODUCTS
+  1583→
+  1584→At the bottom:
+  1585→
+  1586→# YOU MAY ALSO LIKE
+  1587→
+  1588→Show 3–4 related stones.
+  1589→
+  1590→Match based on:
+  1591→
+  1592→* colour
+  1593→* finish
+  1594→* application
+  1595→* category
+  1596→
+  1597→Do not randomly choose products.
+  1598→
+  1599→---
+  1600→
+  1601→# 51. PRODUCT FINAL CTA
+  1602→
+  1603→Create:
+  1604→
+  1605→# LIKE THIS STONE?
+  1606→
+  1607→Supporting:
+  1608→
+  1609→"Ask us about availability, pricing and project requirements."
+  1610→
+  1611→Buttons:
+  1612→
+  1613→**Request a Quote**
+  1614→
+  1615→**WhatsApp**
+  1616→
+  1617→**Explore More Stones**
+  1618→
+  1619→---
+  1620→
+  1621→# 52. PRODUCT COMPARISON
+  1622→
+  1623→Allow comparison of up to 3 stones.
+  1624→
+  1625→Comparison fields:
+  1626→
+  1627→* colour
+  1628→* finish
+  1629→* origin
+  1630→* thickness
+  1631→* applications
+  1632→* availability
+  1633→
+  1634→Do not show price unless verified.
+  1635→
+  1636→Use a drawer/modal.
+  1637→
+  1638→---
+  1639→
+  1640→# 53. FIND YOUR STONE
+  1641→
+  1642→Create a client-side product discovery tool.
+  1643→
+  1644→Title:
+  1645→
+  1646→# FIND YOUR STONE.
+  1647→
+  1648→Questions:
+  1649→
+  1650→1. Application
+  1651→2. Colour
+  1652→3. Style
+  1653→4. Preference
+  1654→
+  1655→Then output:
+  1656→
+  1657→# YOUR SHORTLIST
+  1658→
+  1659→Show 3 matching stones.
+  1660→
+  1661→This is NOT an AI recommendation.
+  1662→
+  1663→It is deterministic filtering using product metadata.
+  1664→
+  1665→---
+  1666→
+  1667→# 54. ABOUT / PRODUCT / GALLERY VISUAL DIFFERENTIATION
+  1668→
+  1669→Each page should have its own visual personality.
+  1670→
+  1671→Home:
+  1672→
+  1673→**immersive / cinematic**
+  1674→
+  1675→About:
+  1676→
+  1677→**editorial / architectural**
+  1678→
+  1679→Products:
+  1680→
+  1681→**digital showroom / discovery**
+  1682→
+  1683→Gallery:
+  1684→
+  1685→**visual / artistic**
+  1686→
+  1687→Contact:
+  1688→
+  1689→**minimal / conversion-focused**
+  1690→
+  1691→Product detail:
+  1692→
+  1693→**material-focused / immersive**
+  1694→
+  1695→Do not make all pages look like the same template with different text.
+  1696→
+  1697→---
+  1698→
+  1699→# 55. PARALLAX SYSTEM
+  1700→
+  1701→Use several levels.
+  1702→
+  1703→### Level 1
+  1704→
+  1705→Simple image parallax.
+  1706→
+  1707→### Level 2
+  1708→
+  1709→Text and image moving at different speeds.
+  1710→
+  1711→### Level 3
+  1712→
+  1713→Layered architectural composition.
+  1714→
+  1715→### Level 4
+  1716→
+  1717→Pinned stone sequence.
+  1718→
+  1719→### Level 5
+  1720→
+  1721→Horizontal scroll sequence.
+  1722→
+  1723→Use the higher levels only in selected sections.
+  1724→
+  1725→Do not make the entire website continuously moving.
+  1726→
+  1727→---
+  1728→
+  1729→# 56. 3D EFFECTS
+  1730→
+  1731→Use CSS 3D transforms wherever possible.
+  1732→
+  1733→Examples:
+  1734→
+  1735→```text
+  1736→perspective
+  1737→rotateX
+  1738→rotateY
+  1739→translateZ
+  1740→scale
+  1741→```
+  1742→
+  1743→Potential effects:
+  1744→
+  1745→* slab tilt
+  1746→* card depth
+  1747→* perspective hover
+  1748→* layered image movement
+  1749→* floating architectural elements
+  1750→
+  1751→Do NOT automatically add Three.js.
+  1752→
+  1753→---
+  1754→
+  1755→# 57. OPTIONAL THREE.JS
+  1756→
+  1757→Three.js / React Three Fiber may be used only if a genuinely valuable 3D interaction cannot be achieved with CSS/GSAP.
+  1758→
+  1759→If used:
+  1760→
+  1761→* limit to 1–2 sections
+  1762→* lazy-load it
+  1763→* never use it for the entire website
+  1764→* provide static fallback
+  1765→* disable/reduce on low-powered/mobile devices
+  1766→* respect reduced motion
+  1767→
+  1768→Performance comes before spectacle.
+  1769→
+  1770→---
+  1771→
+  1772→# 58. MICROINTERACTIONS
+  1773→
+  1774→Buttons:
+  1775→
+  1776→* arrow movement
+  1777→* subtle hover background
+  1778→* slight lift
+  1779→
+  1780→Cards:
+  1781→
+  1782→* tiny lift
+  1783→* image scale
+  1784→* border/accent transition
+  1785→
+  1786→Links:
+  1787→
+  1788→* animated underline
+  1789→
+  1790→Navigation:
+  1791→
+  1792→* smooth indicator
+  1793→
+  1794→Keep everything restrained.
+  1795→
+  1796→---
+  1797→
+  1798→# 59. RESPONSIVE BEHAVIOUR
+  1799→
+  1800→Desktop:
+  1801→
+  1802→Full immersive animations.
+  1803→
+  1804→Tablet:
+  1805→
+  1806→Reduced animation complexity.
+  1807→
+  1808→Mobile:
+  1809→
+  1810→Prioritize:
+  1811→
+  1812→* readability
+  1813→* navigation
+  1814→* product images
+  1815→* touch interaction
+  1816→* speed
+  1817→
+  1818→Replace complex desktop interactions with mobile-friendly alternatives.
+  1819→
+  1820→Examples:
+  1821→
+  1822→Desktop cursor lens → mobile tap-to-zoom.
+  1823→
+  1824→Desktop horizontal pinned section → simplified horizontal swipe/list.
+  1825→
+  1826→Desktop parallax → reduced parallax.
+  1827→
+  1828→Desktop 3D → static/high-quality image.
+  1829→
+  1830→---
+  1831→
+  1832→# 60. MOBILE BOTTOM ACTION BAR
+  1833→
+  1834→On mobile, optionally create:
+  1835→
+  1836→```text
+  1837→CALL
+  1838→WHATSAPP
+  1839→QUOTE
+  1840→```
+  1841→
+  1842→fixed at bottom.
+  1843→
+  1844→It must not cover content.
+  1845→
+  1846→Use safe-area padding.
+  1847→
+  1848→---
+  1849→
+  1850→# 61. ACCESSIBILITY
+  1851→
+  1852→Implement:
+  1853→
+  1854→* semantic HTML
+  1855→* correct heading hierarchy
+  1856→* keyboard navigation
+  1857→* visible focus states
+  1858→* accessible buttons
+  1859→* accessible dialogs
+  1860→* form labels
+  1861→* alt text
+  1862→* sufficient colour contrast
+  1863→* reduced motion
+  1864→* touch-friendly controls
+  1865→
+  1866→Do not rely on animation to communicate information.
+  1867→
+  1868→---
+  1869→
+  1870→# 62. SEO
+  1871→
+  1872→Every primary page needs:
+  1873→
+  1874→* unique title
+  1875→* meta description
+  1876→* canonical
+  1877→* OpenGraph
+  1878→* social metadata
+  1879→
+  1880→Pages:
+  1881→
+  1882→```text
+  1883→/
+  1884→ /about
+  1885→ /products
+  1886→ /gallery
+  1887→ /contact
+  1888→```
+  1889→
+  1890→Every product page:
+  1891→
+  1892→```text
+  1893→/products/[slug]
+  1894→```
+  1895→
+  1896→must have unique metadata generated from product data.
+  1897→
+  1898→---
+  1899→
+  1900→# 63. SEO PRODUCT URLS
+  1901→
+  1902→Use clean URLs:
+  1903→
+  1904→```text
+  1905→/products/black-galaxy
+  1906→/products/absolute-black
+  1907→/products/tan-brown
+  1908→```
+  1909→
+  1910→Avoid:
+  1911→
+  1912→```text
+  1913→/product?id=123
+  1914→```
+  1915→
+  1916→Use human-readable slugs.
+  1917→
+  1918→---
+  1919→
+  1920→# 64. SITEMAP
+  1921→
+  1922→Create:
+  1923→
+  1924→```text
+  1925→/app/sitemap.ts
+  1926→```
+  1927→
+  1928→Include:
+  1929→
+  1930→* Home
+  1931→* About
+  1932→* Products
+  1933→* Gallery
+  1934→* Contact
+  1935→* every product detail page
+  1936→
+  1937→Product URLs should automatically appear in the sitemap.
+  1938→
+  1939→---
+  1940→
+  1941→# 65. ROBOTS
+  1942→
+  1943→Create:
+  1944→
+  1945→```text
+  1946→/app/robots.ts
+  1947→```
+  1948→
+  1949→Allow search engine crawling of:
+  1950→
+  1951→* pages
+  1952→* product pages
+  1953→* product images
+  1954→
+  1955→Do not accidentally block:
+  1956→
+  1957→```text
+  1958→/products/
+  1959→```
+  1960→
+  1961→---
+  1962→
+  1963→# 66. GEO / AI SEARCH READINESS
+  1964→
+  1965→Write content so AI/search systems can easily understand:
+  1966→
+  1967→```text
+  1968→WHO
+  1969→WHAT
+  1970→WHERE
+  1971→HOW
+  1972→WHY
+  1973→```
+  1974→
+  1975→Clearly state:
+  1976→
+  1977→* who Perfect Stones is
+  1978→* what it offers
+  1979→* where it is located
+  1980→* what products are available
+  1981→* how customers can enquire
+  1982→* how customers can visit
+  1983→
+  1984→Use natural language.
+  1985→
+  1986→Do not keyword stuff.
+  1987→
+  1988→---
+  1989→
+  1990→# 67. LOCAL SEO
+  1991→
+  1992→Use verified location information.
+  1993→
+  1994→Potential location context:
+  1995→
+  1996→```text
+  1997→Krishnagiri
+  1998→Shoolagiri
+  1999→Tamil Nadu
+  2000→India
+
+[showing lines 1-2000 of 2727; use offset=2001 with limit to continue reading]

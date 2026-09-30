@@ -1,0 +1,468 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ChevronDown, Search, X } from "lucide-react";
+import { StoneButton } from "@/components/shared/stone-button";
+import { ProductCard } from "@/components/products/product-card";
+import { colourSwatch, products, type Product } from "@/data/products";
+import {
+  applyFilters,
+  availabilityLabels,
+  getProductBySlug,
+} from "@/lib/product-utils";
+import { cn } from "@/lib/utils";
+
+const MAX_COMPARE = 3;
+const ALL_SWATCH = "linear-gradient(135deg, #1c1c1a 0%, #d8ccba 100%)";
+
+interface ProductsExplorerProps {
+  /** Colour family preselected from the URL (?colour=…). */
+  initialColour?: string;
+  colours: string[];
+  applications: string[];
+}
+
+function chipClasses(active: boolean) {
+  return cn(
+    "inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap border px-3.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze",
+    active
+      ? "border-charcoal bg-charcoal text-ivory"
+      : "border-line text-stonegray hover:border-charcoal hover:text-charcoal"
+  );
+}
+
+/**
+ * The Collection explorer — client-side search, colour / application filters,
+ * a 3-stone comparison tray with a full-screen comparison table, and an
+ * explicit empty state. No API calls: everything derives from local data.
+ */
+export function ProductsExplorer({
+  initialColour,
+  colours,
+  applications,
+}: ProductsExplorerProps) {
+  const [query, setQuery] = useState("");
+  const [colour, setColour] = useState(
+    initialColour && colours.includes(initialColour) ? initialColour : "All"
+  );
+  const [application, setApplication] = useState("All");
+  const [compare, setCompare] = useState<string[]>([]);
+  const [overlayOpen, setOverlayOpen] = useState(false);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+
+  const filtered = useMemo(
+    () => applyFilters({ query, colour, application }),
+    [query, colour, application]
+  );
+
+  const selected = useMemo(
+    () =>
+      compare
+        .map((slug) => getProductBySlug(slug))
+        .filter((p): p is Product => Boolean(p)),
+    [compare]
+  );
+
+  const hasActiveFilters =
+    query.trim() !== "" || colour !== "All" || application !== "All";
+
+  function toggleCompare(slug: string) {
+    setCompare((prev) => {
+      if (prev.includes(slug)) return prev.filter((s) => s !== slug);
+      if (prev.length >= MAX_COMPARE) return prev;
+      return [...prev, slug];
+    });
+  }
+
+  function clearFilters() {
+    setQuery("");
+    setColour("All");
+    setApplication("All");
+  }
+
+  /* Comparison overlay: Escape closes, close button focused, scroll locked. */
+  useEffect(() => {
+    if (!overlayOpen) return;
+    document.body.style.overflow = "hidden";
+    closeBtnRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOverlayOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [overlayOpen]);
+
+  return (
+    <section aria-label="Stone collection explorer" className="relative">
+      {/* ── Sticky toolbar ─────────────────────────────────────────── */}
+      <div className="sticky top-16 z-30 border-b border-line bg-offwhite/95 py-4 backdrop-blur">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            {/* Search */}
+            <div className="relative w-full max-w-sm">
+              <Search
+                aria-hidden
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stonegray"
+              />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search stones…"
+                aria-label="Search stones"
+                className="h-11 w-full border border-input bg-white pl-9 pr-3 text-sm text-charcoal outline-none transition-colors placeholder:text-stonegray/70 focus:border-bronze"
+              />
+            </div>
+
+            {/* Colour chips */}
+            <div
+              role="group"
+              aria-label="Filter by colour"
+              className="flex gap-2 overflow-x-auto scrollbar-none"
+            >
+              <button
+                type="button"
+                onClick={() => setColour("All")}
+                aria-pressed={colour === "All"}
+                className={chipClasses(colour === "All")}
+              >
+                <span
+                  aria-hidden
+                  className="h-2.5 w-2.5 shrink-0 rounded-full border border-line"
+                  style={{ background: ALL_SWATCH }}
+                />
+                All
+              </button>
+              {colours.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  onClick={() => setColour(c)}
+                  aria-pressed={colour === c}
+                  className={chipClasses(colour === c)}
+                >
+                  <span
+                    aria-hidden
+                    className="h-2.5 w-2.5 shrink-0 rounded-full border border-line"
+                    style={{ backgroundColor: colourSwatch[c] }}
+                  />
+                  {c}
+                </button>
+              ))}
+            </div>
+
+            {/* Application filter */}
+            <div className="relative shrink-0">
+              <select
+                value={application}
+                onChange={(e) => setApplication(e.target.value)}
+                aria-label="Filter by application"
+                className="h-11 w-full appearance-none border border-input bg-white pl-3 pr-9 text-sm text-charcoal outline-none transition-colors focus:border-bronze lg:w-[220px]"
+              >
+                <option value="All">All applications</option>
+                {applications.map((a) => (
+                  <option key={a} value={a}>
+                    {a}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                aria-hidden
+                className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stonegray"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ── Grid ───────────────────────────────────────────────────── */}
+      <div className="mx-auto max-w-[1440px] px-5 pb-24 pt-10 sm:px-8 sm:pt-12">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p
+            aria-live="polite"
+            className="text-[11px] font-semibold uppercase tracking-[0.22em] text-stonegray"
+          >
+            Showing {filtered.length} of {products.length} stones
+          </p>
+          {hasActiveFilters && (
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-stonegray transition-colors hover:text-bronze focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze"
+            >
+              Clear filters
+              <X aria-hidden className="h-3 w-3" />
+            </button>
+          )}
+        </div>
+
+        {filtered.length > 0 ? (
+          <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {filtered.map((product) => (
+              <div
+                key={product.slug}
+                className="animate-in fade-in slide-in-from-bottom-2 duration-500"
+              >
+                <ProductCard
+                  product={product}
+                  onCompare={toggleCompare}
+                  comparing={compare.includes(product.slug)}
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="py-20 text-center">
+            <p className="display-2 text-4xl text-charcoal sm:text-5xl">
+              NO STONES MATCH.
+            </p>
+            <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-stonegray sm:text-base">
+              Try a different colour, application or search term.
+            </p>
+            <StoneButton
+              variant="outline"
+              className="mt-8"
+              onClick={clearFilters}
+            >
+              Clear all filters
+            </StoneButton>
+          </div>
+        )}
+      </div>
+
+      {/* ── Comparison tray ────────────────────────────────────────── */}
+      {selected.length > 0 && !overlayOpen && (
+        <div className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-[80] flex justify-center px-4 print:hidden md:bottom-6">
+          <div className="w-full max-w-3xl border border-line-dark bg-charcoal px-4 py-3 text-ivory shadow-[0_24px_60px_rgba(28,28,26,0.35)] animate-in fade-in slide-in-from-bottom-4 duration-400 sm:px-5">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+              <p className="eyebrow-light shrink-0">Compare</p>
+              <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+                {selected.map((p) => (
+                  <span
+                    key={p.slug}
+                    className="inline-flex items-center gap-2 border border-line-dark px-2.5 py-1.5 text-xs text-ivory/85"
+                  >
+                    <span
+                      aria-hidden
+                      className="h-2.5 w-2.5 shrink-0 rounded-full border border-ivory/25"
+                      style={{ backgroundColor: colourSwatch[p.colour] }}
+                    />
+                    {p.name}
+                    <button
+                      type="button"
+                      onClick={() => toggleCompare(p.slug)}
+                      aria-label={`Remove ${p.name} from comparison`}
+                      className="p-0.5 text-ivory/50 transition-colors hover:text-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze"
+                    >
+                      <X aria-hidden className="h-3 w-3" />
+                    </button>
+                  </span>
+                ))}
+              </div>
+              <div className="flex items-center gap-3">
+                {selected.length < 2 && (
+                  <span className="hidden text-[11px] text-ivory/50 sm:inline">
+                    Select up to {MAX_COMPARE}
+                  </span>
+                )}
+                <StoneButton
+                  variant="bronze"
+                  size="sm"
+                  disabled={selected.length < 2}
+                  onClick={() => setOverlayOpen(true)}
+                >
+                  Compare ({selected.length})
+                </StoneButton>
+                <button
+                  type="button"
+                  onClick={() => setCompare([])}
+                  className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory/50 transition-colors hover:text-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze"
+                >
+                  Clear
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── Comparison overlay ─────────────────────────────────────── */}
+      {overlayOpen && selected.length >= 2 && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Compare stones"
+          className="fixed inset-0 z-[85] flex items-center justify-center bg-charcoal/60 p-4 backdrop-blur-sm print:hidden"
+        >
+          <button
+            type="button"
+            aria-label="Close comparison"
+            tabIndex={-1}
+            onClick={() => setOverlayOpen(false)}
+            className="absolute inset-0 cursor-default"
+          />
+          <div className="relative max-h-[85vh] w-full max-w-4xl overflow-y-auto bg-offwhite shadow-2xl animate-in fade-in zoom-in-95 duration-300 scroll-area">
+            <div className="sticky top-0 z-10 flex items-start justify-between border-b border-line bg-offwhite px-5 py-4 sm:px-6">
+              <div>
+                <p className="eyebrow">Side by side</p>
+                <h2 className="display-2 mt-1 text-xl text-charcoal sm:text-2xl">
+                  STONE COMPARISON
+                </h2>
+              </div>
+              <button
+                ref={closeBtnRef}
+                type="button"
+                onClick={() => setOverlayOpen(false)}
+                aria-label="Close comparison"
+                className="rounded-full p-2 text-stonegray transition-colors hover:bg-ivory hover:text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze"
+              >
+                <X aria-hidden className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="overflow-x-auto px-2 pb-4 sm:px-4">
+              <table className="w-full min-w-[560px] border-collapse text-left">
+                <thead>
+                  <tr>
+                    <th
+                      scope="col"
+                      className="w-32 border-b border-line px-4 py-4 align-bottom"
+                    >
+                      <span className="eyebrow">Stone</span>
+                    </th>
+                    {selected.map((p) => (
+                      <th
+                        key={p.slug}
+                        scope="col"
+                        className="border-b border-line px-4 py-4 align-bottom"
+                      >
+                        <span className="text-sm font-bold uppercase tracking-[0.14em] text-charcoal">
+                          {p.name}
+                        </span>
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-b border-line">
+                    <th scope="row" className="px-4 py-4 align-top">
+                      <span className="eyebrow">Image</span>
+                    </th>
+                    {selected.map((p) => (
+                      <td key={p.slug} className="px-4 py-4 align-top">
+                        <div className="relative aspect-[4/5] w-20 overflow-hidden border border-line bg-sand">
+                          <Image
+                            src={p.images[0]}
+                            alt={`${p.name} ${p.category.toLowerCase()} texture`}
+                            fill
+                            sizes="80px"
+                            quality={60}
+                            className="object-cover"
+                          />
+                        </div>
+                      </td>
+                    ))}
+                  </tr>
+                  <tr className="border-b border-line">
+                    <th scope="row" className="px-4 py-4 align-top">
+                      <span className="eyebrow">Colour</span>
+                    </th>
+                    {selected.map((p) => (
+                      <td
+                        key={p.slug}
+                        className="px-4 py-4 align-top text-sm text-charcoal"
+                      >
+                        <span className="inline-flex items-center gap-2">
+                          <span
+                            aria-hidden
+                            className="h-2.5 w-2.5 shrink-0 rounded-full border border-line"
+                            style={{ backgroundColor: colourSwatch[p.colour] }}
+                          />
+                          {p.colour}
+                        </span>
+                      </td>
+                    ))}
+                  </tr>
+                  <tr className="border-b border-line">
+                    <th scope="row" className="px-4 py-4 align-top">
+                      <span className="eyebrow">Category</span>
+                    </th>
+                    {selected.map((p) => (
+                      <td
+                        key={p.slug}
+                        className="px-4 py-4 align-top text-sm text-stonegray"
+                      >
+                        {p.category}
+                      </td>
+                    ))}
+                  </tr>
+                  <tr className="border-b border-line">
+                    <th scope="row" className="px-4 py-4 align-top">
+                      <span className="eyebrow">Finish</span>
+                    </th>
+                    {selected.map((p) => (
+                      <td
+                        key={p.slug}
+                        className="px-4 py-4 align-top text-sm text-stonegray"
+                      >
+                        {p.finish?.trim() || "—"}
+                      </td>
+                    ))}
+                  </tr>
+                  <tr className="border-b border-line">
+                    <th scope="row" className="px-4 py-4 align-top">
+                      <span className="eyebrow">Applications</span>
+                    </th>
+                    {selected.map((p) => (
+                      <td
+                        key={p.slug}
+                        className="px-4 py-4 align-top text-sm text-stonegray"
+                      >
+                        {p.applications?.length
+                          ? p.applications.join(", ")
+                          : "—"}
+                      </td>
+                    ))}
+                  </tr>
+                  <tr className="border-b border-line">
+                    <th scope="row" className="px-4 py-4 align-top">
+                      <span className="eyebrow">Availability</span>
+                    </th>
+                    {selected.map((p) => (
+                      <td
+                        key={p.slug}
+                        className="px-4 py-4 align-top text-sm text-charcoal"
+                      >
+                        {availabilityLabels[p.availability ?? "enquire"]}
+                      </td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <th scope="row" className="px-4 py-4 align-top">
+                      <span className="eyebrow">View</span>
+                    </th>
+                    {selected.map((p) => (
+                      <td key={p.slug} className="px-4 py-4 align-top">
+                        <Link
+                          href={`/products/${p.slug}`}
+                          className="link-underline inline-block text-[11px] font-semibold uppercase tracking-[0.18em] text-bronze focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze"
+                        >
+                          View stone →
+                        </Link>
+                      </td>
+                    ))}
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

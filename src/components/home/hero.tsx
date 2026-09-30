@@ -1,0 +1,251 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import Image from "next/image";
+import { gsap, prefersReducedMotion } from "@/lib/gsap";
+import { StoneButton, StoneLink } from "@/components/shared/stone-button";
+import { useQuote } from "@/components/shared/quote-modal";
+
+/**
+ * Full-screen cinematic hero.
+ * Load timeline: image scale 1.04 → 1, headline lines stagger up,
+ * architectural rule draws in, meta fades. Scroll: image drifts up
+ * (-12%) while content sinks + fades — transform/opacity only.
+ */
+export function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const bgRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const cueLineRef = useRef<HTMLSpanElement>(null);
+  const { openQuote } = useQuote();
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const ctx = gsap.context(() => {
+      const reduced = prefersReducedMotion();
+
+      if (reduced) {
+        // Static, fully visible composition — no timelines.
+        gsap.set("[data-hero-line], [data-hero-fade]", { opacity: 1, y: 0 });
+        gsap.set("[data-hero-rule]", { scaleX: 1 });
+        return;
+      }
+
+      // ── Load timeline (initial states come from CSS classes to
+      //    avoid a first-paint flash before hydration) ────────────
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.fromTo(
+        bgRef.current,
+        { scale: 1.04 },
+        { scale: 1, duration: 1.8, ease: "power2.out" },
+        0
+      )
+        .to(
+          "[data-hero-line]",
+          { y: 0, opacity: 1, duration: 1.1, stagger: 0.12 },
+          0.35
+        )
+        .to("[data-hero-rule]", { scaleX: 1, duration: 1.1, ease: "power2.inOut" }, 0.9)
+        .to(
+          "[data-hero-fade]",
+          { y: 0, opacity: 1, duration: 0.9, stagger: 0.09 },
+          0.75
+        );
+
+      // Scroll cue — thin looping line.
+      if (cueLineRef.current) {
+        gsap.fromTo(
+          cueLineRef.current,
+          { scaleY: 0, transformOrigin: "top" },
+          {
+            scaleY: 1,
+            transformOrigin: "bottom",
+            duration: 1.3,
+            ease: "power2.inOut",
+            repeat: -1,
+            yoyo: true,
+            repeatDelay: 0.15,
+          }
+        );
+      }
+
+      // ── Scroll parallax (scrub, transform only) ────────────────
+      gsap.to(bgRef.current, {
+        yPercent: -12,
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+      gsap.to(contentRef.current, {
+        yPercent: 25,
+        opacity: 0.3,
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+      gsap.to("[data-hero-cue]", {
+        opacity: 0,
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: "+=240",
+          scrub: true,
+        },
+      });
+    }, section);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      aria-label="Perfect Stones — granite and natural stone showroom"
+      className="grain relative h-svh min-h-[620px] overflow-hidden bg-charcoal"
+    >
+      {/* Background image + gradient overlays */}
+      <div ref={bgRef} className="absolute inset-0 will-change-transform">
+        <Image
+          src="/images/hero/home-hero.jpg"
+          alt="Large polished granite slabs standing upright in a warmly lit stone showroom"
+          fill
+          priority
+          quality={85}
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/30 to-charcoal/25"
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-gradient-to-r from-charcoal/45 via-transparent to-transparent"
+        />
+      </div>
+
+      {/* Content — bottom-left */}
+      <div className="absolute inset-0 flex items-end">
+        <div
+          ref={contentRef}
+          className="mx-auto w-full max-w-[1440px] px-5 pb-24 sm:px-8 sm:pb-28 lg:pb-32"
+        >
+          <p
+            data-hero-fade
+            style={{ transform: "translateY(16px)", opacity: 0 }}
+            className="eyebrow-light mb-5 text-[10px] sm:text-[11px]"
+          >
+            GRANITE &amp; NATURAL STONE — SHOWROOM
+          </p>
+
+          <h1 className="display-1 text-ivory">
+            <span
+              data-hero-line
+              style={{ transform: "translateY(40px)", opacity: 0 }}
+              className="block text-[15vw] leading-[0.9] sm:text-[11vw] lg:text-[9rem]"
+            >
+              PERFECT
+            </span>
+            <span
+              data-hero-line
+              style={{ transform: "translateY(40px)", opacity: 0 }}
+              className="block text-[15vw] leading-[0.9] sm:text-[11vw] lg:text-[9rem]"
+            >
+              <span className="serif-accent font-medium normal-case tracking-normal">
+                stones
+              </span>
+            </span>
+          </h1>
+
+          <p
+            data-hero-fade
+            style={{ transform: "translateY(16px)", opacity: 0 }}
+            className="mt-6 text-xs uppercase tracking-[0.3em] text-ivory/85 sm:text-sm"
+          >
+            STONE THAT MAKES THE SPACE.
+          </p>
+
+          <span
+            data-hero-rule
+            aria-hidden
+            style={{ transform: "scaleX(0)", transformOrigin: "left center" }}
+            className="mt-6 block h-px w-44 bg-bronze"
+          />
+
+          <p
+            data-hero-fade
+            style={{ transform: "translateY(16px)", opacity: 0 }}
+            className="mt-6 max-w-md text-sm leading-relaxed text-ivory/70 sm:text-base"
+          >
+            Explore carefully selected granite and natural stone for homes,
+            interiors and projects in and around Krishnagiri.
+          </p>
+
+          <div
+            data-hero-fade
+            style={{ transform: "translateY(16px)", opacity: 0 }}
+            className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4"
+          >
+            <StoneLink href="/products" variant="light" withArrow size="lg">
+              Explore Collection
+            </StoneLink>
+            <StoneButton
+              variant="light"
+              size="lg"
+              onClick={() => openQuote()}
+            >
+              Request a Quote
+            </StoneButton>
+          </div>
+
+          {/* Mobile location line */}
+          <p
+            data-hero-fade
+            style={{ transform: "translateY(16px)", opacity: 0 }}
+            className="eyebrow-light mt-10 text-[10px] lg:hidden"
+          >
+            KRISHNAGIRI • SHOOLAGIRI • TAMIL NADU
+          </p>
+        </div>
+      </div>
+
+      {/* Vertical location tag — desktop */}
+      <div
+        data-hero-fade
+        aria-hidden
+        style={{ transform: "translateY(16px)", opacity: 0 }}
+        className="pointer-events-none absolute bottom-10 right-8 hidden lg:block"
+      >
+        <p className="eyebrow-light text-[10px] tracking-[0.45em] [writing-mode:vertical-rl]">
+          KRISHNAGIRI • SHOOLAGIRI • TAMIL NADU
+        </p>
+      </div>
+
+      {/* Scroll cue */}
+      <div
+        data-hero-cue
+        aria-hidden
+        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 md:flex"
+      >
+        <p className="eyebrow-light text-[9px] tracking-[0.4em]">SCROLL</p>
+        <span className="relative block h-12 w-px overflow-hidden bg-ivory/20">
+          <span
+            ref={cueLineRef}
+            className="absolute inset-0 block w-px bg-bronze"
+          />
+        </span>
+      </div>
+    </section>
+  );
+}

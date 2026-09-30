@@ -1,0 +1,224 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Perfect Stones palette */
+  --color-ivory: #f5f1ea;
+  --color-offwhite: #fcfbf8;
+  --color-charcoal: #1c1c1a;
+  --color-stonegray: #6b6862;
+  --color-bronze: #9a7650;
+  --color-bronze-deep: #7d5f3f;
+  --color-sand: #d8ccba;
+  --color-line: #e6e0d4;
+  --color-line-dark: #34342f;
+}
+
+:root {
+  --radius: 0.125rem;
+  --background: #fcfbf8;
+  --foreground: #1c1c1a;
+  --card: #fcfbf8;
+  --card-foreground: #1c1c1a;
+  --popover: #fcfbf8;
+  --popover-foreground: #1c1c1a;
+  --primary: #1c1c1a;
+  --primary-foreground: #f5f1ea;
+  --secondary: #f5f1ea;
+  --secondary-foreground: #1c1c1a;
+  --muted: #f5f1ea;
+  --muted-foreground: #6b6862;
+  --accent: #e9e2d4;
+  --accent-foreground: #1c1c1a;
+  --destructive: #b3261e;
+  --border: #e6e0d4;
+  --input: #e6e0d4;
+  --ring: #9a7650;
+  --chart-1: #9a7650;
+  --chart-2: #6b6862;
+  --chart-3: #d8ccba;
+  --chart-4: #1c1c1a;
+  --chart-5: #b0956f;
+  --sidebar: #f5f1ea;
+  --sidebar-foreground: #1c1c1a;
+  --sidebar-primary: #1c1c1a;
+  --sidebar-primary-foreground: #f5f1ea;
+  --sidebar-accent: #e9e2d4;
+  --sidebar-accent-foreground: #1c1c1a;
+  --sidebar-border: #e6e0d4;
+  --sidebar-ring: #9a7650;
+}
+
+.dark {
+  --background: #141412;
+  --foreground: #f5f1ea;
+  --card: #1c1c1a;
+  --card-foreground: #f5f1ea;
+  --popover: #1c1c1a;
+  --popover-foreground: #f5f1ea;
+  --primary: #f5f1ea;
+  --primary-foreground: #1c1c1a;
+  --secondary: #26251f;
+  --secondary-foreground: #f5f1ea;
+  --muted: #26251f;
+  --muted-foreground: #a8a49b;
+  --accent: #26251f;
+  --accent-foreground: #f5f1ea;
+  --destructive: #e5544b;
+  --border: #2e2d28;
+  --input: #2e2d28;
+  --ring: #b0956f;
+  --sidebar: #1c1c1a;
+  --sidebar-foreground: #f5f1ea;
+  --sidebar-primary: #f5f1ea;
+  --sidebar-primary-foreground: #1c1c1a;
+  --sidebar-accent: #26251f;
+  --sidebar-accent-foreground: #f5f1ea;
+  --sidebar-border: #2e2d28;
+  --sidebar-ring: #b0956f;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: #9a7650;
+    color: #fcfbf8;
+  }
+}
+
+@layer utilities {
+  /* Eyebrow label — small architectural caps with rule */
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.28em] text-stonegray;
+  }
+  .eyebrow-light {
+    @apply text-[11px] font-semibold uppercase tracking-[0.28em] text-sand;
+  }
+  /* Display headline */
+  .display-1 {
+    @apply font-sans font-extrabold uppercase leading-[0.95] tracking-[-0.02em];
+  }
+  .display-2 {
+    @apply font-sans font-bold uppercase leading-[1.02] tracking-[-0.015em];
+  }
+  /* Serif editorial accent */
+  .serif-accent {
+    @apply font-display italic;
+  }
+  /* Animated underline for links */
+  .link-underline {
+    position: relative;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .link-underline:hover::after,
+  .link-underline[data-active="true"]::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  /* Thin scrollbar for horizontal strips */
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  /* Architectural grain overlay (subtle) */
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+}
+
+/* Custom scrollbar for vertical scroll areas */
+.scroll-area::-webkit-scrollbar {
+  width: 6px;
+}
+.scroll-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-area::-webkit-scrollbar-thumb {
+  background: #d8ccba;
+  border-radius: 3px;
+}
+.scroll-area::-webkit-scrollbar-thumb:hover {
+  background: #9a7650;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
