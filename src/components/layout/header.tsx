@@ -63,16 +63,16 @@ export function Header() {
               scrolled || menuOpen ? "text-charcoal" : "text-ivory"
             )}
           >
-            PERFECT
+            Stones
           </span>
-          <span
+          {/* <span
             className={cn(
               "serif-accent text-lg lowercase transition-colors sm:text-xl",
               scrolled || menuOpen ? "text-bronze" : "text-sand"
             )}
           >
             stones
-          </span>
+          </span> */}
         </Link>
 
         {/* Desktop nav */}

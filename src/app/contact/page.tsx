@@ -8,7 +8,7 @@ import { EnquiryForm } from "@/components/contact/enquiry-form";
 export const metadata: Metadata = pageMetadata({
   title: "Contact — Let's Find Your Stone",
   description:
-    "Visit the Perfect Stones showroom in Krishnagiri–Shoolagiri, Tamil Nadu, or send an enquiry about granite and natural stone for your project.",
+    "Visit the Perfect Stones showroom in Krishnagiri–, Tamil Nadu, or send an enquiry about granite and natural stone for your project.",
   path: "/contact",
 });
 

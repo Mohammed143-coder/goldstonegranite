@@ -6,14 +6,14 @@
  * (and only these) once verified — every CTA across the site lights up.
  */
 export const business = {
-  name: "Perfect Stones",
-  legalName: "PERFECT STONES",
+  name: "Stones",
+  legalName: "STONES",
   category: "Granite & Natural Stone",
   tagline: "Stone that makes the space.",
   description:
-    "Perfect Stones is a granite and natural stone supplier and showroom serving homes, interiors and projects in and around Krishnagiri, Tamil Nadu. Explore a carefully selected range of granite slabs by colour, finish and application.",
+    "Stones is a granite and natural stone supplier and showroom serving homes, interiors and projects in and around Krishnagiri, Tamil Nadu. Explore a carefully selected range of granite slabs by colour, finish and application.",
   city: "Krishnagiri",
-  region: "Krishnagiri – Shoolagiri",
+  region: "Krishnagiri – ",
   state: "Tamil Nadu",
   country: "India",
   // Contact channels — intentionally empty until verified. UI hides empty values.
@@ -25,10 +25,10 @@ export const business = {
   openingHours: [] as string[],
   // Google Maps directions link — region-level only, no fabricated address.
   mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Perfect+Stones+granite+Shoolagiri+Krishnagiri+Tamil+Nadu",
+    "https://www.google.com/maps/search/?api=1&query=Perfect+Stones+granite++Krishnagiri+Tamil+Nadu",
   serviceArea: [
     "Krishnagiri",
-    "Shoolagiri",
+    "",
     "Hosur",
     "Dharmapuri",
     "Bengaluru nearby regions",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
+
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { StoneButton, StoneLink } from "@/components/shared/stone-button";
 import { useQuote } from "@/components/shared/quote-modal";
@@ -115,8 +115,8 @@ export function Hero() {
       className="grain relative h-svh min-h-[620px] overflow-hidden bg-charcoal"
     >
       {/* Background image + gradient overlays */}
-      <div ref={bgRef} className="absolute inset-0 will-change-transform">
-        <Image
+      {/* <div ref={bgRef} className="absolute inset-0 will-change-transform">
+        {/* <Image
           src="/images/hero/home-hero.jpg"
           alt="Large polished granite slabs standing upright in a warmly lit stone showroom"
           fill
@@ -124,7 +124,21 @@ export function Hero() {
           quality={85}
           sizes="100vw"
           className="object-cover"
-        />
+        /> 
+        <video
+          muted
+          loop
+          playsInline
+          autoPlay
+          
+          preload="metadata"
+          poster="/images/hero/home-hero.jpg"
+        >
+          <source
+            src="/videos/stones-hero.mp4"
+            type="video/mp4"
+          />
+        </video>
         <div
           aria-hidden
           className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/30 to-charcoal/25"
@@ -133,7 +147,38 @@ export function Hero() {
           aria-hidden
           className="absolute inset-0 bg-gradient-to-r from-charcoal/45 via-transparent to-transparent"
         />
-      </div>
+      </div> */}
+      {/* Background video + gradient overlays */}
+<div
+  ref={bgRef}
+  className="absolute inset-0 overflow-hidden will-change-transform"
+>
+  <video
+    muted
+    loop
+    playsInline
+    autoPlay
+    preload="metadata"
+    poster="/images/hero/home-hero.jpg"
+    aria-hidden="true"
+    tabIndex={-1}
+    className="absolute inset-0 h-full w-full object-cover object-center"
+  >
+    <source src="/videos/stones-hero.mp4" type="video/mp4" />
+  </video>
+
+  {/* Dark overlay */}
+  <div
+    aria-hidden
+    className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/30 to-charcoal/25"
+  />
+
+  {/* Left-side readability overlay */}
+  <div
+    aria-hidden
+    className="absolute inset-0 bg-gradient-to-r from-charcoal/45 via-transparent to-transparent"
+  />
+</div>
 
       {/* Content — bottom-left */}
       <div className="absolute inset-0 flex items-end">
@@ -215,7 +260,7 @@ export function Hero() {
             style={{ transform: "translateY(16px)", opacity: 0 }}
             className="eyebrow-light mt-10 text-[10px] lg:hidden"
           >
-            KRISHNAGIRI • SHOOLAGIRI • TAMIL NADU
+            KRISHNAGIRI • TAMIL NADU
           </p>
         </div>
       </div>
@@ -228,7 +273,7 @@ export function Hero() {
         className="pointer-events-none absolute bottom-10 right-8 hidden lg:block"
       >
         <p className="eyebrow-light text-[10px] tracking-[0.45em] [writing-mode:vertical-rl]">
-          KRISHNAGIRI • SHOOLAGIRI • TAMIL NADU
+          KRISHNAGIRI • TAMIL NADU
         </p>
       </div>
 

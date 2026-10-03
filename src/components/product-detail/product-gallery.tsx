@@ -57,7 +57,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
   }));
 
   return (
-    <div>
+    <div className="">
       {/* Main texture view — desktop: lens zoom on hover; click / tap: lightbox */}
       <button
         type="button"
@@ -67,7 +67,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
         onMouseLeave={handleLeave}
         data-cursor-label="INSPECT"
         aria-label={`Inspect ${product.name} texture — open the image viewer`}
-        className="relative block aspect-[4/3] w-full cursor-pointer overflow-hidden border border-line bg-sand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze lg:aspect-[16/10]"
+        className="relative block aspect-[4/3] w-full cursor-pointer overflow-hidden border-line bg-sand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze border lg:aspect-[16/10]"
       >
         <Image
           key={active}
@@ -98,7 +98,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
 
       {/* Thumbnails — only when there is more than one image */}
       {images.length > 1 && (
-        <div className="mt-4 flex gap-3 overflow-x-auto scrollbar-none">
+        <div className="mt-4 flex gap-3 overflow-x-auto scrollbar-none ">
           {images.map((src, i) => (
             <button
               key={src}

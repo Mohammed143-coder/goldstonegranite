@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   keywords: [
     "granite Krishnagiri",
     "natural stone Tamil Nadu",
-    "granite showroom Shoolagiri",
+    "granite showroom ",
     "Black Galaxy granite",
     "granite supplier",
     "Perfect Stones",

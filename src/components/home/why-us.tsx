@@ -30,7 +30,7 @@ const ITEMS = [
     num: "05",
     keyword: "ACCESS",
     description:
-      "Local to Krishnagiri–Shoolagiri, on the way to Bengaluru — visit easily, revisit often.",
+      "Local to Krishnagiri–, on the way to Bengaluru — visit easily, revisit often.",
   },
   {
     num: "06",

@@ -10,7 +10,7 @@ import { business } from "@/data/business";
 export const metadata: Metadata = pageMetadata({
   title: "The People Behind the Stone",
   description:
-    "Who Perfect Stones are — a granite and natural stone showroom in Krishnagiri–Shoolagiri, Tamil Nadu.",
+    "Who Perfect Stones are — a granite and natural stone showroom in Krishnagiri–, Tamil Nadu.",
   path: "/about",
 });
 
@@ -78,7 +78,7 @@ export default function AboutPage() {
             the stone.
           </>
         }
-        description="A granite and natural stone showroom in the Krishnagiri–Shoolagiri region of Tamil Nadu — built around one idea: stone that makes the space."
+        description="A granite and natural stone showroom in the Krishnagiri– region of Tamil Nadu — built around one idea: stone that makes the space."
         image="/images/about/arch-01.jpg"
         imageAlt="Natural stone wall with dramatic raking light"
       />
