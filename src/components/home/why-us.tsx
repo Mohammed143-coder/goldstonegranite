@@ -48,11 +48,11 @@ export function WhyUs() {
     <section className="bg-ivory py-24 sm:py-32">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
         <SectionHeading
-          eyebrow="08 — WHY PERFECT STONES"
+          eyebrow="08 — WHY Natural Stones"
           title={
             <>
               WHY{" "}
-              <span className="serif-accent font-medium normal-case">perfect</span>{" "}
+              <span className="serif-accent font-medium normal-case">Naturals</span>{" "}
               STONES.
             </>
           }
