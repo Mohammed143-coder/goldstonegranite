@@ -70,7 +70,7 @@ export default function AboutPage() {
     <>
       {/* 1 — Hero */}
       <PageHero
-        eyebrow="About Perfect Stones"
+        eyebrow="About Stones"
         title={
           <>
             The people behind

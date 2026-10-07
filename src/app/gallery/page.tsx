@@ -19,7 +19,7 @@ export default function GalleryPage() {
         className="bg-charcoal px-5 pb-16 pt-36 text-ivory sm:px-8"
       >
         <div className="mx-auto max-w-[1440px]">
-          <p className="eyebrow-light">Gallery</p>
+          <p className="eyebrow-light">Our Gallery</p>
           <h1 className="display-1 mt-5 text-5xl sm:text-7xl">
             Stone in{" "}
             <span className="serif-accent font-medium normal-case">space.</span>

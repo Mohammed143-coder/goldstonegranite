@@ -191,7 +191,7 @@ export function Hero() {
             style={{ transform: "translateY(16px)", opacity: 0 }}
             className="eyebrow-light mb-5 text-[10px] sm:text-[11px]"
           >
-            GRANITE &amp; NATURAL STONE — SHOWROOM
+            GRANITE &amp; MARBLE — SHOWROOM
           </p>
 
           <h1 className="display-1 text-ivory">
@@ -200,7 +200,7 @@ export function Hero() {
               style={{ transform: "translateY(40px)", opacity: 0 }}
               className="block text-[15vw] leading-[0.9] sm:text-[11vw] lg:text-[9rem]"
             >
-              PERFECT
+              Natural
             </span>
             <span
               data-hero-line

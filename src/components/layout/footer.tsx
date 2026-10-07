@@ -25,11 +25,11 @@ export function Footer() {
               aria-label={`${business.legalName} — home`}
             >
               <span className="display-1 text-2xl tracking-[0.08em]">
-                PERFECT
+                Stones
               </span>
-              <span className="serif-accent text-2xl lowercase text-sand">
+              {/* <span className="serif-accent text-2xl lowercase text-sand">
                 stones
-              </span>
+              </span> */}
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-ivory/60">
               {business.category} for homes, interiors and projects. Visit our

@@ -4,6 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { business, whatsappUrl } from "@/data/business";
 import { StoneLink } from "@/components/shared/stone-button";
 import { EnquiryForm } from "@/components/contact/enquiry-form";
+import { PageHero } from "@/components/layout/page-hero";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact — Let's Find Your Stone",
@@ -32,8 +33,21 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
 
   return (
     <>
+    <PageHero
+            eyebrow="Contact Stones"
+            title={
+              <>
+                Let&rsquo;s find your
+                <br />
+                stones.
+              </>
+            }
+            description="Send an enquiry, message us on WhatsApp, or visit the showroom — whichever suits you."
+            image="/images/about/arch-01.jpg"
+            imageAlt="Natural stone wall with dramatic raking light"
+          />
       {/* Hero */}
-      <section
+      {/* <section
         aria-label="Contact introduction"
         className="bg-ivory px-5 pb-14 pt-36 sm:px-8"
       >
@@ -50,7 +64,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
             whichever suits you.
           </p>
         </div>
-      </section>
+      </section> */}
 
       {/* Info + form */}
       <section

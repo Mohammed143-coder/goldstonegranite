@@ -8,6 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 import { ProductsExplorer } from "@/components/products/products-explorer";
 import { FindYourStone } from "@/components/products/find-your-stone";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { PageHero } from "@/components/layout/page-hero";
 
 export const metadata: Metadata = pageMetadata({
   title: "The Collection — Granite & Natural Stone",
@@ -30,7 +31,21 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
   return (
     <>
       {/* ── Server hero band ─────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-charcoal text-ivory">
+      <PageHero
+              eyebrow="Our Collection"
+              title={
+                <>
+                  Our Best
+                  <br />
+                  Collections.
+                </>
+              }
+              description="A granite and natural stone showroom in the Krishnagiri– region of Tamil Nadu — built around one idea: stone that makes the space."
+              image="/images/about/arch-01.jpg"
+              imageAlt="Natural stone wall with dramatic raking light"
+            />
+      
+      {/* <section className="relative overflow-hidden bg-charcoal text-ivory">
         <div className="mx-auto max-w-[1440px] px-5 pb-16 pt-36 sm:px-8">
           <p className="eyebrow-light">GRANITE &amp; NATURAL STONE</p>
           <h1 className="display-1 mt-4 text-5xl sm:text-7xl">
@@ -44,7 +59,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
             {products.length} stones • {colours.length} colour families
           </p>
         </div>
-      </section>
+      </section> */}
 
       {/* ── Client explorer (search / filters / comparison) ──────────── */}
       <ProductsExplorer
