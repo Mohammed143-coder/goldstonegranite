@@ -10,9 +10,11 @@ import { useQuote } from "@/components/shared/quote-modal";
 
 const nav = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
+  // { href: "/about", label: "About" },
+  { href: "/#about", label: "About" },
   { href: "/products", label: "Products" },
-  { href: "/gallery", label: "Gallery" },
+  // { href: "/gallery", label: "Gallery" },
+  { href: "/#gallery", label: "Gallery" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -63,7 +65,7 @@ export function Header() {
               scrolled || menuOpen ? "text-charcoal" : "text-ivory"
             )}
           >
-            Stones
+            {business.name}
           </span>
           {/* <span
             className={cn(

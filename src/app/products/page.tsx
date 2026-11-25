@@ -13,7 +13,7 @@ import { PageHero } from "@/components/layout/page-hero";
 export const metadata: Metadata = pageMetadata({
   title: "The Collection — Granite & Natural Stone",
   description:
-    "Explore granite and natural stone by colour, finish and application. Perfect Stones, Krishnagiri.",
+    "Explore granite and natural stone by colour, finish and application. Goldstone Granites, Krishnagiri.",
   path: "/products",
 });
 
@@ -40,7 +40,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                   Collections.
                 </>
               }
-              description="A granite and natural stone showroom in the Krishnagiri– region of Tamil Nadu — built around one idea: stone that makes the space."
+              description="A granite, marble and natural stone showroom in Jagadevipalayam, Bargur Taluk, Krishnagiri District, Tamil Nadu — built around one idea: stone that defines space."
               image="/images/about/arch-01.jpg"
               imageAlt="Natural stone wall with dramatic raking light"
             />

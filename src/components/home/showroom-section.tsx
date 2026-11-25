@@ -23,7 +23,7 @@ export function ShowroomSection() {
             <div className="relative aspect-[4/3] overflow-hidden">
               <Image
                 src="/images/showroom/showroom-01.jpg"
-                alt="Granite slabs displayed upright under warm spotlights in the Perfect Stones showroom"
+                alt="Granite slabs displayed upright under warm spotlights in the Goldstone Granites showroom"
                 fill
                 quality={80}
                 sizes="(min-width: 1024px) 50vw, 100vw"

@@ -1,19 +1,19 @@
 /**
- * Central business configuration for PERFECT STONES.
+ * Central business configuration for GOLDSTONE GRANITES.
  *
  * IMPORTANT: Fields that are not verified are intentionally empty strings.
  * The UI automatically hides empty contact channels. Populate these values
  * (and only these) once verified — every CTA across the site lights up.
  */
 export const business = {
-  name: "Stones",
-  legalName: "STONES",
-  category: "Granite & Natural Stone",
-  tagline: "Stone that makes the space.",
+  name: "Goldstone Granites",
+  legalName: "Goldstone Granites",
+  category: "Granite, Marble & Natural Stone",
+  tagline: "Stone that defines space.",
   description:
-    "Stones is a granite and natural stone supplier and showroom serving homes, interiors and projects in and around Krishnagiri, Tamil Nadu. Explore a carefully selected range of granite slabs by colour, finish and application.",
+    "Goldstone Granites is a granite, marble and natural stone showroom and wholesale supplier in Jagadevipalayam, Bargur Taluk, Krishnagiri District, Tamil Nadu, serving customers across South India.",
   city: "Krishnagiri",
-  region: "Krishnagiri – ",
+  region: "Jagadevipalayam, Bargur Taluk, Krishnagiri",
   state: "Tamil Nadu",
   country: "India",
   // Contact channels — intentionally empty until verified. UI hides empty values.
@@ -21,17 +21,33 @@ export const business = {
   phoneDisplay: "",
   whatsapp: "", // international format, e.g. "91XXXXXXXXXX"
   email: "",
-  address: "",
+  address:
+    "S.No. 405/1B, Thiruvannamalai Main Road, Jagadevipalayam, Bargur Taluk, Krishnagiri District, Tamil Nadu, India",
   openingHours: [] as string[],
-  // Google Maps directions link — region-level only, no fabricated address.
+  // Google Maps directions link — region/address query until Place ID is supplied.
   mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Perfect+Stones+granite++Krishnagiri+Tamil+Nadu",
+    "https://www.google.com/maps/search/?api=1&query=Goldstone+Granites+Jagadevipalayam+Bargur+Krishnagiri+Tamil+Nadu",
   serviceArea: [
-    "Krishnagiri",
-    "",
-    "Hosur",
+    "Chennai",
+    "Coimbatore",
+    "Madurai",
+    "Salem",
+    "Tiruchirappalli",
+    "Erode",
     "Dharmapuri",
-    "Bengaluru nearby regions",
+    "Tirunelveli",
+    "Tiruvannamalai",
+    "Villupuram",
+    "Thoothukudi",
+    "Cuddalore",
+    "Puducherry",
+    "Kerala",
+    "Kochi",
+    "Thiruvananthapuram",
+    "Palakkad",
+    "Mandya",
+    "Shivamogga",
+    "Andhra Pradesh",
   ],
 };
 
@@ -43,7 +59,7 @@ export const siteUrl =
 export function whatsappUrl(productName?: string): string | null {
   if (!business.whatsapp) return null;
   const message = productName
-    ? `Hello Perfect Stones,\n\nI am interested in ${productName}.\n\nI would like to know about availability and pricing.`
-    : "Hello Perfect Stones,\n\nI would like to know about availability and pricing for granite slabs.";
+    ? `Hello Goldstone Granites,\n\nI am interested in ${productName}.\n\nI would like to know about availability and pricing.`
+    : "Hello Goldstone Granites,\n\nI would like to know about availability and pricing for granite slabs.";
   return `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(message)}`;
 }

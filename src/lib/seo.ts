@@ -34,7 +34,7 @@ export function pageMetadata(options: {
 
 export function productMetadata(product: Product): Metadata {
   const title = `${product.name} Granite | ${business.legalName}`;
-  const description = `${product.name} granite at Perfect Stones, Krishnagiri. ${product.description.slice(0, 120)}… Enquire about availability and pricing.`;
+  const description = `${product.name} granite at Goldstone Granites, Krishnagiri. ${product.description.slice(0, 120)}… Enquire about availability and pricing.`;
   const url = `${siteUrl}/products/${product.slug}`;
   return {
     title,

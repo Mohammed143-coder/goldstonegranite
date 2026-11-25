@@ -37,8 +37,8 @@ export async function submitEnquiry(payload: EnquiryPayload): Promise<SubmitResu
     try {
       const formData = new FormData();
       formData.append("access_key", ACCESS_KEY);
-      formData.append("subject", "New Stone Enquiry — Perfect Stones Website");
-      formData.append("from_name", "Perfect Stones Website");
+      formData.append("subject", "New Stone Enquiry — Goldstone Granites Website");
+      formData.append("from_name", "Goldstone Granites Website");
       Object.entries(payload).forEach(([key, value]) => {
         if (value) formData.append(key, value);
       });

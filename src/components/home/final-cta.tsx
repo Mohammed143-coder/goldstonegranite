@@ -42,7 +42,7 @@ export function FinalCta() {
         </Reveal>
         <Reveal delay={170}>
           <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-ivory/70 sm:text-base">
-            Explore the collection or speak with Perfect Stones about your
+            Explore the collection or speak with Goldstone Granites about your
             project.
           </p>
         </Reveal>

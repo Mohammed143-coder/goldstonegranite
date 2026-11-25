@@ -34,14 +34,14 @@ export const metadata: Metadata = {
   keywords: [
     "granite Krishnagiri",
     "natural stone Tamil Nadu",
-    "granite showroom ",
+    "granite showroom",
     "Black Galaxy granite",
     "granite supplier",
-    "Perfect Stones",
+    "Goldstone Granites",
   ],
   authors: [{ name: business.legalName }],
   openGraph: {
-    title: `${business.legalName} — Stone That Makes the Space`,
+    title: `${business.legalName} — Stone That Defines Space`,
     description: business.description,
     url: siteUrl,
     siteName: business.legalName,
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${business.legalName} — Stone That Makes the Space`,
+    title: `${business.legalName} — Stone That Defines Space`,
     description: business.description,
   },
   robots: { index: true, follow: true },

@@ -27,7 +27,7 @@ export function Intro() {
 
           <Reveal delay={140}>
             <p className="mt-8 max-w-xl text-base leading-relaxed text-stonegray sm:text-lg">
-              Perfect Stones selects and supplies granite for homes, interiors
+              Goldstone Granites selects and supplies granite for homes, interiors
               and projects in and around Krishnagiri. Choose by colour, by
               application, or simply by how a surface behaves in the light —
               every stone is picked slab by slab, so what you choose is what

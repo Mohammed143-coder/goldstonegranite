@@ -11,10 +11,14 @@ import { StoneToSpace } from "@/components/home/stone-to-space";
 import { FeaturedStones } from "@/components/home/featured-stones";
 import { WhyUs } from "@/components/home/why-us";
 import { ShowroomSection } from "@/components/home/showroom-section";
+import { AboutFounder } from "@/components/home/about-founder";
+import { HowWeWork } from "@/components/home/how-we-work";
+import { Testimonials } from "@/components/home/testimonials";
+import { FaqSection } from "@/components/home/faq-section";
 import { FinalCta } from "@/components/home/final-cta";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Stone That Makes the Space — Granite & Natural Stone Showroom",
+  title: "Stone That Defines Space — Granite & Natural Stone Showroom",
   description: business.description,
   path: "/",
 });
@@ -26,16 +30,31 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}
       />
+      {/* 1. Attract & Immerse */}
       <Hero />
       <Intro />
       <SignatureExperience />
       <TextureLens />
+
+      {/* 2. Discover Our Products */}
       <ColourExplorer />
       <HorizontalCollection />
-      <StoneToSpace />
       <FeaturedStones />
-      <WhyUs />
+      <StoneToSpace />
+
+      {/* 3. Build Trust & Showroom */}
+      <Testimonials />
       <ShowroomSection />
+
+      {/* 4. Why Us & Founder Story */}
+      <WhyUs />
+      <AboutFounder />
+
+      {/* 5. How We Work (5-Step Journey) */}
+      <HowWeWork />
+
+      {/* 6. FAQ & Final Conversion */}
+      <FaqSection />
       <FinalCta />
     </>
   );

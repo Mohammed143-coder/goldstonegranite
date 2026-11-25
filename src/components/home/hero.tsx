@@ -111,7 +111,7 @@ export function Hero() {
   return (
     <section
       ref={sectionRef}
-      aria-label="Perfect Stones — granite and natural stone showroom"
+      aria-label="Goldstone Granites — granite and natural stone showroom"
       className="grain relative h-svh min-h-[620px] overflow-hidden bg-charcoal"
     >
       {/* Background image + gradient overlays */}
@@ -191,7 +191,7 @@ export function Hero() {
             style={{ transform: "translateY(16px)", opacity: 0 }}
             className="eyebrow-light mb-5 text-[10px] sm:text-[11px]"
           >
-            GRANITE &amp; MARBLE — SHOWROOM
+            GOLDSTONE GRANITES &middot; KRISHNAGIRI
           </p>
 
           <h1 className="display-1 text-ivory">

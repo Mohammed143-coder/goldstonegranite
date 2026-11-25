@@ -82,7 +82,10 @@ export function PageHero({
   }
 
   return (
-    <section data-hero className="relative min-h-[30vh] max-h-[55vh] overflow-hidden bg-charcoal">
+    <section
+      data-hero
+      className="relative min-h-[420px] overflow-hidden bg-charcoal sm:min-h-[500px] lg:min-h-[540px]"
+    >
       <div ref={imgRef} className="absolute inset-0 -top-[12%] h-[124%]">
         <Image
           src={image}
@@ -95,14 +98,14 @@ export function PageHero({
         />
       </div>
       <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/45 to-charcoal/35" />
-      <div className="relative mx-auto flex min-h-[30vh]  max-h-[55vh] max-w-360 flex-col justify-end px-5 pb-16 pt-40 sm:px-8 sm:pb-20">
+      <div className="relative mx-auto flex min-h-[420px] max-w-[1440px] flex-col justify-end px-5 pb-14 pt-28 sm:min-h-[500px] sm:px-8 sm:pb-20 sm:pt-36 lg:min-h-[540px]">
         <Reveal>
           <p className="eyebrow-light">{eyebrow}</p>
-          <h1 className="display-1 mt-5 max-w-4xl text-4xl text-ivory sm:text-7xl lg:text-7xl">
+          <h1 className="display-1 mt-4 max-w-4xl text-3xl text-ivory sm:mt-5 sm:text-5xl lg:text-6xl">
             {title}
           </h1>
           {description && (
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-ivory/75 sm:text-lg">
+            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-ivory/75 sm:mt-6 sm:text-lg">
               {description}
             </p>
           )}

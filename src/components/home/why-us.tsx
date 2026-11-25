@@ -30,7 +30,7 @@ const ITEMS = [
     num: "05",
     keyword: "ACCESS",
     description:
-      "Local to Krishnagiri–, on the way to Bengaluru — visit easily, revisit often.",
+      "Located on Thiruvannamalai Main Road, Jagadevipalayam, Bargur Taluk, Krishnagiri — visit easily, revisit often.",
   },
   {
     num: "06",
@@ -48,12 +48,12 @@ export function WhyUs() {
     <section className="bg-ivory py-24 sm:py-32">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
         <SectionHeading
-          eyebrow="08 — WHY Natural Stones"
+          eyebrow="08 — WHY GOLDSTONE GRANITES"
           title={
             <>
               WHY{" "}
-              <span className="serif-accent font-medium normal-case">Naturals</span>{" "}
-              STONES.
+              <span className="serif-accent font-medium normal-case">Goldstone</span>{" "}
+              GRANITES.
             </>
           }
         />

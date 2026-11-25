@@ -109,7 +109,7 @@ export function StoneToSpace() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="bg-charcoal py-24 sm:py-32">
+    <section id="gallery" ref={sectionRef} className="bg-charcoal py-24 sm:py-32">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
         <SectionHeading
           dark

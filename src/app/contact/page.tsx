@@ -9,7 +9,7 @@ import { PageHero } from "@/components/layout/page-hero";
 export const metadata: Metadata = pageMetadata({
   title: "Contact — Let's Find Your Stone",
   description:
-    "Visit the Perfect Stones showroom in Krishnagiri–, Tamil Nadu, or send an enquiry about granite and natural stone for your project.",
+    "Visit the Goldstone Granites showroom in Jagadevipalayam, Bargur Taluk, Krishnagiri District, Tamil Nadu, or send an enquiry about granite and natural stone for your project.",
   path: "/contact",
 });
 
