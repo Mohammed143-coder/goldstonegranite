@@ -10,7 +10,6 @@ import {
 } from "react";
 import { X } from "lucide-react";
 import { StoneButton } from "@/components/shared/stone-button";
-import { submitEnquiry } from "@/lib/web3forms";
 import { business } from "@/data/business";
 
 interface QuoteContextValue {
@@ -57,28 +56,48 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
     };
   }, [open, close]);
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (formState === "submitting") return;
     const form = e.currentTarget;
     const data = new FormData(form);
-    setFormState("submitting");
-    setErrorMessage("");
-    const result = await submitEnquiry({
-      name: String(data.get("name") ?? ""),
-      phone: String(data.get("phone") ?? ""),
-      email: String(data.get("email") ?? ""),
-      product: String(data.get("product") ?? ""),
-      message: String(data.get("message") ?? ""),
-      honeypot: String(data.get("botcheck") ?? ""),
-    });
-    if (result.ok) {
+    if (String(data.get("botcheck") ?? "")) {
       setFormState("success");
-      form.reset();
-    } else {
-      setErrorMessage(result.message);
-      setFormState("error");
+      return;
     }
+
+    const name = String(data.get("name") ?? "").trim();
+    const city = String(data.get("city") ?? "").trim();
+    const stone = String(data.get("product") ?? "").trim();
+    const quantity = String(data.get("quantity") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+
+    if (!name || !city || !stone || !quantity || !message) {
+      setErrorMessage("Please fill in all required fields.");
+      setFormState("error");
+      return;
+    }
+
+    if (!business.whatsapp) {
+      setErrorMessage("WhatsApp number is not configured.");
+      setFormState("error");
+      return;
+    }
+
+    const lines = [
+      `Hello ${business.legalName},`,
+      "",
+      "I would like to request a quote:",
+      `Name: ${name}`,
+      `City: ${city}`,
+      `Stone: ${stone}`,
+      `Quantity: ${quantity}`,
+      `Requirement: ${message}`,
+    ];
+
+    const url = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+    setFormState("success");
+    form.reset();
   }
 
   return (
@@ -153,41 +172,56 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
                     />
                   </div>
                   <div className="sm:col-span-1">
-                    <label htmlFor="q-phone" className="eyebrow mb-1.5 block">
-                      Phone *
+                    <label htmlFor="q-city" className="eyebrow mb-1.5 block">
+                      City *
                     </label>
                     <input
-                      id="q-phone"
-                      name="phone"
+                      id="q-city"
+                      name="city"
                       required
-                      type="tel"
-                      autoComplete="tel"
+                      type="text"
+                      autoComplete="address-level2"
                       className="h-11 w-full border border-input bg-white px-3 text-sm outline-none transition-colors focus:border-bronze"
-                      placeholder="Your phone number"
+                      placeholder="Your city"
                     />
                   </div>
-                  <div className="sm:col-span-2">
+                  <div className="sm:col-span-1">
                     <label htmlFor="q-product" className="eyebrow mb-1.5 block">
-                      Stone / Product
+                      Stone / Product *
                     </label>
                     <input
                       id="q-product"
                       name="product"
+                      required
                       defaultValue={product}
                       className="h-11 w-full border border-input bg-white px-3 text-sm outline-none transition-colors focus:border-bronze"
                       placeholder="e.g. Black Galaxy"
                     />
                   </div>
+                  <div className="sm:col-span-1">
+                    <label htmlFor="q-quantity" className="eyebrow mb-1.5 block">
+                      Quantity (sq. ft.) *
+                    </label>
+                    <input
+                      id="q-quantity"
+                      name="quantity"
+                      required
+                      type="text"
+                      className="h-11 w-full border border-input bg-white px-3 text-sm outline-none transition-colors focus:border-bronze"
+                      placeholder="e.g. 500 sq. ft."
+                    />
+                  </div>
                   <div className="sm:col-span-2">
                     <label htmlFor="q-message" className="eyebrow mb-1.5 block">
-                      Requirement
+                      Requirement *
                     </label>
                     <textarea
                       id="q-message"
                       name="message"
+                      required
                       rows={3}
                       className="w-full border border-input bg-white px-3 py-2.5 text-sm outline-none transition-colors focus:border-bronze"
-                      placeholder="Quantity, application, location…"
+                      placeholder="Quantity, application, finish…"
                     />
                   </div>
                 </div>
@@ -209,9 +243,8 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
                   withArrow
                   className="mt-6 w-full"
                   size="lg"
-                  disabled={formState === "submitting"}
                 >
-                  {formState === "submitting" ? "Sending…" : "Send Enquiry"}
+                  Continue on WhatsApp
                 </StoneButton>
                 <p className="mt-3 text-center text-xs text-stonegray">
                   We reply to enquiries during showroom hours in {business.region},{" "}

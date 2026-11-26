@@ -38,6 +38,31 @@ export function Header() {
     };
   }, [menuOpen]);
 
+  // Scroll to hash target after cross-page navigation and GSAP ScrollTrigger pins settle.
+  useEffect(() => {
+    if (pathname !== "/" || !window.location.hash) return;
+    const id = window.location.hash.slice(1);
+    const t = setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    }, 150);
+    return () => clearTimeout(t);
+  }, [pathname]);
+
+  function handleNavClick(
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+    closeMenu = false
+  ) {
+    if (closeMenu) setMenuOpen(false);
+    if (pathname === "/" && href.startsWith("/#")) {
+      e.preventDefault();
+      window.history.replaceState(null, "", href);
+      document
+        .getElementById(href.slice(2))
+        ?.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+
   return (
     <header
       className={cn(
@@ -88,6 +113,7 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={(e) => handleNavClick(e, item.href)}
                 data-active={active}
                 className={cn(
                   "link-underline text-[12px] font-semibold uppercase tracking-[0.18em] transition-colors",
@@ -153,7 +179,7 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                onClick={() => setMenuOpen(false)}
+                onClick={(e) => handleNavClick(e, item.href, true)}
                 style={{ transitionDelay: menuOpen ? `${i * 50}ms` : "0ms" }}
                 className={cn(
                   "display-2 border-b border-line py-4 text-3xl transition-all duration-500",

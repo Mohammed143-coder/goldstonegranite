@@ -46,7 +46,7 @@ export function AboutFounder() {
         <div>
           <Reveal>
             <SectionHeading
-              eyebrow="The Founder"
+              eyebrow="11 — THE FOUNDER"
               title={
                 <span id="about-founder-heading">
                   BUILT FROM{" "}

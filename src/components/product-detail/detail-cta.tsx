@@ -35,12 +35,7 @@ export function DetailCta({ productName, className }: DetailCtaProps) {
       >
         Request a Quote
       </StoneButton>
-      {wa && (
-        <a href={wa} target="_blank" rel="noopener noreferrer" className={whatsappLightClasses}>
-          <MessageCircle aria-hidden className="h-4 w-4" />
-          WhatsApp
-        </a>
-      )}
+      
     </div>
   );
 }
@@ -50,7 +45,7 @@ export function DetailCta({ productName, className }: DetailCtaProps) {
  */
 export function DetailCtaFooter({ productName }: { productName: string }) {
   const { openQuote } = useQuote();
-  const wa = whatsappUrl(productName);
+  // const wa = whatsappUrl(productName);
 
   return (
     <section
@@ -73,7 +68,7 @@ export function DetailCtaFooter({ productName }: { productName: string }) {
           >
             Request a Quote
           </StoneButton>
-          {wa && (
+          {/* {wa && (
             <a
               href={wa}
               target="_blank"
@@ -83,7 +78,7 @@ export function DetailCtaFooter({ productName }: { productName: string }) {
               <MessageCircle aria-hidden className="h-4 w-4" />
               WhatsApp
             </a>
-          )}
+          )} */}
           <StoneLink href="/products" variant="outline" size="lg" withArrow>
             Explore More Stones
           </StoneLink>

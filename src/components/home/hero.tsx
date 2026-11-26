@@ -233,8 +233,7 @@ export function Hero() {
             style={{ transform: "translateY(16px)", opacity: 0 }}
             className="mt-6 max-w-md text-sm leading-relaxed text-ivory/70 sm:text-base"
           >
-            Explore carefully selected granite and natural stone for homes,
-            interiors and projects in and around Krishnagiri.
+            Goldstone Granites (Jagadevi, Krishnagiri) supplies export-quality granite and natural stone for flooring, kitchens, and bulk commercial projects across South India, Andhra Pradesh, Mandya, and Shivamogga.
           </p>
 
           <div

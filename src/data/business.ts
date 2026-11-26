@@ -16,11 +16,11 @@ export const business = {
   region: "Jagadevipalayam, Bargur Taluk, Krishnagiri",
   state: "Tamil Nadu",
   country: "India",
-  // Contact channels — intentionally empty until verified. UI hides empty values.
-  phone: "",
-  phoneDisplay: "",
-  whatsapp: "", // international format, e.g. "91XXXXXXXXXX"
-  email: "",
+  // Contact channels — UI hides empty values until populated.
+  phone: "+918072770837",
+  phoneDisplay: "+91 80727 70837",
+  whatsapp: "918072770837", // international format, e.g. "91XXXXXXXXXX"
+  email: "info@coderzweb.in",
   address:
     "S.No. 405/1B, Thiruvannamalai Main Road, Jagadevipalayam, Bargur Taluk, Krishnagiri District, Tamil Nadu, India",
   openingHours: [] as string[],

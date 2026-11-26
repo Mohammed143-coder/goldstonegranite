@@ -48,7 +48,7 @@ export function WhyUs() {
     <section className="bg-ivory py-24 sm:py-32">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
         <SectionHeading
-          eyebrow="08 — WHY GOLDSTONE GRANITES"
+          eyebrow="10 — WHY GOLDSTONE GRANITES"
           title={
             <>
               WHY{" "}

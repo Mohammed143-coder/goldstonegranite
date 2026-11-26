@@ -67,9 +67,9 @@ export function HorizontalCollection() {
     <section ref={sectionRef} className="bg-ivory">
       <div className="mx-auto max-w-[1440px] px-5 pt-24 sm:px-8 sm:pt-32">
         <SectionHeading
-          eyebrow="05 — THE COLLECTION"
-          title="THE COLLECTION"
-          description="Move through the slabs the way you would walk the yard."
+          eyebrow="05 — TOP DEMAND"
+          title="TOP SElling GRANITES."
+          description="Most requested slabs for kitchens, flooring, and commercial spaces — walk the strip."
         />
       </div>
 

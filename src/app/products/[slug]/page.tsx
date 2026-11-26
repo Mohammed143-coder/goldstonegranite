@@ -74,30 +74,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
   if (product.origin?.trim()) {
     specRows.push({ label: "Origin", value: product.origin });
   }
-  if (product.thickness?.length) {
-    specRows.push({ label: "Thickness", value: product.thickness.join(", ") });
-  }
+  specRows.push({
+    label: "Thickness",
+    value: product.thickness?.length ? product.thickness.join("&") : "18mm & 20mm",
+  });
   specRows.push({
     label: "Availability",
     value: availabilityLabels[product.availability ?? "enquire"],
   });
-  if (product.applications?.length) {
-    specRows.push({
-      label: "Applications",
-      value: (
-        <ul className="flex flex-wrap gap-2">
-          {product.applications.map((a) => (
-            <li
-              key={a}
-              className="border border-line bg-offwhite px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-stonegray"
-            >
-              {a}
-            </li>
-          ))}
-        </ul>
-      ),
-    });
-  }
 
   return (
     <>
@@ -230,8 +214,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </div>
         </section>
       )}
+      {/* ── F) CTA ─────────────────────────────────────────────── */}
+      <DetailCtaFooter productName={product.name} />
 
-      {/* ── F) Related stones ────────────────────────────────────────── */}
+      {/* ── G) Related stones ────────────────────────────────────────── */}
       <section className="bg-offwhite py-20 sm:py-24">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
           <SectionHeading eyebrow="YOU MAY ALSO LIKE" title="YOU MAY ALSO LIKE." />
@@ -245,8 +231,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </div>
       </section>
 
-      {/* ── G) Final CTA ─────────────────────────────────────────────── */}
-      <DetailCtaFooter productName={product.name} />
+
 
       {/* ── Structured data ──────────────────────────────────────────── */}
       <script

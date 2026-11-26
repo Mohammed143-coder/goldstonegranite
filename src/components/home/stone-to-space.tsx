@@ -113,7 +113,7 @@ export function StoneToSpace() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
         <SectionHeading
           dark
-          eyebrow="06 — APPLICATION"
+          eyebrow="07 — APPLICATION"
           title={
             <>
               FROM STONE TO{" "}

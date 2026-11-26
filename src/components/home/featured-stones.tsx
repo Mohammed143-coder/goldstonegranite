@@ -18,7 +18,7 @@ export function FeaturedStones() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHeading
-            eyebrow="07 — SELECTED"
+            eyebrow="06 — SELECTED"
             title="SELECTED STONES."
             description="A cross-section of the yard — popular granites across the palette, each chosen slab by slab."
           />

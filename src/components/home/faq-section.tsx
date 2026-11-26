@@ -48,7 +48,7 @@ export function FaqSection() {
       <div className="mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading
-            eyebrow="Questions & Answers"
+            eyebrow="13 — QUESTIONS & ANSWERS"
             title={
               <span id="faq-heading">
                 FREQUENT{" "}

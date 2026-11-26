@@ -47,7 +47,7 @@ export function HowWeWork() {
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
         <SectionHeading
-          eyebrow="How We Work"
+          eyebrow="12 — HOW WE WORK"
           title={
             <span id="how-we-work-heading">
               CARE THAT GROWS{" "}

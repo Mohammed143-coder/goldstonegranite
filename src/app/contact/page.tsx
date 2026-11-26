@@ -122,22 +122,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                       </a>
                     </li>
                   )}
-                  {whatsapp && (
-                    <li>
-                      <a
-                        href={whatsapp}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2.5 text-sm font-semibold text-charcoal transition-colors hover:text-bronze"
-                      >
-                        <MessageCircle
-                          className="h-4 w-4 text-bronze"
-                          aria-hidden
-                        />
-                        Message on WhatsApp
-                      </a>
-                    </li>
-                  )}
+                 
                   {business.email && (
                     <li>
                       <a

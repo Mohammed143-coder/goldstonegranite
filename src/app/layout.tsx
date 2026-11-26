@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { MobileActionBar, MobileActionBarSpacer } from "@/components/layout/mobile-action-bar";
+import { WhatsAppWidget } from "@/components/shared/whatsapp-widget";
 import { QuoteProvider } from "@/components/shared/quote-modal";
 import { CustomCursor } from "@/components/shared/custom-cursor";
 import { ScrollProgress } from "@/components/shared/scroll-progress";
@@ -89,6 +90,7 @@ export default function RootLayout({
           <MobileActionBarSpacer />
           <Footer />
           <MobileActionBar />
+          <WhatsAppWidget />
         </QuoteProvider>
         <Toaster />
       </body>

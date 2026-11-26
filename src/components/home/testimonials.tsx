@@ -42,7 +42,7 @@ export function Testimonials() {
         {/* Header bar with Google-themed verification pill */}
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading
-            eyebrow="Customer Trust"
+            eyebrow="08 — CUSTOMER TRUST"
             title={
               <span id="trust-heading">
                 TRUSTED AT{" "}
