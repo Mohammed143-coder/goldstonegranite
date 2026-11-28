@@ -8,6 +8,7 @@ import {
   availabilityLabels,
   getProductBySlug,
   getRelatedProducts,
+  productDisplayName,
 } from "@/lib/product-utils";
 import {
   breadcrumbJsonLd,
@@ -101,7 +102,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <section className="relative h-[92vh] min-h-[540px] overflow-hidden bg-charcoal">
         <Image
           src={product.images[0]}
-          alt={`${product.name} ${product.category.toLowerCase()} slab — ${product.colour.toLowerCase()} natural stone surface`}
+          alt={`${productDisplayName(product)} slab — ${product.colour.toLowerCase()} natural stone at Goldstone Granites, Krishnagiri`}
           fill
           priority
           sizes="100vw"

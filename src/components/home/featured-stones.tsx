@@ -29,16 +29,16 @@ export function FeaturedStones() {
           </Reveal>
         </div>
 
-        <ul className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
+        <ul className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4 ">
           {stones.map((stone, i) => (
-            <Reveal key={stone.slug} as="li" delay={i * 60} className="list-none">
+            <Reveal key={stone.slug} as="li" delay={i * 60} className="list-none ">
               <Link
                 href={`/products/${stone.slug}`}
                 data-cursor-label="VIEW STONE"
                 aria-label={`View ${stone.name} granite`}
-                className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze"
+                className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze hover:scale-105 transition-all duration-300 ease-in-out"
               >
-                <div className="relative aspect-[4/5] overflow-hidden bg-sand">
+                <div className="relative aspect-[4/5] overflow-hidden bg-sand ">
                   <Image
                     src={stone.images[0]}
                     alt={`${stone.name} — ${stone.colour.toLowerCase()} granite slab texture`}

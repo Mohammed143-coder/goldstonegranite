@@ -252,7 +252,7 @@ export const siloPages: SiloPage[] = [
     metaTitle: "Best Black and White Granite Slabs for Kitchen Countertops",
     metaDescription:
       "Compare Black Galaxy, Absolute Black, Viscount White, and White Galaxy granite slabs for kitchen countertops at Goldstone Granites.",
-    heroImage: "/images/products/black-galaxy/hero.jpg",
+    heroImage: "/images/products/black-galaxy/hero.webp",
     heroAlt: "Black Galaxy granite slab with fine golden mineral sparkles",
     intro:
       "Black and white granites remain timeless choices for contemporary kitchens. Whether you want the deep uniform tone of Absolute Black, the golden fleck of Black Galaxy, or the flowing veins of Viscount White, seeing full slabs helps you strike the right contrast.",

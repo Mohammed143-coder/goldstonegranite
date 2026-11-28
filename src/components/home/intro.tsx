@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/shared/reveal";
+import Link from "next/link";
 
 /**
  * 01 — THE MATERIAL. Editorial two-column introduction.
@@ -14,6 +15,8 @@ export function Intro() {
           </h2>
         </Reveal>
 
+
+
         <div>
           <Reveal>
             <span aria-hidden className="mb-8 block h-px w-16 bg-bronze" />
@@ -26,12 +29,28 @@ export function Intro() {
           </Reveal>
 
           <Reveal delay={140}>
-            <p className="mt-8 max-w-xl text-base leading-relaxed text-stonegray sm:text-lg">
-              Goldstone Granites selects and supplies granite for homes, interiors
-              and projects in and around Krishnagiri. Choose by colour, by
-              application, or simply by how a surface behaves in the light —
-              every stone is picked slab by slab, so what you choose is what
-              arrives at your site.
+            <p className="mt-8 max-w-2xl text-base leading-relaxed text-stonegray sm:text-lg">
+              From our{" "}
+              <strong className="font-medium text-charcoal">Goldstone Granites,</strong>{" "}
+              <strong className="font-medium text-charcoal">
+                Showroom in Jagadevipalayam, Bargur, Krishnagiri
+              </strong>{" "}
+              supplies export quality granite slabs for{" "}
+              <Link
+                href="/products"
+                className="text-charcoal underline decoration-bronze/60 underline-offset-4 transition-colors hover:decoration-bronze"
+              >
+                flooring, kitchen countertops
+              </Link>
+              , and commercial projects across{" "}
+              <Link
+                href="/wholesale-granite-supplier-in-south-india"
+                className="text-charcoal underline decoration-bronze/60 underline-offset-4 transition-colors hover:decoration-bronze"
+              >
+                South India, Andhra Pradesh, Mandya, and Shivamogga
+              </Link>
+              . Inspect colour, finish, and natural-light reflection in person — every slab
+              is tagged on-site, so what you choose is what arrives.
             </p>
           </Reveal>
         </div>

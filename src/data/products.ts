@@ -1,9 +1,9 @@
 /**
- * PERFECT STONES — product catalogue.
+ * GOLDSTONE GRANITES — product catalogue.
  *
  * Architecture supports 50+/75/100+ products: to add a stone, drop its
- * texture image at /public/images/products/<slug>/hero.jpg and append one
- * object here. Nothing else needs to change — grid, filters, search,
+ * texture image at /public/images/products/<slug>/hero.webp (or hero.jpg) and
+ * append one object here. Nothing else needs to change — grid, filters, search,
  * product pages, sitemap and related-stone matching all derive from data.
  *
  * NOTE: unverified spec fields (finish / origin / thickness / sku) are
@@ -28,6 +28,7 @@ export interface Product {
 }
 
 const IMG = (slug: string) => `/images/products/${slug}/hero.jpg`;
+const IMG_WEBP = (slug: string) => `/images/products/${slug}/hero.webp`;
 
 export const products: Product[] = [
   // ─────────────────────────── BLACK ───────────────────────────
@@ -43,7 +44,7 @@ export const products: Product[] = [
     applications: ["Kitchen", "Vanity", "Flooring", "Wall Cladding"],
     description:
       "A deep black granite scattered with fine golden-bronze sparkles, Black Galaxy is one of the most recognised premium stones — dramatic on countertops, striking as a full-height backsplash.",
-    images: [IMG("black-galaxy")],
+    images: [IMG_WEBP("black-galaxy")],
     featured: true,
     popular: true,
     availability: "enquire",
@@ -79,8 +80,44 @@ export const products: Product[] = [
     applications: ["Kitchen", "Flooring", "Wall Cladding"],
     description:
       "Charcoal undertones with soft metallic flecks give Black Pearl a calmer, more textural character than pure black stones — a favourite for kitchens that want depth without harshness.",
-    images: [IMG("black-pearl")],
+    images: [IMG_WEBP("black-pearl")],
     featured: false,
+    popular: true,
+    availability: "enquire",
+    sku: "",
+  },
+  {
+    id: "25",
+    name: "Black Lapotra",
+    slug: "black-lapotra",
+    category: "Granite",
+    colour: "Black",
+    finish: "Lapotra",
+    origin: "South India",
+    thickness: [],
+    applications: ["Staircase", "Flooring", "Exterior", "Kitchen"],
+    description:
+      "A brushed, semi-matte black granite with a tactile Lapotra finish that softens glare and adds natural slip resistance — ideal for modern stairs, outdoor steps, and understated kitchen counters.",
+    images: [IMG_WEBP("black-lapotra")],
+    featured: true,
+    popular: true,
+    availability: "enquire",
+    sku: "",
+  },
+  {
+    id: "26",
+    name: "Black Marquino",
+    slug: "black-marquino",
+    category: "Granite",
+    colour: "Black",
+    finish: "Polished",
+    origin: "Krishnagiri / South India",
+    thickness: [],
+    applications: ["Kitchen", "Wall Cladding", "Commercial Interiors", "Feature Surfaces"],
+    description:
+      "A dramatic jet-black granite crossed by crisp white mineral veins, echoing classic Marquina character with the everyday hardness and heat resistance of South Indian granite.",
+    images: [IMG_WEBP("black-marquino")],
+    featured: true,
     popular: true,
     availability: "enquire",
     sku: "",
@@ -116,8 +153,8 @@ export const products: Product[] = [
     thickness: [],
     applications: ["Kitchen", "Vanity", "Flooring"],
     description:
-      "Creamy whites flow into warm beige and soft grey on Moon White. Its cloudy movement makes large surfaces feel calm and quietly decorative.",
-    images: [IMG("moon-white")],
+      "Creamy whites flow into warm beige and soft grey on Moon White. Its fine dark mineral flecks and calm tone make large floors and counters feel bright and settled.",
+    images: [IMG_WEBP("moon-white")],
     featured: false,
     popular: false,
     availability: "enquire",
@@ -141,6 +178,42 @@ export const products: Product[] = [
     availability: "enquire",
     sku: "",
   },
+  {
+    id: "27",
+    name: "Ice White",
+    slug: "ice-white",
+    category: "Granite",
+    colour: "White",
+    finish: "Polished / Lapotra",
+    origin: "Tamil Nadu",
+    thickness: [],
+    applications: ["Flooring", "Kitchen", "Staircase", "Commercial Interiors"],
+    description:
+      "A crisp white granite speckled with high-contrast charcoal and grey mineral grains — available in both mirror-polished slabs for bright interiors and brushed Lapotra finish for slip-resistant floors.",
+    images: [IMG_WEBP("ice-white"), "/images/products/ice-white/lapotra.webp"],
+    featured: false,
+    popular: true,
+    availability: "enquire",
+    sku: "",
+  },
+  {
+    id: "28",
+    name: "Star White",
+    slug: "star-white",
+    category: "Granite",
+    colour: "White",
+    finish: "Polished",
+    origin: "Tamil Nadu",
+    thickness: [],
+    applications: ["Flooring", "Kitchen", "Staircase"],
+    description:
+      "An even, cool-white South Indian granite finely peppered with uniform dark and garnet flecks, prized across Tamil Nadu for expansive residential and commercial flooring.",
+    images: [IMG_WEBP("star-white")],
+    featured: false,
+    popular: false,
+    availability: "enquire",
+    sku: "",
+  },
 
   // ─────────────────────────── GREY ───────────────────────────
   {
@@ -149,13 +222,13 @@ export const products: Product[] = [
     slug: "steel-grey",
     category: "Granite",
     colour: "Grey",
-    finish: "",
-    origin: "",
+    finish: "Polished / Lapotra",
+    origin: "South India",
     thickness: [],
     applications: ["Kitchen", "Flooring", "Staircase", "Exterior"],
     description:
-      "A confident, even grey with a fine consistent grain. Steel Grey is the architectural workhorse of the collection — dependable in kitchens, floors and facades alike.",
-    images: [IMG("steel-grey")],
+      "A confident, even charcoal-grey granite with a dense crystalline grain. Steel Grey is the architectural workhorse of the collection — available in polished and tactile Lapotra finishes.",
+    images: [IMG_WEBP("steel-grey")],
     featured: true,
     popular: true,
     availability: "enquire",
@@ -181,18 +254,18 @@ export const products: Product[] = [
   },
   {
     id: "09",
-    name: "Viscount White",
+    name: "Viscount White (Iskon White)",
     slug: "viscount-white",
     category: "Granite",
     colour: "Grey",
-    finish: "",
-    origin: "",
+    finish: "Polished",
+    origin: "South India",
     thickness: [],
-    applications: ["Kitchen", "Wall Cladding", "Flooring"],
+    applications: ["Kitchen", "Wall Cladding", "Flooring", "Feature Surfaces"],
     description:
-      "Silky white-grey veins drift across Viscount White like pencil strokes. A subtle choice for spaces that want movement and softness rather than pattern.",
-    images: [IMG("viscount-white")],
-    featured: false,
+      "Sweeping white and charcoal-grey veins drift across Viscount White (also traded locally in Krishnagiri as Iskon White) with flowing, marble-like movement and granite strength.",
+    images: [IMG_WEBP("viscount-white")],
+    featured: true,
     popular: true,
     availability: "enquire",
     sku: "",
@@ -205,13 +278,13 @@ export const products: Product[] = [
     slug: "tan-brown",
     category: "Granite",
     colour: "Brown",
-    finish: "",
-    origin: "",
+    finish: "Polished / Lapotra",
+    origin: "South India",
     thickness: [],
     applications: ["Kitchen", "Staircase", "Flooring", "Exterior"],
     description:
-      "Deep reddish-brown grains locked in a dark mosaic. Tan Brown is one of the most loved kitchen stones — rich, durable and endlessly practical.",
-    images: [IMG("tan-brown")],
+      "Deep reddish-brown feldspar crystals locked in a dark mosaic. Tan Brown is one of the most loved kitchen stones — rich, durable and available in polished and Lapotra textures.",
+    images: [IMG_WEBP("tan-brown")],
     featured: true,
     popular: true,
     availability: "enquire",
@@ -250,6 +323,62 @@ export const products: Product[] = [
     images: [IMG("english-teak")],
     featured: true,
     popular: false,
+    availability: "enquire",
+    sku: "",
+  },
+  {
+    id: "29",
+    name: "Choco Brown",
+    slug: "choco-brown",
+    category: "Granite",
+    colour: "Brown",
+    finish: "Polished",
+    origin: "Krishnagiri, Tamil Nadu",
+    thickness: [],
+    applications: ["Flooring", "Kitchen", "Staircase", "Commercial Interiors"],
+    description:
+      "Quarried and processed in the Krishnagiri belt, Choco Brown pairs deep mahogany-chocolate crystals with a tight dark matrix — warm, consistent, and practical for large floors and kitchens.",
+    images: [IMG_WEBP("choco-brown")],
+    featured: false,
+    popular: true,
+    availability: "enquire",
+    sku: "",
+  },
+  {
+    id: "30",
+    name: "Indian Juparana",
+    slug: "indian-juparana",
+    category: "Granite",
+    colour: "Brown",
+    finish: "Polished",
+    origin: "South India",
+    thickness: [],
+    applications: ["Kitchen", "Flooring", "Wall Cladding", "Feature Surfaces"],
+    description:
+      "Flowing waves of warm cream, peach-rose, and slate grey sweep across Indian Juparana — an expressive natural granite suited to statement islands, living floors, and feature walls.",
+    images: [IMG_WEBP("indian-juparana")],
+    featured: false,
+    popular: true,
+    availability: "enquire",
+    sku: "",
+  },
+
+  // ─────────────────────────── GOLD ───────────────────────────
+  {
+    id: "31",
+    name: "Alaska Gold",
+    slug: "alaska-gold",
+    category: "Granite",
+    colour: "Gold",
+    finish: "Polished",
+    origin: "India",
+    thickness: [],
+    applications: ["Kitchen", "Flooring", "Wall Cladding", "Feature Surfaces"],
+    description:
+      "Rich golden-amber feldspar interspersed with warm russet and dark biotite clusters. Alaska Gold brings warm, sunlit movement to kitchen islands, lobbies, and accent walls.",
+    images: [IMG_WEBP("alaska-gold")],
+    featured: true,
+    popular: true,
     availability: "enquire",
     sku: "",
   },
@@ -365,6 +494,24 @@ export const products: Product[] = [
     availability: "enquire",
     sku: "",
   },
+  {
+    id: "32",
+    name: "Indian Green Marble",
+    slug: "indian-green-marble",
+    category: "Marble",
+    colour: "Green",
+    finish: "Polished",
+    origin: "India",
+    thickness: [],
+    applications: ["Flooring", "Wall Cladding", "Vanity", "Feature Surfaces"],
+    description:
+      "Deep emerald-green natural marble laced with crisp mint and white diagonal veining — widely chosen for rich interior flooring, feature walls, and traditional spaces.",
+    images: [IMG_WEBP("indian-green-marble")],
+    featured: false,
+    popular: true,
+    availability: "enquire",
+    sku: "",
+  },
 
   // ─────────────────────────── BLUE ───────────────────────────
   {
@@ -418,6 +565,24 @@ export const products: Product[] = [
     images: [IMG("lavender-blue")],
     featured: false,
     popular: true,
+    availability: "enquire",
+    sku: "",
+  },
+  {
+    id: "33",
+    name: "Honey Blue Lapotra",
+    slug: "honey-blue-lapotra",
+    category: "Granite",
+    colour: "Blue",
+    finish: "Lapotra",
+    origin: "Krishnagiri & Bargur, Tamil Nadu",
+    thickness: [],
+    applications: ["Flooring", "Staircase", "Exterior", "Commercial Interiors"],
+    description:
+      "A regional Krishnagiri and Bargur granite with deep blue-grey crystals and subtle warm mineral undertones, finished in a slip-resistant brushed Lapotra surface.",
+    images: [IMG_WEBP("honey-blue-lapotra")],
+    featured: false,
+    popular: false,
     availability: "enquire",
     sku: "",
   },
@@ -485,6 +650,7 @@ export const colourOrder = [
   "White",
   "Grey",
   "Brown",
+  "Gold",
   "Red",
   "Green",
   "Blue",
@@ -496,6 +662,7 @@ export const colourSwatch: Record<string, string> = {
   White: "#f1ece2",
   Grey: "#8d8a83",
   Brown: "#6d4a33",
+  Gold: "#c59b4b",
   Red: "#8e2f26",
   Green: "#3d5a44",
   Blue: "#33506b",

@@ -19,7 +19,7 @@ export function MobileActionBar() {
       <div className="fixed inset-x-0 bottom-0 z-[65] border-t border-line bg-offwhite/95 px-4 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] pt-2.5 backdrop-blur-md md:hidden">
         <button
           onClick={() => openQuote()}
-          className="flex h-11 w-full items-center justify-center gap-2 bg-charcoal text-[12px] font-semibold uppercase tracking-[0.18em] text-ivory"
+          className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-charcoal text-[12px] font-semibold uppercase tracking-[0.18em] text-ivory"
         >
           <FileText className="h-4 w-4" aria-hidden />
           Request a Quote

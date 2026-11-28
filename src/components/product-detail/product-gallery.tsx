@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import { Lightbox } from "@/components/shared/lightbox";
 import type { Product } from "@/data/products";
+import { productDisplayName } from "@/lib/product-utils";
 import { cn } from "@/lib/utils";
 
 const LENS_SIZE = 200; // px
@@ -26,7 +27,8 @@ export function ProductGallery({ product }: ProductGalleryProps) {
 
   const images = product.images;
   const active = images[activeIndex] ?? images[0];
-  const alt = `${product.name} ${product.category.toLowerCase()} slab — ${product.colour.toLowerCase()} natural stone surface`;
+  const displayName = productDisplayName(product);
+  const alt = `${displayName} slab — ${product.colour.toLowerCase()} natural stone at Goldstone Granites, Krishnagiri`;
 
   function handleMove(e: React.MouseEvent<HTMLButtonElement>) {
     const container = containerRef.current;
@@ -53,7 +55,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
 
   const lightboxImages = images.map((src, i) => ({
     src,
-    alt: `${product.name} ${product.category.toLowerCase()} texture — view ${i + 1} of ${images.length}`,
+    alt: `${displayName} — view ${i + 1} of ${images.length} at Goldstone Granites, Krishnagiri`,
   }));
 
   return (
@@ -86,7 +88,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
           style={{
             width: LENS_SIZE,
             height: LENS_SIZE,
-            backgroundImage: `url(${active})`,
+            backgroundImage: `url("${active}")`,
             backgroundSize: `${ZOOM * 100}% ${ZOOM * 100}%`,
             backgroundRepeat: "no-repeat",
           }}

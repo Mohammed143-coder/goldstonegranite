@@ -4,6 +4,15 @@ export function getProductBySlug(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);
 }
 
+/** SEO-safe stone name including category without duplicating words (e.g. "Indian Green Marble"). */
+export function productDisplayName(
+  product: Pick<Product, "name" | "category">
+): string {
+  return product.name.toLowerCase().includes(product.category.toLowerCase())
+    ? product.name
+    : `${product.name} ${product.category}`;
+}
+
 export function getFeaturedProducts(limit = 8): Product[] {
   const featured = products.filter((p) => p.featured);
   const rest = products.filter((p) => !p.featured && p.popular);

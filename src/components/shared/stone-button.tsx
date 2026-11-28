@@ -6,7 +6,7 @@ type Variant = "primary" | "outline" | "ghost" | "bronze" | "light";
 type Size = "md" | "lg" | "sm";
 
 const base =
-  "group/btn inline-flex items-center justify-center gap-3 font-semibold uppercase tracking-[0.18em] text-[12px] transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze disabled:opacity-50 disabled:pointer-events-none";
+  "group/btn inline-flex items-center justify-center gap-3 rounded-2xl font-semibold uppercase tracking-[0.18em] text-[12px] transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze disabled:opacity-50 disabled:pointer-events-none";
 
 const variants: Record<Variant, string> = {
   primary:

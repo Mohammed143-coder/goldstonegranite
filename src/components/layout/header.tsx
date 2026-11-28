@@ -133,7 +133,7 @@ export function Header() {
           <button
             onClick={() => openQuote()}
             className={cn(
-              "h-10 px-5 text-[12px] font-semibold uppercase tracking-[0.18em] transition-all duration-300 hover:-translate-y-px",
+              "h-10 rounded-2xl px-5 text-[12px] font-semibold uppercase tracking-[0.18em] transition-all duration-300 hover:-translate-y-px",
               scrolled
                 ? "bg-charcoal text-ivory hover:bg-bronze"
                 : "border border-ivory/50 text-ivory hover:bg-ivory hover:text-charcoal"
@@ -198,7 +198,7 @@ export function Header() {
               setMenuOpen(false);
               openQuote();
             }}
-            className="h-13 w-full bg-charcoal py-4 text-[12px] font-semibold uppercase tracking-[0.18em] text-ivory"
+            className="h-13 w-full rounded-2xl bg-charcoal py-4 text-[12px] font-semibold uppercase tracking-[0.18em] text-ivory"
           >
             Request a Quote
           </button>

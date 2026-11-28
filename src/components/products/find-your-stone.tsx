@@ -76,7 +76,7 @@ export function FindYourStone({ colours }: FindYourStoneProps) {
 
   function optionClasses(active: boolean) {
     return cn(
-      "border px-5 py-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze",
+      "rounded-2xl border px-5 py-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze",
       active
         ? "border-bronze bg-charcoal text-ivory"
         : "border-line text-charcoal hover:bg-ivory"

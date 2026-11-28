@@ -8,10 +8,10 @@ import { whatsappUrl } from "@/data/business";
 import { cn } from "@/lib/utils";
 
 const whatsappLightClasses =
-  "inline-flex h-14 items-center justify-center gap-3 border border-ivory/40 px-8 text-[13px] font-semibold uppercase tracking-[0.18em] text-ivory transition-all duration-300 hover:-translate-y-px hover:border-ivory hover:bg-ivory hover:text-charcoal focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze";
+  "inline-flex h-14 items-center justify-center gap-3 rounded-2xl border border-ivory/40 px-8 text-[13px] font-semibold uppercase tracking-[0.18em] text-ivory transition-all duration-300 hover:-translate-y-px hover:border-ivory hover:bg-ivory hover:text-charcoal focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze";
 
 const whatsappOutlineClasses =
-  "inline-flex h-14 items-center justify-center gap-3 border border-charcoal/30 px-8 text-[13px] font-semibold uppercase tracking-[0.18em] text-charcoal transition-all duration-300 hover:-translate-y-px hover:border-charcoal hover:bg-charcoal hover:text-ivory focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze";
+  "inline-flex h-14 items-center justify-center gap-3 rounded-2xl border border-charcoal/30 px-8 text-[13px] font-semibold uppercase tracking-[0.18em] text-charcoal transition-all duration-300 hover:-translate-y-px hover:border-charcoal hover:bg-charcoal hover:text-ivory focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze";
 
 interface DetailCtaProps {
   productName: string;

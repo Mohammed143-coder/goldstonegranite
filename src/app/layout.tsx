@@ -70,8 +70,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body
+        suppressHydrationWarning
         className={`${manrope.variable} ${cormorant.variable} antialiased bg-background text-foreground flex min-h-screen flex-col`}
       >
         <QuoteProvider>

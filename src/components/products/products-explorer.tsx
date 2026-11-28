@@ -26,7 +26,7 @@ interface ProductsExplorerProps {
 
 function chipClasses(active: boolean) {
   return cn(
-    "inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap border px-3.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze",
+    "inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-2xl border px-3.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze",
     active
       ? "border-charcoal bg-charcoal text-ivory"
       : "border-line text-stonegray hover:border-charcoal hover:text-charcoal"
@@ -102,7 +102,7 @@ export function ProductsExplorer({
       {/* ── Sticky toolbar ─────────────────────────────────────────── */}
       <div className="sticky top-16 z-30 border-b border-line bg-offwhite/95 py-4 backdrop-blur">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-around">
             {/* Search */}
             <div className="relative w-full max-w-sm">
               <Search
@@ -157,7 +157,7 @@ export function ProductsExplorer({
             </div>
 
             {/* Application filter */}
-            <div className="relative shrink-0">
+            {/* <div className="relative shrink-0">
               <select
                 value={application}
                 onChange={(e) => setApplication(e.target.value)}
@@ -175,7 +175,7 @@ export function ProductsExplorer({
                 aria-hidden
                 className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stonegray"
               />
-            </div>
+            </div> */}
           </div>
         </div>
       </div>

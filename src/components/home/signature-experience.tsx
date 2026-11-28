@@ -7,11 +7,11 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import { Reveal } from "@/components/shared/reveal";
 
 const STEPS = [
-  { word: "STONE", caption: "A slab is not an image. It is a surface." },
-  { word: "TEXTURE", caption: "Minerals catch light at every angle." },
-  { word: "COLOUR", caption: "Tones range from galaxy black to moon white." },
-  { word: "MATERIAL", caption: "A material you build with." },
-  { word: "SPACE", caption: "A space you live in." },
+  { word: "GRANITE", caption: "Chima Pink — natural stone with real depth and weight." },
+  { word: "TEXTURE", caption: "Fine dark and ivory mineral flecks catch light evenly." },
+  { word: "COLOUR", caption: "Warm salmon-pink tones with a clean, uniform grain." },
+  { word: "MATERIAL", caption: "Dense, heat-resistant slabs for floors and countertops." },
+  { word: "SPACE", caption: "Built to anchor homes, staircases, and commercial halls." },
 ] as const;
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -112,12 +112,12 @@ export function SignatureExperience() {
           aria-hidden
           className="pointer-events-none absolute inset-0 grid place-items-center"
         >
-          {STEPS.map((s) => (
+          {STEPS.map((s, i) => (
             <span
               key={s.word}
               data-sig-word
               className={`display-1 [grid-area:1/1] whitespace-nowrap text-[18vw] leading-none text-charcoal/5 ${
-                s.word === "STONE" ? "" : "opacity-0"
+                i === 0 ? "" : "opacity-0"
               }`}
             >
               {s.word}

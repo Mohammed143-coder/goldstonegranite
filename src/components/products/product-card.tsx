@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Product } from "@/data/products";
+import { productDisplayName } from "@/lib/product-utils";
 
 interface ProductCardProps {
   product: Product;
@@ -41,7 +42,7 @@ export function ProductCard({
         <div className="relative aspect-[4/5] overflow-hidden bg-sand">
           <Image
             src={product.images[0]}
-            alt={`${product.name} ${product.category.toLowerCase()} slab — ${product.colour.toLowerCase()} natural stone surface`}
+            alt={`${productDisplayName(product)} slab — ${product.colour.toLowerCase()} natural stone at Goldstone Granites, Krishnagiri`}
             fill
             sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
             quality={70}

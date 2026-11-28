@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { business, siteUrl } from "@/data/business";
 import type { Product } from "@/data/products";
+import { productDisplayName } from "@/lib/product-utils";
 
 export function pageMetadata(options: {
   title: string;
@@ -33,8 +34,9 @@ export function pageMetadata(options: {
 }
 
 export function productMetadata(product: Product): Metadata {
-  const title = `${product.name} Granite | ${business.legalName}`;
-  const description = `${product.name} granite at Goldstone Granites, Krishnagiri. ${product.description.slice(0, 120)}… Enquire about availability and pricing.`;
+  const fullName = productDisplayName(product);
+  const title = `${fullName} in Krishnagiri | ${business.legalName}`;
+  const description = `${fullName} slabs at Goldstone Granites, Krishnagiri, Tamil Nadu. ${product.description.slice(0, 110)}… Enquire for 18mm & 20mm thickness and pricing.`;
   const url = `${siteUrl}/products/${product.slug}`;
   return {
     title,
@@ -52,7 +54,7 @@ export function productMetadata(product: Product): Metadata {
           url: product.images[0],
           width: 1024,
           height: 1024,
-          alt: `${product.name} granite slab texture`,
+          alt: `${fullName} slab — Goldstone Granites, Krishnagiri`,
         },
       ],
     },
@@ -90,7 +92,7 @@ export function productJsonLd(product: Product) {
   return {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: `${product.name} Granite`,
+    name: productDisplayName(product),
     description: product.description,
     category: product.category,
     image: product.images.map((i) => `${siteUrl}${i}`),
