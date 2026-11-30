@@ -1,40 +1,63 @@
 "use client";
 
 import { useState } from "react";
-import { Plus } from "lucide-react";
+import Link from "next/link";
+import { Plus, ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { cn } from "@/lib/utils";
 
-const FAQS = [
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+export const FAQS: readonly FaqItem[] = [
   {
-    q: "Where is Goldstone Granites located?",
-    a: "Our showroom and slab yard are located at S.No. 405/1B, Thiruvannamalai Main Road, Jagadevipalayam, Bargur Taluk, Krishnagiri District, Tamil Nadu, India.",
+    q: "Where is the Goldstone Granites showroom located in Krishnagiri?",
+    a: "Goldstone Granites is located at S.No. 405/1B, Thiruvannamalai Main Road, Jagadevipalayam (Jagadevi), Bargur Taluk, Krishnagiri District, Tamil Nadu 635203. Our factory outlet and slab display yard sit directly along the Bargur–Thiruvannamalai highway corridor for walk-in homeowners, architects, and builders.",
   },
   {
-    q: "Can I visit the showroom to inspect full granite slabs?",
-    a: "Yes. We encourage walk-in visits so you can inspect full slabs under natural and showroom lighting, compare colour variation, and feel the surface finish before deciding.",
+    q: "Can I inspect full granite slabs in person or via video before buying?",
+    a: "Yes. Goldstone Granites welcomes walk-in visits at our Jagadevipalayam, Krishnagiri yard to inspect full-size slabs in natural daylight, compare mineral veining, and check surface polish. For out-of-station buyers in Andhra Pradesh, Mandya, and Shivamogga (Shimoga), we arrange live WhatsApp video walkthroughs and tag your selected slabs before dispatch.",
   },
   {
-    q: "Do you handle wholesale and bulk granite enquiries?",
-    a: "Yes. We support both residential home buyers and wholesale, builder, and contractor enquiries. Share your required stone and approximate square footage to check lot availability.",
+    q: "What determines factory-direct granite prices per sq. ft. in Krishnagiri?",
+    a: "Factory-direct granite rates at Goldstone Granites depend on the stone variety, slab thickness (typically 16mm to 20mm), surface finish, and lot uniformity. Sourcing directly from our Krishnagiri outlet avoids multi-tier retail markups—share your preferred variety and approximate square footage to receive an itemized per-sq.-ft. estimate.",
   },
   {
-    q: "Which granite varieties are suitable for kitchen countertops?",
-    a: "Dense dark and speckled granites such as Black Galaxy, Absolute Black, Black Pearl, and Tan Brown, as well as light varieties like Viscount White and White Galaxy, are popular choices for kitchen worktops.",
+    q: "Which granite varieties are best for Indian kitchen countertops and flooring?",
+    a: "For scratch- and heat-resistant kitchen countertops, dense dark granites such as Absolute Black, Black Galaxy, Black Pearl, and Tan Brown are widely preferred. For cool, bright residential flooring and staircases, Goldstone Granites stocks popular light and warm varieties including Chima Pink, Kashmir White, Colonial White, and Viscount White.",
   },
   {
-    q: "What finishes and thicknesses are available?",
-    a: "Polished slabs are the primary choice for countertops and flooring, with additional finishes and slab thicknesses available depending on the specific lot. Contact our team to confirm current stock specs.",
+    q: "What slab thicknesses and surface finishes are available at Goldstone Granites?",
+    a: "Goldstone Granites stocks full granite slabs primarily in 18mm and 20mm thicknesses across multiple surface finishes. Mirror-polished slabs are stocked for flooring and kitchen countertops, while leather, honed, and flamed finishes are available for exterior cladding, bathrooms, and anti-skid pathways.",
   },
   {
-    q: "Do you supply outside Krishnagiri across South India?",
-    a: "Yes. From Krishnagiri, we serve customers across Tamil Nadu, Kerala, Puducherry, Mandya, Shivamogga, and Andhra Pradesh. Delivery logistics are confirmed per order based on site location.",
+    q: "Do you handle wholesale and bulk granite orders for builders and contractors?",
+    a: "Yes. Goldstone Granites supplies both individual residential builds and bulk commercial, apartment, and dealer orders with GST billing. Builders and contractors can inspect ready-stock multi-slab lots at our Bargur, Krishnagiri yard for consistent shade matching across large floor areas.",
+  },
+  {
+    q: "Does Goldstone Granites deliver outside Krishnagiri across South India?",
+    a: "Yes. From our Krishnagiri showroom, Goldstone Granites arranges cushioned truck transport across Tamil Nadu, Andhra Pradesh, Karnataka (including Mandya and Shivamogga / Shimoga), Kerala, and Puducherry. Freight schedules and unloading details are confirmed upfront based on site location and order volume.",
   },
 ] as const;
 
+const FAQ_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+
 /**
  * Home — Lightweight FAQ accordion using CSS grid-template-rows transition.
- * Zero heavy animation libraries or layout shift, protecting Lighthouse scores.
+ * Renders all answers in initial DOM + FAQPage JSON-LD for SEO, AEO & GEO.
  */
 export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -45,6 +68,12 @@ export function FaqSection() {
       aria-labelledby="faq-heading"
       className="bg-offwhite py-24 sm:py-32"
     >
+      {/* Structured data matching visible Q&A content 1:1 */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_JSON_LD) }}
+      />
+
       <div className="mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading
@@ -57,37 +86,68 @@ export function FaqSection() {
                 </span>
               </span>
             }
-            description="Straightforward answers about visiting our Krishnagiri showroom, slab selection, and bulk enquiries."
+            description="Direct answers on visiting our Jagadevipalayam, Krishnagiri showroom, factory-direct slab specs, and South India delivery."
           />
+
+          {/* SXO Conversion Prompt under sticky heading */}
+          <div className="mt-8 border-t border-line pt-6">
+            <p className="text-sm leading-relaxed text-stonegray">
+              Need lot availability, a per-sq.-ft. rate estimate, or a live
+              video walkthrough of ready-stock slabs?
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-4">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-widest text-charcoal underline decoration-bronze underline-offset-4 transition-colors hover:text-bronze"
+              >
+                Request Slab Quote
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/south-india-supply"
+                className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-widest text-stonegray transition-colors hover:text-charcoal"
+              >
+                Delivery Corridors
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
         </div>
 
         <div className="border-t border-line">
           {FAQS.map((item, i) => {
             const isOpen = openIndex === i;
+            const buttonId = `faq-button-${i}`;
             const panelId = `faq-panel-${i}`;
+
             return (
               <div key={item.q} className="border-b border-line">
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={panelId}
-                  onClick={() => setOpenIndex(isOpen ? null : i)}
-                  className="flex w-full items-center justify-between gap-6 py-6 text-left transition-colors hover:text-bronze focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze"
-                >
-                  <span className="display-2 text-lg text-charcoal sm:text-xl">
-                    {item.q}
-                  </span>
-                  <Plus
-                    aria-hidden="true"
-                    className={cn(
-                      "h-5 w-5 shrink-0 text-bronze transition-transform duration-300 ease-out",
-                      isOpen && "rotate-45"
-                    )}
-                  />
-                </button>
+                <h3 className="m-0 font-normal">
+                  <button
+                    id={buttonId}
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => setOpenIndex(isOpen ? null : i)}
+                    className="flex w-full items-center justify-between gap-6 py-6 text-left transition-colors hover:text-bronze focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze"
+                  >
+                    <span className="display-2 text-lg text-charcoal sm:text-xl">
+                      {item.q}
+                    </span>
+                    <Plus
+                      aria-hidden="true"
+                      className={cn(
+                        "h-5 w-5 shrink-0 text-bronze transition-transform duration-300 ease-out",
+                        isOpen && "rotate-45"
+                      )}
+                    />
+                  </button>
+                </h3>
 
                 <div
                   id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
                   className={cn(
                     "grid transition-[grid-template-rows,opacity] duration-300 ease-out",
                     isOpen
