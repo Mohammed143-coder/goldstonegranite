@@ -42,7 +42,10 @@ export function ProductCard({
         <div className="relative aspect-[4/5] overflow-hidden bg-sand">
           <Image
             src={product.images[0]}
-            alt={`${productDisplayName(product)} slab — ${product.colour.toLowerCase()} natural stone at Goldstone Granites, Krishnagiri`}
+            alt={
+              product.alt ??
+              `${productDisplayName(product)} slab — ${product.colour.toLowerCase()} natural stone at Goldstone Granites, Krishnagiri`
+            }
             fill
             sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
             quality={70}

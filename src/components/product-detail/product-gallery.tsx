@@ -28,7 +28,9 @@ export function ProductGallery({ product }: ProductGalleryProps) {
   const images = product.images;
   const active = images[activeIndex] ?? images[0];
   const displayName = productDisplayName(product);
-  const alt = `${displayName} slab — ${product.colour.toLowerCase()} natural stone at Goldstone Granites, Krishnagiri`;
+  const alt =
+    product.alt ??
+    `${displayName} slab — ${product.colour.toLowerCase()} natural stone at Goldstone Granites, Krishnagiri`;
 
   function handleMove(e: React.MouseEvent<HTMLButtonElement>) {
     const container = containerRef.current;
