@@ -1,15 +1,23 @@
 import type { Metadata, Viewport } from "next";
+import dynamic from "next/dynamic";
 import { Manrope, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
-import { Toaster } from "@/components/ui/toaster";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { MobileActionBar, MobileActionBarSpacer } from "@/components/layout/mobile-action-bar";
-import { WhatsAppWidget } from "@/components/shared/whatsapp-widget";
 import { QuoteProvider } from "@/components/shared/quote-modal";
-import { CustomCursor } from "@/components/shared/custom-cursor";
 import { ScrollProgress } from "@/components/shared/scroll-progress";
 import { business, siteUrl } from "@/data/business";
+
+const Toaster = dynamic(() =>
+  import("@/components/ui/toaster").then((m) => m.Toaster)
+);
+const WhatsAppWidget = dynamic(() =>
+  import("@/components/shared/whatsapp-widget").then((m) => m.WhatsAppWidget)
+);
+const CustomCursor = dynamic(() =>
+  import("@/components/shared/custom-cursor").then((m) => m.CustomCursor)
+);
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -41,6 +49,16 @@ export const metadata: Metadata = {
     "Goldstone Granites",
   ],
   authors: [{ name: business.legalName }],
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/images/gold-stone-favicon_io/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/images/gold-stone-favicon_io/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [
+      { url: "/images/gold-stone-favicon_io/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
   openGraph: {
     title: `${business.legalName} — Stone That Defines Space`,
     description: business.description,

@@ -1,0 +1,8 @@
+/images/*
+  Cache-Control: public, max-age=7776000
+
+/videos/*
+  Cache-Control: public, max-age=7776000
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable

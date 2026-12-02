@@ -108,8 +108,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
           }
           fill
           priority
+          fetchPriority="high"
           sizes="100vw"
-          quality={80}
+          quality={70}
           className="object-cover"
         />
         <div
@@ -118,7 +119,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         />
         <div className="absolute inset-x-0 bottom-0">
           <div className="mx-auto max-w-[1440px] px-5 pb-24 sm:px-8 sm:pb-16">
-            <Reveal>
+            <div>
               <p className="eyebrow-light">
                 {product.category} — {product.colour}
               </p>
@@ -129,7 +130,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 Explore the character of this stone.
               </p>
               <DetailCta productName={product.name} className="mt-9" />
-            </Reveal>
+            </div>
           </div>
         </div>
       </section>

@@ -12,7 +12,7 @@ const variants: Record<Variant, string> = {
   primary:
     "bg-charcoal text-ivory hover:bg-bronze hover:text-offwhite hover:-translate-y-px",
   bronze:
-    "bg-bronze text-offwhite hover:bg-bronze-deep hover:-translate-y-px",
+    "bg-bronze-deep text-offwhite hover:bg-charcoal hover:-translate-y-px",
   outline:
     "border border-charcoal/30 text-charcoal hover:border-charcoal hover:bg-charcoal hover:text-ivory hover:-translate-y-px",
   light:

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { business, whatsappUrl } from "@/data/business";
+import { ArrowUpRight, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { business } from "@/data/business";
 import { colourSwatch } from "@/data/products";
 import { siloPages } from "@/data/silo-pages";
 import { getAvailableColours } from "@/lib/product-utils";
@@ -19,7 +19,6 @@ const footerGuides = siloPages.slice(0, 4);
 
 export function Footer() {
   const colours = getAvailableColours().slice(0, 6);
-  const wa = whatsappUrl();
 
   return (
     <footer className="mt-auto overflow-hidden border-t border-line-dark bg-charcoal text-ivory">
@@ -74,46 +73,69 @@ export function Footer() {
             <p className="eyebrow-light border-b border-line-dark pb-3">
               Showroom &amp; Contact
             </p>
-            <p className="mt-5 text-sm leading-relaxed text-ivory/75">
-              {business.address}
-            </p>
-            <p className="mt-4">
-              <a
-                href={business.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-underline inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-sand transition-colors hover:text-ivory"
-              >
-                Get Directions
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            </p>
-            {business.phone && (
-              <p className="mt-4 text-sm text-ivory/75">
-                <a href={`tel:${business.phone}`} className="link-underline">
-                  {business.phoneDisplay || business.phone}
-                </a>
+            <div className="mt-5 space-y-3.5 text-sm text-ivory/75">
+              <p className="flex items-start gap-2.5 leading-relaxed">
+                <MapPin
+                  className="mt-1 h-4 w-4 shrink-0 text-sand"
+                  aria-hidden="true"
+                />
+                <span>{business.address}</span>
               </p>
-            )}
-            {business.email && (
-              <p className="mt-1.5 text-sm text-ivory/75">
-                <a href={`mailto:${business.email}`} className="link-underline">
-                  {business.email}
-                </a>
-              </p>
-            )}
-            {wa && (
-              <p className="mt-1.5 text-sm text-ivory/75">
+              <p className="pl-[26px]">
                 <a
-                  href={wa}
+                  href={business.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link-underline"
+                  className="link-underline inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-sand transition-colors hover:text-ivory"
                 >
-                  WhatsApp Enquiry
+                  Get Directions
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </p>
-            )}
+              {(business.phone || business.secondaryPhone) && (
+                <div className="flex items-start gap-2.5">
+                  <Phone
+                    className="mt-0.5 h-4 w-4 shrink-0 text-sand"
+                    aria-hidden="true"
+                  />
+                  <div className="flex flex-col gap-1">
+                    {business.phone && (
+                      <a href={`tel:${business.phone}`} className="link-underline w-fit">
+                        {business.phoneDisplay || business.phone}
+                      </a>
+                    )}
+                    {business.secondaryPhone && (
+                      <a
+                        href={`tel:${business.secondaryPhone}`}
+                        className="link-underline w-fit"
+                      >
+                        {business.secondaryPhoneDisplay || business.secondaryPhone}
+                      </a>
+                    )}
+                  </div>
+                </div>
+              )}
+              {business.email && (
+                <p className="flex items-center gap-2.5">
+                  <Mail
+                    className="h-4 w-4 shrink-0 text-sand"
+                    aria-hidden="true"
+                  />
+                  <a href={`mailto:${business.email}`} className="link-underline break-all">
+                    {business.email}
+                  </a>
+                </p>
+              )}
+              {business.gstin && (
+                <p className="flex items-center gap-2.5 text-xs text-ivory/60">
+                  <ShieldCheck
+                    className="h-4 w-4 shrink-0 text-sand/80"
+                    aria-hidden="true"
+                  />
+                  <span>GSTIN: {business.gstin}</span>
+                </p>
+              )}
+            </div>
           </div>
 
           {/* Col 4: Guides & Reach */}

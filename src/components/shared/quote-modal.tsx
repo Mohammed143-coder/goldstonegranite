@@ -86,7 +86,7 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
     const lines = [
       `Hello ${business.legalName},`,
       "",
-      "I would like to request a quote:",
+      "I would like to request a quote from website:",
       `Name: ${name}`,
       `City: ${city}`,
       `Stone: ${stone}`,

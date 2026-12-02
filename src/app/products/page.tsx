@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
-import { products } from "@/data/products";
+import { Suspense } from "react";
+import dynamic from "next/dynamic";
 import {
   getAvailableApplications,
   getAvailableColours,
 } from "@/lib/product-utils";
 import { pageMetadata } from "@/lib/seo";
 import { ProductsExplorer } from "@/components/products/products-explorer";
-import { FindYourStone } from "@/components/products/find-your-stone";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { PageHero } from "@/components/layout/page-hero";
+
+const FindYourStone = dynamic(() =>
+  import("@/components/products/find-your-stone").then((m) => m.FindYourStone)
+);
 
 export const metadata: Metadata = pageMetadata({
   title: "The Collection — Granite & Natural Stone",
@@ -17,14 +21,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/products",
 });
 
-interface ProductsPageProps {
-  searchParams: Promise<{ colour?: string | string[] }>;
-}
-
-export default async function ProductsPage({ searchParams }: ProductsPageProps) {
-  const { colour } = await searchParams;
-  const colourParam = Array.isArray(colour) ? colour[0] : colour;
-
+export default function ProductsPage() {
   const colours = getAvailableColours();
   const applications = getAvailableApplications();
 
@@ -62,11 +59,12 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
       </section> */}
 
       {/* ── Client explorer (search / filters / comparison) ──────────── */}
-      <ProductsExplorer
-        initialColour={colourParam}
-        colours={colours}
-        applications={applications}
-      />
+      <Suspense fallback={<div className="min-h-[600px]" />}>
+        <ProductsExplorer
+          colours={colours}
+          applications={applications}
+        />
+      </Suspense>
 
       {/* ── Find your stone ──────────────────────────────────────────── */}
       <section className="bg-ivory py-20 sm:py-24">

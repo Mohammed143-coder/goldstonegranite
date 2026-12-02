@@ -69,17 +69,46 @@ export function productMetadata(product: Product): Metadata {
 
 /* --------------------------------- JSON-LD --------------------------------- */
 
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: business.legalName,
+    url: siteUrl,
+    potentialAction: {
+      "@type": "SearchAction",
+      target: `${siteUrl}/products?q={search_term_string}`,
+      "query-input": "required name=search_term_string",
+    },
+  };
+}
+
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "Store"],
     name: business.legalName,
     description: business.description,
     url: siteUrl,
+    logo: `${siteUrl}/images/gold-stone-favicon_io/android-chrome-512x512.png`,
+    image: `${siteUrl}/images/hero/home-hero.jpg`,
     ...(business.email ? { email: business.email } : {}),
     ...(business.phone ? { telephone: business.phone } : {}),
+    ...(business.gstin ? { taxID: business.gstin } : {}),
+    ...(business.founder?.name
+      ? {
+          founder: {
+            "@type": "Person",
+            name: business.founder.name,
+            jobTitle: business.founder.role,
+          },
+        }
+      : {}),
+    ...(business.mapsUrl ? { hasMap: business.mapsUrl } : {}),
     address: {
       "@type": "PostalAddress",
+      streetAddress: business.address,
+      addressLocality: business.city,
       addressRegion: business.state,
       addressCountry: "IN",
     },

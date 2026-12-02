@@ -6,24 +6,23 @@ import { SectionHeading } from "@/components/shared/section-heading";
 const TRUST_CARDS = [
   {
     badge: "Showroom Experience",
-    author: "Homeowner Consultation",
+    author: "SANGEETHA BS",
     context: "Krishnagiri · Full-Slab Viewing",
-    quote:
-      "Walking the showroom racks to compare full granite slabs under real light makes choosing kitchen and flooring tones straightforward.",
+    quote:"Good quality granite at a reasonable price. Excellent customer service and friendly staff. Highly recommended!"
   },
   {
-    badge: "Builder & Trade",
-    author: "Project & Wholesale Enquiries",
+    badge: "Trader",
+    author: "Surya",
     context: "South India · Bulk Support",
     quote:
-      "Direct slab inspection, matching lot selection, and clear communication from initial requirement through loading and site dispatch.",
+      "Great quality Kota stone with a smooth finish and excellent durability. The shop provided good service, reasonable pricing, and a hassle-free purchasing experience. Highly recommended! Gold stone granties.",
   },
   {
     badge: "Material Honesty",
-    author: "Transparent Guidance",
+    author: "Raman Krish",
     context: "Jagadevipalayam · Bargur Taluk",
     quote:
-      "Practical advice on granite colour, finish, and natural variation—helping you match the right stone to daily residential or commercial use.",
+      "Very good quality granite, reasonable price. Staff behaviour also very polite.Excellent collection of granite stones. Highly recommended for house construction.",
   },
 ] as const;
 

@@ -1,9 +1,13 @@
 "use client";
 
 import { useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import { Lightbox } from "@/components/shared/lightbox";
 import type { Product } from "@/data/products";
+
+const Lightbox = dynamic(() =>
+  import("@/components/shared/lightbox").then((m) => m.Lightbox)
+);
 import { productDisplayName } from "@/lib/product-utils";
 import { cn } from "@/lib/utils";
 
@@ -47,6 +51,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
     const by = Math.min(0, Math.max(-maxY, LENS_SIZE / 2 - y * ZOOM));
 
     lens.style.opacity = "1";
+    lens.style.backgroundImage = `url("${active}")`;
     lens.style.transform = `translate(${x - LENS_SIZE / 2}px, ${y - LENS_SIZE / 2}px)`;
     lens.style.backgroundPosition = `${bx}px ${by}px`;
   }
@@ -70,7 +75,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
         onMouseMove={handleMove}
         onMouseLeave={handleLeave}
         data-cursor-label="INSPECT"
-        aria-label={`Inspect ${product.name} texture — open the image viewer`}
+        aria-label={`Inspect texture — ${product.name}, open the image viewer`}
         className="relative block aspect-[4/3] w-full cursor-pointer overflow-hidden border-line bg-sand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze border lg:aspect-[16/10]"
       >
         <Image
@@ -90,7 +95,6 @@ export function ProductGallery({ product }: ProductGalleryProps) {
           style={{
             width: LENS_SIZE,
             height: LENS_SIZE,
-            backgroundImage: `url("${active}")`,
             backgroundSize: `${ZOOM * 100}% ${ZOOM * 100}%`,
             backgroundRepeat: "no-repeat",
           }}

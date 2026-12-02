@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Lightbox } from "@/components/shared/lightbox";
 import { SectionHeading } from "@/components/shared/section-heading";
 
-const LENS_SRC = "/images/products/black-galaxy/hero.jpg";
+const LENS_SRC = "/images/products/black-galaxy/closeup.webp";
 const LENS_ALT =
   "Black Galaxy granite slab with golden mineral sparkle on a deep black base";
 
@@ -84,7 +84,7 @@ export function TextureLens() {
                 ref={zoomRef}
                 className="h-full w-full"
                 style={{
-                  backgroundImage: `url(${LENS_SRC})`,
+                  backgroundImage: active ? `url(${LENS_SRC})` : undefined,
                   backgroundSize: "200% 200%",
                   backgroundPosition: "50% 50%",
                 }}

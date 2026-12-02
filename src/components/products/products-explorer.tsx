@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown, Search, X } from "lucide-react";
@@ -15,6 +16,7 @@ import {
 import { cn } from "@/lib/utils";
 
 const MAX_COMPARE = 3;
+const INITIAL_VISIBLE = 4;
 const ALL_SWATCH = "linear-gradient(135deg, #1c1c1a 0%, #d8ccba 100%)";
 
 interface ProductsExplorerProps {
@@ -43,19 +45,48 @@ export function ProductsExplorer({
   colours,
   applications,
 }: ProductsExplorerProps) {
-  const [query, setQuery] = useState("");
+  const searchParams = useSearchParams();
+  const urlColour = searchParams.get("colour");
+  const urlQuery = searchParams.get("q") ?? "";
+  const resolvedInitialColour = urlColour ?? initialColour;
+
+  const [query, setQuery] = useState(urlQuery);
   const [colour, setColour] = useState(
-    initialColour && colours.includes(initialColour) ? initialColour : "All"
+    resolvedInitialColour && colours.includes(resolvedInitialColour)
+      ? resolvedInitialColour
+      : "All"
   );
   const [application, setApplication] = useState("All");
   const [compare, setCompare] = useState<string[]>([]);
   const [overlayOpen, setOverlayOpen] = useState(false);
+  const [showAll, setShowAll] = useState(false);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const sentinelRef = useRef<HTMLDivElement>(null);
 
   const filtered = useMemo(
     () => applyFilters({ query, colour, application }),
     [query, colour, application]
   );
+
+  useEffect(() => {
+    if (showAll) return;
+    const el = sentinelRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setShowAll(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShowAll(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "200px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [showAll]);
 
   const selected = useMemo(
     () =>
@@ -202,20 +233,28 @@ export function ProductsExplorer({
         </div>
 
         {filtered.length > 0 ? (
-          <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {filtered.map((product) => (
-              <div
-                key={product.slug}
-                className="animate-in fade-in slide-in-from-bottom-2 duration-500"
-              >
-                <ProductCard
-                  product={product}
-                  onCompare={toggleCompare}
-                  comparing={compare.includes(product.slug)}
-                />
-              </div>
-            ))}
-          </div>
+          <>
+            <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {(showAll || hasActiveFilters
+                ? filtered
+                : filtered.slice(0, INITIAL_VISIBLE)
+              ).map((product) => (
+                <div
+                  key={product.slug}
+                  className="animate-in fade-in slide-in-from-bottom-2 duration-500"
+                >
+                  <ProductCard
+                    product={product}
+                    onCompare={toggleCompare}
+                    comparing={compare.includes(product.slug)}
+                  />
+                </div>
+              ))}
+            </div>
+            {!showAll && !hasActiveFilters && filtered.length > INITIAL_VISIBLE && (
+              <div ref={sentinelRef} aria-hidden className="h-4 w-full" />
+            )}
+          </>
         ) : (
           <div className="py-20 text-center">
             <p className="display-2 text-4xl text-charcoal sm:text-5xl">

@@ -21,8 +21,8 @@ export function AboutFounder() {
           <div className="relative mx-auto max-w-md lg:max-w-none">
             <div className="relative aspect-[4/5] overflow-hidden bg-charcoal">
               <Image
-                src="/images/about/craft-01.jpg"
-                alt="Founder of Goldstone Granites at the Krishnagiri stone yard"
+                src="/images/showroom/gold-stone-granite-founder.webp"
+                alt={`${business.founder.name}, ${business.founder.role} of ${business.legalName}, Krishnagiri`}
                 fill
                 quality={80}
                 sizes="(min-width: 1024px) 42vw, 100vw"
@@ -33,9 +33,9 @@ export function AboutFounder() {
                 className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-transparent"
               />
               <div className="absolute inset-x-0 bottom-0 p-6 text-ivory">
-                <p className="eyebrow-light">Founder &amp; Proprietor</p>
+                <p className="eyebrow-light">{business.founder.role}</p>
                 <p className="display-2 mt-1 text-xl sm:text-2xl">
-                  Goldstone Granites
+                  {business.founder.name}
                 </p>
               </div>
             </div>

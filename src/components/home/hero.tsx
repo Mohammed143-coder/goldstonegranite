@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { StoneButton, StoneLink } from "@/components/shared/stone-button";
@@ -17,7 +18,26 @@ export function Hero() {
   const bgRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const cueLineRef = useRef<HTMLSpanElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoReady, setVideoReady] = useState(false);
   const { openQuote } = useQuote();
+
+  // Load hero video on first user interaction so initial page load stays ~550 KiB.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || prefersReducedMotion()) return;
+    const events = ["pointerdown", "scroll", "keydown"] as const;
+    const startVideo = () => {
+      events.forEach((ev) => window.removeEventListener(ev, startVideo));
+      video.src = "/videos/stones-hero.mp4";
+      video.load();
+      video.play().catch(() => {});
+    };
+    events.forEach((ev) =>
+      window.addEventListener(ev, startVideo, { once: true, passive: true })
+    );
+    return () => events.forEach((ev) => window.removeEventListener(ev, startVideo));
+  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -148,37 +168,48 @@ export function Hero() {
           className="absolute inset-0 bg-gradient-to-r from-charcoal/45 via-transparent to-transparent"
         />
       </div> */}
-      {/* Background video + gradient overlays */}
-<div
-  ref={bgRef}
-  className="absolute inset-0 overflow-hidden will-change-transform"
->
-  <video
-    muted
-    loop
-    playsInline
-    autoPlay
-    preload="metadata"
-    poster="/images/hero/home-hero.jpg"
-    aria-hidden="true"
-    tabIndex={-1}
-    className="absolute inset-0 h-full w-full object-cover object-center"
-  >
-    <source src="/videos/stones-hero.mp4" type="video/mp4" />
-  </video>
+      {/* Background poster + deferred video + gradient overlays */}
+      <div
+        ref={bgRef}
+        className="absolute inset-0 overflow-hidden will-change-transform"
+      >
+        <Image
+          src="/images/hero/home-hero.jpg"
+          alt=""
+          aria-hidden="true"
+          fill
+          priority
+          fetchPriority="high"
+          quality={70}
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <video
+          ref={videoRef}
+          muted
+          loop
+          playsInline
+          preload="none"
+          onCanPlay={() => setVideoReady(true)}
+          aria-hidden="true"
+          tabIndex={-1}
+          className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${
+            videoReady ? "opacity-100" : "opacity-0"
+          }`}
+        />
 
-  {/* Dark overlay */}
-  <div
-    aria-hidden
-    className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/30 to-charcoal/25"
-  />
+        {/* Dark overlay */}
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/30 to-charcoal/25"
+        />
 
-  {/* Left-side readability overlay */}
-  <div
-    aria-hidden
-    className="absolute inset-0 bg-gradient-to-r from-charcoal/45 via-transparent to-transparent"
-  />
-</div>
+        {/* Left-side readability overlay */}
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-gradient-to-r from-charcoal/45 via-transparent to-transparent"
+        />
+      </div>
 
       {/* Content — bottom-left */}
       <div className="absolute inset-0 flex items-end">
@@ -197,14 +228,14 @@ export function Hero() {
           <h1 className="display-1 text-ivory">
             <span
               data-hero-line
-              style={{ transform: "translateY(40px)", opacity: 0 }}
+              style={{ transform: "translateY(16px)" }}
               className="block text-[15vw] leading-[0.9] sm:text-[11vw] lg:text-[9rem]"
             >
               Natural
             </span>
             <span
               data-hero-line
-              style={{ transform: "translateY(40px)", opacity: 0 }}
+              style={{ transform: "translateY(16px)" }}
               className="block text-[15vw] leading-[0.9] sm:text-[11vw] lg:text-[9rem]"
             >
               <span className="serif-accent font-medium normal-case tracking-normal">

@@ -7,11 +7,26 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import { Reveal } from "@/components/shared/reveal";
 
 const STEPS = [
-  { word: "GRANITE", caption: "Chima Pink — natural stone with real depth and weight." },
-  { word: "TEXTURE", caption: "Fine dark and ivory mineral flecks catch light evenly." },
-  { word: "COLOUR", caption: "Warm salmon-pink tones with a clean, uniform grain." },
-  { word: "MATERIAL", caption: "Dense, heat-resistant slabs for floors and countertops." },
-  { word: "SPACE", caption: "Built to anchor homes, staircases, and commercial halls." },
+  {
+    word: "GRANITE",
+    caption: "100% natural granite slabs — real depth, never a print.",
+  },
+  {
+    word: "TEXTURE",
+    caption: "Polished, leather, and flamed finishes for every light.",
+  },
+  {
+    word: "COLOUR",
+    caption: "From jet blacks and crisp whites to warm natural grains.",
+  },
+  {
+    word: "MATERIAL",
+    caption: "Dense & heat-resistant 18–20mm slabs built for kitchens, staircases and flooring.",
+  },
+  {
+    word: "SPACE",
+    caption: "Factory-direct from Krishnagiri for homes and projects.",
+  },
 ] as const;
 
 const pad = (n: number) => String(n).padStart(2, "0");

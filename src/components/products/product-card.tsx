@@ -35,7 +35,6 @@ export function ProductCard({
       <Link
         href={`/products/${product.slug}`}
         data-cursor-label="VIEW STONE"
-        aria-label={`View ${product.name} — ${product.colour} ${product.category.toLowerCase()}`}
         className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze"
       >
         {/* Image */}
@@ -47,7 +46,7 @@ export function ProductCard({
               `${productDisplayName(product)} slab — ${product.colour.toLowerCase()} natural stone at Goldstone Granites, Krishnagiri`
             }
             fill
-            sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
+            sizes="(min-width: 1280px) 25vw, (min-width: 640px) 45vw, 340px"
             quality={70}
             className={cn(
               "object-cover",
@@ -80,7 +79,7 @@ export function ProductCard({
           />
 
           {/* Product name */}
-          <h3
+          <h2
             className={cn(
               "mt-3 text-sm font-bold uppercase",
               "tracking-[0.14em]",
@@ -90,7 +89,7 @@ export function ProductCard({
             )}
           >
             {product.name}
-          </h3>
+          </h2>
 
           {/* Colour + category */}
           <p className="mt-1 text-xs text-stonegray">

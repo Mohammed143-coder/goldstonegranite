@@ -4,11 +4,40 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/data/products";
-import { getHorizontalCollection } from "@/lib/product-utils";
+import { getProductBySlug } from "@/lib/product-utils";
 import { gsap } from "@/lib/gsap";
 import { SectionHeading } from "@/components/shared/section-heading";
 
-const items = getHorizontalCollection().slice(0, 8);
+const TOP_SELLING_SPEC: {
+  key: string;
+  slug: string;
+  name?: string;
+  image?: string;
+}[] = [
+  { key: "black-galaxy", slug: "black-galaxy" },
+  { key: "black-pearl", slug: "black-pearl" },
+  { key: "steel-grey", slug: "steel-grey" },
+  { key: "moon-white", slug: "moon-white" },
+  { key: "indian-juparana", slug: "indian-juparana" },
+  { key: "tan-brown-lapotra", slug: "tan-brown-lapotra" },
+  { key: "kota-stone", slug: "kota-stone" },
+  { key: "star-white", slug: "star-white" },
+];
+
+const items = TOP_SELLING_SPEC.flatMap((spec) => {
+  const product = getProductBySlug(spec.slug);
+  if (!product) return [];
+  return [
+    {
+      key: spec.key,
+      product: {
+        ...product,
+        name: spec.name ?? product.name,
+        images: spec.image ? [spec.image] : product.images,
+      },
+    },
+  ];
+});
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -92,9 +121,9 @@ export function HorizontalCollection() {
             </div>
           </div>
 
-          {items.map((product, i) => (
+          {items.map(({ key, product }, i) => (
             <CollectionPanel
-              key={product.slug}
+              key={key}
               product={product}
               index={i + 1}
               className="h-[68vh] w-[42vw]"
@@ -127,9 +156,9 @@ export function HorizontalCollection() {
               </p>
             </div>
           </div>
-          {items.map((product, i) => (
+          {items.map(({ key, product }, i) => (
             <CollectionPanel
-              key={product.slug}
+              key={key}
               product={product}
               index={i + 1}
               className="h-[60vh] w-[78vw] snap-center"

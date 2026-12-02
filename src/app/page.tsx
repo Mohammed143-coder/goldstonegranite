@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMetadata, organizationJsonLd } from "@/lib/seo";
+import { pageMetadata, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { business } from "@/data/business";
 import { Hero } from "@/components/home/hero";
 import { Intro } from "@/components/home/intro";
@@ -29,6 +29,10 @@ export default function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd()) }}
       />
       {/* 1. Attract & Immerse */}
       <Hero />

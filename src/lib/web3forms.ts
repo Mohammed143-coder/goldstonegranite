@@ -19,7 +19,9 @@ export interface SubmitResult {
   message: string;
 }
 
-const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
+const ACCESS_KEY =
+  process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ||
+  "c05d2ba7-ba48-4f06-abdd-eb60049bfae9";
 
 export async function submitEnquiry(payload: EnquiryPayload): Promise<SubmitResult> {
   if (payload.honeypot) {

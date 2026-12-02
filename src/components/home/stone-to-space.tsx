@@ -8,7 +8,7 @@ import { SectionHeading } from "@/components/shared/section-heading";
 const STEPS = [
   {
     word: "STONE",
-    img: "/images/products/black-galaxy/hero.jpg",
+    img: "/images/products/black-pearl/hero.jpg",
     alt: "Black Galaxy granite slab with golden mineral sparkle",
     line: "Every space begins with a slab — grain, depth and sparkle.",
   },

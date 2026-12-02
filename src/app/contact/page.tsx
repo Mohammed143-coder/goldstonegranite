@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
 import { business, whatsappUrl } from "@/data/business";
@@ -19,15 +20,7 @@ const nextSteps = [
   "You visit the showroom — or we send you the details.",
 ];
 
-interface ContactPageProps {
-  searchParams: Promise<{ product?: string | string[] | undefined }>;
-}
-
-export default async function ContactPage({ searchParams }: ContactPageProps) {
-  const params = await searchParams;
-  const initialProduct =
-    typeof params.product === "string" ? params.product : "";
-
+export default function ContactPage() {
   const whatsapp = whatsappUrl();
   const hasChannels = Boolean(business.phone || whatsapp || business.email);
 
@@ -86,6 +79,11 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               <p className="mt-2 text-sm leading-relaxed text-stonegray">
                 Full slabs on display — walk in and compare in person.
               </p>
+              {business.gstin && (
+                <p className="mt-2 text-xs font-medium tracking-wide text-stonegray">
+                  GSTIN: {business.gstin}
+                </p>
+              )}
             </div>
 
             {/* Directions */}
@@ -119,6 +117,17 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                       >
                         <Phone className="h-4 w-4 text-bronze" aria-hidden />
                         {business.phoneDisplay || business.phone}
+                      </a>
+                    </li>
+                  )}
+                  {business.secondaryPhone && (
+                    <li>
+                      <a
+                        href={`tel:${business.secondaryPhone}`}
+                        className="inline-flex items-center gap-2.5 text-sm font-semibold text-charcoal transition-colors hover:text-bronze"
+                      >
+                        <Phone className="h-4 w-4 text-bronze" aria-hidden />
+                        {business.secondaryPhoneDisplay || business.secondaryPhone}
                       </a>
                     </li>
                   )}
@@ -166,7 +175,9 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
 
           {/* RIGHT — enquiry form card */}
           <div className="border border-line bg-offwhite p-6 shadow-[0_1px_30px_rgba(28,28,26,0.05)] sm:p-10">
-            <EnquiryForm initialProduct={initialProduct} />
+            <Suspense fallback={<div className="min-h-[480px]" />}>
+              <EnquiryForm />
+            </Suspense>
           </div>
         </div>
       </section>

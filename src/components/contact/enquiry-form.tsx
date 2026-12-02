@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { StoneButton } from "@/components/shared/stone-button";
 import { submitEnquiry } from "@/lib/web3forms";
@@ -77,11 +78,13 @@ function FieldLabel({
 }
 
 export function EnquiryForm({ initialProduct = "" }: EnquiryFormProps) {
+  const searchParams = useSearchParams();
+  const productFromUrl = searchParams.get("product") ?? initialProduct;
   const [values, setValues] = useState({
     name: "",
     phone: "",
     email: "",
-    product: initialProduct,
+    product: productFromUrl,
     quantity: "",
     application: "",
     location: "",
