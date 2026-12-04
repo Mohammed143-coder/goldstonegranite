@@ -8,7 +8,7 @@ import {
   getSiloProducts,
   siloPages,
 } from "@/data/silo-pages";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { PageHero } from "@/components/layout/page-hero";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Reveal } from "@/components/shared/reveal";
@@ -155,6 +155,19 @@ export default async function SiloGuidePage({
         </div>
       </section>
 
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            webPageJsonLd({
+              type: "WebPage",
+              title: page.title,
+              description: page.metaDescription,
+              path: `/${page.slug}`,
+            })
+          ),
+        }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

@@ -8,6 +8,7 @@ import { MobileActionBar, MobileActionBarSpacer } from "@/components/layout/mobi
 import { QuoteProvider } from "@/components/shared/quote-modal";
 import { ScrollProgress } from "@/components/shared/scroll-progress";
 import { business, siteUrl } from "@/data/business";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
 const Toaster = dynamic(() =>
   import("@/components/ui/toaster").then((m) => m.Toaster)
@@ -41,12 +42,18 @@ export const metadata: Metadata = {
   },
   description: business.description,
   keywords: [
-    "granite Krishnagiri",
+    "best granites in Krishnagiri",
     "natural stone Tamil Nadu",
-    "granite showroom",
+    "Top granite showroom in Krishnagiri",
     "Black Galaxy granite",
-    "granite supplier",
-    "Goldstone Granites",
+    "granite supplier in Krishnagiri",
+    "Goldstone Granites Krishnagiri",
+    "Black Granite",
+    "Granite slabs in Krishnagiri",
+    "Natural Granite Supplier in Krishnagiri",
+    "Granite Showroom in Krishnagiri",
+    "Granite Manufacturers in Krishnagiri",
+    "Granite Exporters in Krishnagiri"
   ],
   authors: [{ name: business.legalName }],
   icons: {
@@ -94,6 +101,16 @@ export default function RootLayout({
         className={`${manrope.variable} ${cormorant.variable} antialiased bg-background text-foreground flex min-h-screen flex-col`}
       >
         <QuoteProvider>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(organizationJsonLd()),
+            }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd()) }}
+          />
           <a
             href="#main"
             className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-charcoal focus:px-4 focus:py-2 focus:text-ivory"

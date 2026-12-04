@@ -8,10 +8,10 @@
 export const business = {
   name: "Goldstone Granites",
   legalName: "Goldstone Granites",
-  category: "Granite, Marble & Natural Stone",
+  category: "Granite & Natural Stone",
   tagline: "Stone that defines space.",
   description:
-    "Goldstone Granites is a granite, marble and natural stone showroom and wholesale supplier in Jagadevipalayam, Bargur Taluk, Krishnagiri District, Tamil Nadu, serving customers across South India.",
+    "Goldstone Granites is a premier granite and natural stone showroom and wholesale supplier in Jagadevipalayam, Bargur Taluk, Krishnagiri District, Tamil Nadu, serving customers across South India.",
   city: "Krishnagiri",
   region: "Jagadevipalayam, Bargur Taluk, Krishnagiri",
   state: "Tamil Nadu",

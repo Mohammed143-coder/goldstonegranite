@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { business, whatsappUrl } from "@/data/business";
 import { StoneLink } from "@/components/shared/stone-button";
 import { EnquiryForm } from "@/components/contact/enquiry-form";
@@ -181,6 +181,32 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            webPageJsonLd({
+              type: "ContactPage",
+              title: "Contact — Let's Find Your Stone",
+              description:
+                "Visit the Goldstone Granites showroom in Jagadevipalayam, Bargur Taluk, Krishnagiri District, Tamil Nadu, or send an enquiry about granite and natural stone for your project.",
+              path: "/contact",
+            })
+          ),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            breadcrumbJsonLd([
+              { name: "Home", path: "/" },
+              { name: "Contact", path: "/contact" },
+            ])
+          ),
+        }}
+      />
     </>
   );
 }

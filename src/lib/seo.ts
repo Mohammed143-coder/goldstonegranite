@@ -69,12 +69,20 @@ export function productMetadata(product: Product): Metadata {
 
 /* --------------------------------- JSON-LD --------------------------------- */
 
+export const SITE_IDS = {
+  website: `${siteUrl}/#website`,
+  organization: `${siteUrl}/#organization`,
+} as const;
+
 export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": SITE_IDS.website,
     name: business.legalName,
     url: siteUrl,
+    inLanguage: "en-IN",
+    publisher: { "@id": SITE_IDS.organization },
     potentialAction: {
       "@type": "SearchAction",
       target: `${siteUrl}/products?q={search_term_string}`,
@@ -84,16 +92,23 @@ export function websiteJsonLd() {
 }
 
 export function organizationJsonLd() {
+  const phones = [business.phone, business.secondaryPhone].filter(Boolean);
   return {
     "@context": "https://schema.org",
     "@type": ["Organization", "Store"],
+    "@id": SITE_IDS.organization,
     name: business.legalName,
     description: business.description,
     url: siteUrl,
-    logo: `${siteUrl}/images/gold-stone-favicon_io/android-chrome-512x512.png`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${siteUrl}/images/gold-stone-favicon_io/android-chrome-512x512.png`,
+      width: 512,
+      height: 512,
+    },
     image: `${siteUrl}/images/hero/home-hero.jpg`,
     ...(business.email ? { email: business.email } : {}),
-    ...(business.phone ? { telephone: business.phone } : {}),
+    ...(phones.length > 0 ? { telephone: phones } : {}),
     ...(business.gstin ? { taxID: business.gstin } : {}),
     ...(business.founder?.name
       ? {
@@ -116,16 +131,63 @@ export function organizationJsonLd() {
   };
 }
 
+export function webPageJsonLd(options: {
+  type?: "WebPage" | "CollectionPage" | "ContactPage" | "AboutPage";
+  title: string;
+  description: string;
+  path: string;
+}) {
+  const url = `${siteUrl}${options.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": options.type ?? "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: options.title,
+    description: options.description,
+    inLanguage: "en-IN",
+    isPartOf: { "@id": SITE_IDS.website },
+    about: { "@id": SITE_IDS.organization },
+  };
+}
+
 export function productJsonLd(product: Product) {
-  // Only factual properties. No price / offers / reviews / ratings — not verified.
+  const url = `${siteUrl}/products/${product.slug}`;
+  const additionalProperty = [
+    ...(product.finish
+      ? [
+          {
+            "@type": "PropertyValue",
+            name: "Surface Finish",
+            value: product.finish,
+          },
+        ]
+      : []),
+    ...(product.origin
+      ? [
+          {
+            "@type": "PropertyValue",
+            name: "Origin",
+            value: product.origin,
+          },
+        ]
+      : []),
+  ];
+
+  // Only factual properties. No price / reviews / ratings — not verified.
   return {
     "@context": "https://schema.org",
     "@type": "Product",
+    "@id": `${url}#product`,
+    url,
     name: productDisplayName(product),
     description: product.description,
     category: product.category,
+    color: product.colour,
+    material: product.category === "Granite" ? "Natural Granite" : product.category,
     image: product.images.map((i) => `${siteUrl}${i}`),
     ...(product.sku ? { sku: product.sku } : {}),
+    ...(additionalProperty.length > 0 ? { additionalProperty } : {}),
     brand: { "@type": "Brand", name: business.legalName },
     ...(business.phone
       ? {
@@ -135,7 +197,8 @@ export function productJsonLd(product: Product) {
               product.availability === "available"
                 ? "https://schema.org/InStock"
                 : "https://schema.org/PreOrder",
-            url: `${siteUrl}/products/${product.slug}`,
+            url,
+            seller: { "@id": SITE_IDS.organization },
           },
         }
       : {}),

@@ -5,7 +5,7 @@ import {
   getAvailableApplications,
   getAvailableColours,
 } from "@/lib/product-utils";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { ProductsExplorer } from "@/components/products/products-explorer";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { PageHero } from "@/components/layout/page-hero";
@@ -77,6 +77,32 @@ export default function ProductsPage() {
           <FindYourStone colours={colours} />
         </div>
       </section>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            webPageJsonLd({
+              type: "CollectionPage",
+              title: "The Collection — Granite & Natural Stone",
+              description:
+                "Explore granite and natural stone by colour, finish and application. Goldstone Granites, Krishnagiri.",
+              path: "/products",
+            })
+          ),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            breadcrumbJsonLd([
+              { name: "Home", path: "/" },
+              { name: "Products", path: "/products" },
+            ])
+          ),
+        }}
+      />
     </>
   );
 }

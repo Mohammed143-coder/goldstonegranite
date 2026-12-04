@@ -211,11 +211,11 @@ export function Hero() {
         />
       </div>
 
-      {/* Content — bottom-left */}
-      <div className="relative flex min-h-svh items-end pt-16 sm:absolute sm:inset-0 sm:min-h-0 sm:pt-0">
+      {/* Content — centered on mobile for balanced clearance; bottom-left on sm+ */}
+      <div className="relative flex min-h-svh items-center pt-20 sm:absolute sm:inset-0 sm:min-h-0 sm:items-end sm:pt-0">
         <div
           ref={contentRef}
-          className="mx-auto w-full max-w-[1440px] px-5 pb-10 sm:px-8 sm:pb-28 lg:pb-32"
+          className="mx-auto w-full max-w-[1440px] px-5 pb-24 pt-4 sm:px-8 sm:pb-28 sm:pt-0 lg:pb-32"
         >
           <p
             data-hero-fade
@@ -229,7 +229,7 @@ export function Hero() {
             <span
               data-hero-line
               style={{ transform: "translateY(16px)" }}
-              className="block text-[14vw] leading-[0.9] sm:text-[11vw] lg:text-[9rem]"
+              className="block text-[14vw] leading-[0.9] lg:text-[9rem]"
             >
               Natural
             </span>
@@ -247,7 +247,7 @@ export function Hero() {
           <p
             data-hero-fade
             style={{ transform: "translateY(16px)", opacity: 0 }}
-            className="mt-4 text-xs uppercase tracking-[0.22em] text-ivory/85 sm:mt-6 sm:text-sm sm:tracking-[0.3em]"
+            className="mt-4 text-sm uppercase tracking-[0.22em] text-ivory/85 sm:mt-6 sm:text-sm sm:tracking-[0.3em]"
           >
             STONE THAT MAKES THE SPACE.
           </p>
@@ -262,7 +262,7 @@ export function Hero() {
           <p
             data-hero-fade
             style={{ transform: "translateY(16px)", opacity: 0 }}
-            className="mt-4 max-w-md text-sm leading-relaxed text-ivory/70 sm:mt-6 sm:text-base"
+            className="mt-4 max-w-md text-sm leading-relaxed text-ivory/70 sm:mt-6 lg:text-base"
           >
 Goldstone Granites, Krishnagiri's wholesale granite showroom, supplies top notch slabs for homes, interiors, and projects across South India.          </p>
 
