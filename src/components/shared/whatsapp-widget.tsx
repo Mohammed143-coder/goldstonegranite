@@ -14,7 +14,7 @@ export function WhatsAppWidget() {
       target={wa ? "_blank" : undefined}
       rel={wa ? "noopener noreferrer" : undefined}
       aria-label="Chat with Goldstone Granites on WhatsApp"
-      className="fixed bottom-20 right-4 z-[66] flex h-13 w-13 animate-bounce items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze motion-reduce:animate-none md:bottom-16 md:right-6 md:h-14 md:w-14"
+      className="fixed bottom-[4.25rem] right-3 z-[66] flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze md:bottom-16 md:right-5 md:h-13 md:w-13"
     >
       <svg
         aria-hidden="true"

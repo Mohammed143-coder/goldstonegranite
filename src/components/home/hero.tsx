@@ -299,7 +299,7 @@ Goldstone Granites, Krishnagiri's wholesale granite showroom, supplies top notch
         data-hero-fade
         aria-hidden
         style={{ transform: "translateY(16px)", opacity: 0 }}
-        className="pointer-events-none absolute bottom-10 right-8 hidden lg:block"
+        className="pointer-events-none absolute bottom-36 right-8 hidden lg:block"
       >
         <p className="eyebrow-light text-[10px] tracking-[0.45em] [writing-mode:vertical-rl]">
           KRISHNAGIRI • TAMIL NADU
