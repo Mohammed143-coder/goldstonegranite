@@ -1,20 +1,17 @@
 "use client";
 
-import { Phone, MessageCircle, FileText } from "lucide-react";
-import { business, whatsappUrl } from "@/data/business";
+import { Phone, FileText } from "lucide-react";
+import { business } from "@/data/business";
 import { useQuote } from "@/components/shared/quote-modal";
 
 /**
- * Mobile bottom action bar — CALL / WHATSAPP / QUOTE.
- * Hidden automatically when phone/whatsapp are not configured.
- * Respects bottom safe-area insets and never covers the footer
- * (a spacer is rendered in layout.tsx).
+ * Mobile bottom action bar — CALL / QUOTE.
+ * Respects bottom safe-area insets and never covers the footer.
  */
 export function MobileActionBar() {
   const { openQuote } = useQuote();
-  const wa = whatsappUrl();
 
-  if (!business.phone && !wa) {
+  if (!business.phone) {
     return (
       <div className="fixed inset-x-0 bottom-0 z-[65] border-t border-line bg-offwhite/95 px-4 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] pt-2.5 backdrop-blur-md md:hidden">
         <button
@@ -29,27 +26,14 @@ export function MobileActionBar() {
   }
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-[65] grid grid-cols-3 border-t border-line bg-offwhite/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
-      {business.phone && (
-        <a
-          href={`tel:${business.phone}`}
-          className="flex h-14 flex-col items-center justify-center gap-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-charcoal"
-        >
-          <Phone className="h-4 w-4" aria-hidden />
-          Call
-        </a>
-      )}
-      {wa && (
-        <a
-          href={wa}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex h-14 flex-col items-center justify-center gap-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-charcoal"
-        >
-          <MessageCircle className="h-4 w-4" aria-hidden />
-          WhatsApp
-        </a>
-      )}
+    <div className="fixed inset-x-0 bottom-0 z-[65] grid grid-cols-2 border-t border-line bg-offwhite/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
+      <a
+        href={`tel:${business.phone}`}
+        className="flex h-14 flex-col items-center justify-center gap-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-charcoal"
+      >
+        <Phone className="h-4 w-4" aria-hidden />
+        Call
+      </a>
       <button
         onClick={() => openQuote()}
         className="flex h-14 flex-col items-center justify-center gap-0.5 bg-charcoal text-[10px] font-semibold uppercase tracking-[0.16em] text-ivory"

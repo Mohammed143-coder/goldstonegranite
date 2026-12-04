@@ -64,20 +64,21 @@ export function Header() {
   }
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-[70] transition-all duration-500",
-        scrolled
-          ? "border-b border-line/80 bg-offwhite/90 shadow-[0_1px_24px_rgba(28,28,26,0.06)] backdrop-blur-md"
-          : "bg-transparent"
-      )}
-    >
-      <div
+    <>
+      <header
         className={cn(
-          "mx-auto flex max-w-[1440px] items-center justify-between px-5 transition-all duration-500 sm:px-8",
-          scrolled ? "h-16" : "h-20"
+          "fixed inset-x-0 top-0 z-[70] transition-all duration-500",
+          scrolled || menuOpen
+            ? "border-b border-line/80 bg-offwhite/95 shadow-[0_1px_24px_rgba(28,28,26,0.06)] backdrop-blur-md"
+            : "bg-transparent"
         )}
       >
+        <div
+          className={cn(
+            "mx-auto flex max-w-[1440px] items-center justify-between px-5 transition-all duration-500 sm:px-8",
+            scrolled || menuOpen ? "h-16" : "h-20"
+          )}
+        >
         {/* Logo */}
         <Link
           href="/"
@@ -156,11 +157,12 @@ export function Header() {
           {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </div>
+      </header>
 
-      {/* Mobile menu */}
+      {/* Mobile menu — rendered outside <header> so backdrop-blur doesn't trap fixed positioning */}
       <div
         className={cn(
-          "fixed inset-x-0 top-16 bottom-0 z-[60] flex flex-col bg-offwhite transition-all duration-400 md:hidden",
+          "fixed inset-x-0 top-16 bottom-0 z-[65] flex flex-col bg-offwhite transition-all duration-400 md:hidden",
           menuOpen
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-2 opacity-0"
@@ -207,6 +209,6 @@ export function Header() {
           </p>
         </div>
       </div>
-    </header>
+    </>
   );
 }

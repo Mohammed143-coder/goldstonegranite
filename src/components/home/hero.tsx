@@ -132,7 +132,7 @@ export function Hero() {
     <section
       ref={sectionRef}
       aria-label="Goldstone Granites — granite and natural stone showroom"
-      className="grain relative h-svh min-h-[620px] overflow-hidden bg-charcoal"
+      className="grain relative min-h-svh overflow-hidden bg-charcoal sm:h-svh sm:min-h-[620px]"
     >
       {/* Background image + gradient overlays */}
       {/* <div ref={bgRef} className="absolute inset-0 will-change-transform">
@@ -212,15 +212,15 @@ export function Hero() {
       </div>
 
       {/* Content — bottom-left */}
-      <div className="absolute inset-0 flex items-end">
+      <div className="relative flex min-h-svh items-end pt-16 sm:absolute sm:inset-0 sm:min-h-0 sm:pt-0">
         <div
           ref={contentRef}
-          className="mx-auto w-full max-w-[1440px] px-5 pb-24 sm:px-8 sm:pb-28 lg:pb-32"
+          className="mx-auto w-full max-w-[1440px] px-5 pb-10 sm:px-8 sm:pb-28 lg:pb-32"
         >
           <p
             data-hero-fade
             style={{ transform: "translateY(16px)", opacity: 0 }}
-            className="eyebrow-light mb-5 text-[10px] sm:text-[11px]"
+            className="eyebrow-light mb-3 text-[10px] tracking-[0.18em] sm:mb-5 sm:text-[11px] sm:tracking-[0.26em]"
           >
             GOLDSTONE GRANITES &middot; KRISHNAGIRI
           </p>
@@ -229,14 +229,14 @@ export function Hero() {
             <span
               data-hero-line
               style={{ transform: "translateY(16px)" }}
-              className="block text-[15vw] leading-[0.9] sm:text-[11vw] lg:text-[9rem]"
+              className="block text-[14vw] leading-[0.9] sm:text-[11vw] lg:text-[9rem]"
             >
               Natural
             </span>
             <span
               data-hero-line
               style={{ transform: "translateY(16px)" }}
-              className="block text-[15vw] leading-[0.9] sm:text-[11vw] lg:text-[9rem]"
+              className="block text-[14vw] leading-[0.9] sm:text-[11vw] lg:text-[9rem]"
             >
               <span className="serif-accent font-medium normal-case tracking-normal">
                 stones
@@ -247,7 +247,7 @@ export function Hero() {
           <p
             data-hero-fade
             style={{ transform: "translateY(16px)", opacity: 0 }}
-            className="mt-6 text-xs uppercase tracking-[0.3em] text-ivory/85 sm:text-sm"
+            className="mt-4 text-xs uppercase tracking-[0.22em] text-ivory/85 sm:mt-6 sm:text-sm sm:tracking-[0.3em]"
           >
             STONE THAT MAKES THE SPACE.
           </p>
@@ -256,20 +256,20 @@ export function Hero() {
             data-hero-rule
             aria-hidden
             style={{ transform: "scaleX(0)", transformOrigin: "left center" }}
-            className="mt-6 block h-px w-44 bg-bronze"
+            className="mt-4 block h-px w-44 bg-bronze sm:mt-6"
           />
 
           <p
             data-hero-fade
             style={{ transform: "translateY(16px)", opacity: 0 }}
-            className="mt-6 max-w-md text-sm leading-relaxed text-ivory/70 sm:text-base"
+            className="mt-4 max-w-md text-sm leading-relaxed text-ivory/70 sm:mt-6 sm:text-base"
           >
 Goldstone Granites, Krishnagiri's wholesale granite showroom, supplies top notch slabs for homes, interiors, and projects across South India.          </p>
 
           <div
             data-hero-fade
             style={{ transform: "translateY(16px)", opacity: 0 }}
-            className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4"
+            className="mt-5 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center sm:gap-4"
           >
             <StoneLink href="/products" variant="light" withArrow size="lg">
               Explore Collection
@@ -287,7 +287,7 @@ Goldstone Granites, Krishnagiri's wholesale granite showroom, supplies top notch
           <p
             data-hero-fade
             style={{ transform: "translateY(16px)", opacity: 0 }}
-            className="eyebrow-light mt-10 text-[10px] lg:hidden"
+            className="eyebrow-light mt-6 text-[10px] sm:mt-10 lg:hidden"
           >
             KRISHNAGIRI • TAMIL NADU
           </p>

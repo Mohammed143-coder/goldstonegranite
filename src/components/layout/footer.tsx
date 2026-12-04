@@ -172,7 +172,7 @@ export function Footer() {
         </div>
 
         {/* Bottom legal bar */}
-        <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-ivory/10 pb-8 pt-6 text-xs text-ivory/50 sm:flex-row">
+        <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-ivory/10 pb-24 pt-6 text-xs text-ivory/50 sm:flex-row md:pb-8">
           <p>
             © {new Date().getFullYear()} {business.legalName}. All rights
             reserved.
@@ -183,7 +183,7 @@ export function Footer() {
             rel="noopener noreferrer"
             className="link-underline transition-colors hover:text-ivory"
           >
-            Crafted with ❤️ by Coderzweb
+            Crafted with ❤️ by CoderzWeb
           </a>
         </div>
       </div>
