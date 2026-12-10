@@ -61,7 +61,7 @@ export function AboutFounder() {
           <Reveal delay={120}>
             <div className="mt-8 max-w-xl space-y-5 text-base leading-relaxed text-stonegray sm:text-lg">
               <p>
-                Goldstone Granites was built from scratch through persistence,
+                Natural Stones was built from scratch through persistence,
                 hands-on grit, and a deep respect for natural stone — starting
                 from the yard floor and earning trust one slab at a time.
               </p>

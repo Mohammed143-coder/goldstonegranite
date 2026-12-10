@@ -31,7 +31,7 @@ export function Intro() {
           <Reveal delay={140}>
             <p className="mt-8 max-w-2xl text-base leading-relaxed text-stonegray sm:text-lg">
               From our{" "}
-              <strong className="font-medium text-charcoal">Goldstone Granites,</strong>{" "}
+              <strong className="font-medium text-charcoal">Natural Stones,</strong>{" "}
               <strong className="font-medium text-charcoal">
                 Showroom in Jagadevipalayam, Bargur, Krishnagiri
               </strong>{" "}

@@ -117,16 +117,16 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "g9",
     src: "/images/showroom/showroom-01.jpg",
-    alt: "Granite slabs displayed upright inside the Goldstone Granites showroom",
+    alt: "Granite slabs displayed upright inside the Natural Stones showroom",
     category: "Showroom",
     title: "The showroom wall",
     caption:
-      "Slabs displayed upright for full-view selection at Goldstone Granites.",
+      "Slabs displayed upright for full-view selection at Natural Stones.",
   },
   {
     id: "g10",
     src: "/images/showroom/yard-01.jpg",
-    alt: "Rows of granite slabs standing on racks in the Goldstone Granites yard",
+    alt: "Rows of granite slabs standing on racks in the Natural Stones yard",
     category: "Showroom",
     title: "Rows of possibility",
     caption: "The slab yard — walk it, compare it, choose in person.",

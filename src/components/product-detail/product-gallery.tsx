@@ -34,7 +34,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
   const displayName = productDisplayName(product);
   const alt =
     product.alt ??
-    `${displayName} slab — ${product.colour.toLowerCase()} natural stone at Goldstone Granites, Krishnagiri`;
+    `${displayName} slab — ${product.colour.toLowerCase()} natural stone at Natural Stones, Krishnagiri`;
 
   function handleMove(e: React.MouseEvent<HTMLButtonElement>) {
     const container = containerRef.current;
@@ -62,7 +62,7 @@ export function ProductGallery({ product }: ProductGalleryProps) {
 
   const lightboxImages = images.map((src, i) => ({
     src,
-    alt: `${displayName} — view ${i + 1} of ${images.length} at Goldstone Granites, Krishnagiri`,
+    alt: `${displayName} — view ${i + 1} of ${images.length} at Natural Stones, Krishnagiri`,
   }));
 
   return (

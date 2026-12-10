@@ -115,16 +115,25 @@ export function Footer() {
                   </div>
                 </div>
               )}
-              {business.email && (
-                <p className="flex items-center gap-2.5">
+              {(business.email || business.secondaryEmail) && (
+                <div className="flex items-start gap-2.5">
                   <Mail
-                    className="h-4 w-4 shrink-0 text-sand"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-sand"
                     aria-hidden="true"
                   />
-                  <a href={`mailto:${business.email}`} className="link-underline break-all">
-                    {business.email}
-                  </a>
-                </p>
+                  <div className="flex flex-col gap-1">
+                    {business.email && (
+                      <a href={`mailto:${business.email}`} className="link-underline break-all w-fit">
+                        {business.email}
+                      </a>
+                    )}
+                    {business.secondaryEmail && (
+                      <a href={`mailto:${business.secondaryEmail}`} className="link-underline break-all w-fit">
+                        {business.secondaryEmail}
+                      </a>
+                    )}
+                  </div>
+                </div>
               )}
               {business.gstin && (
                 <p className="flex items-center gap-2.5 text-xs text-ivory/60">
@@ -167,7 +176,7 @@ export function Footer() {
             className="display-1 whitespace-nowrap text-[13.5vw] font-semibold leading-[0.88] tracking-[0.04em] text-transparent"
             style={{ WebkitTextStroke: "1px rgba(245, 241, 234, 0.14)" }}
           >
-            GOLDSTONE
+            NATURAL STONES
           </p>
         </div>
 

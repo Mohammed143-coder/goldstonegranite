@@ -104,7 +104,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           src={product.images[0]}
           alt={
             product.alt ??
-            `${productDisplayName(product)} slab — ${product.colour.toLowerCase()} natural stone at Goldstone Granites, Krishnagiri`
+            `${productDisplayName(product)} slab — ${product.colour.toLowerCase()} natural stone at Natural Stones, Krishnagiri`
           }
           fill
           priority

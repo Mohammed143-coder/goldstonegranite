@@ -43,7 +43,7 @@ export function ProductCard({
             src={product.images[0]}
             alt={
               product.alt ??
-              `${productDisplayName(product)} slab — ${product.colour.toLowerCase()} natural stone at Goldstone Granites, Krishnagiri`
+              `${productDisplayName(product)} slab — ${product.colour.toLowerCase()} natural stone at Natural Stones, Krishnagiri`
             }
             fill
             sizes="(min-width: 1280px) 25vw, (min-width: 640px) 45vw, 340px"

@@ -44,8 +44,8 @@ export async function submitEnquiry(payload: EnquiryPayload): Promise<SubmitResu
       },
       body: JSON.stringify({
         access_key: ACCESS_KEY,
-        subject: "New Stone Enquiry — Goldstone Granites Website",
-        from_name: "Goldstone Granites Website",
+        subject: "New Stone Enquiry — Natural Stones Website",
+        from_name: "Natural Stones Website",
         name: payload.name,
         phone: payload.phone,
         ...(payload.email ? { email: payload.email } : {}),

@@ -13,32 +13,32 @@ export interface FaqItem {
 
 export const FAQS: readonly FaqItem[] = [
   {
-    q: "Where is the Goldstone Granites showroom located in Krishnagiri?",
-    a: "Goldstone Granites is located at S.No. 405/1B, Thiruvannamalai Main Road, Jagadevipalayam (Jagadevi), Bargur Taluk, Krishnagiri District, Tamil Nadu 635203. Our factory outlet and slab display yard sit directly along the Bargur–Thiruvannamalai highway corridor for walk-in homeowners, architects, and builders.",
+    q: "Where is the Natural Stones showroom located in Krishnagiri?",
+    a: "Natural Stones is located at S.No. 405/1B, Thiruvannamalai Main Road, Jagadevipalayam (Jagadevi), Bargur Taluk, Krishnagiri District, Tamil Nadu 635203. Our factory outlet and slab display yard sit directly along the Bargur–Thiruvannamalai highway corridor for walk-in homeowners, architects, and builders.",
   },
   {
     q: "Can I inspect full granite slabs in person or via video before buying?",
-    a: "Yes. Goldstone Granites welcomes walk-in visits at our Jagadevipalayam, Krishnagiri yard to inspect full-size slabs in natural daylight, compare mineral veining, and check surface polish. For out-of-station buyers in Andhra Pradesh, Mandya, and Shivamogga (Shimoga), we arrange live WhatsApp video walkthroughs and tag your selected slabs before dispatch.",
+    a: "Yes. Natural Stones welcomes walk-in visits at our Jagadevipalayam, Krishnagiri yard to inspect full-size slabs in natural daylight, compare mineral veining, and check surface polish. For out-of-station buyers in Andhra Pradesh, Mandya, and Shivamogga (Shimoga), we arrange live WhatsApp video walkthroughs and tag your selected slabs before dispatch.",
   },
   {
     q: "What determines factory-direct granite prices per sq. ft. in Krishnagiri?",
-    a: "Factory-direct granite rates at Goldstone Granites depend on the stone variety, slab thickness (typically 16mm to 20mm), surface finish, and lot uniformity. Sourcing directly from our Krishnagiri outlet avoids multi-tier retail markups—share your preferred variety and approximate square footage to receive an itemized per-sq.-ft. estimate.",
+    a: "Factory-direct granite rates at Natural Stones depend on the stone variety, slab thickness (typically 16mm to 20mm), surface finish, and lot uniformity. Sourcing directly from our Krishnagiri outlet avoids multi-tier retail markups—share your preferred variety and approximate square footage to receive an itemized per-sq.-ft. estimate.",
   },
   {
     q: "Which granite varieties are best for Indian kitchen countertops and flooring?",
-    a: "For scratch- and heat-resistant kitchen countertops, dense dark granites such as Absolute Black, Black Galaxy, Black Pearl, and Tan Brown are widely preferred. For cool, bright residential flooring and staircases, Goldstone Granites stocks popular light and warm varieties including Chima Pink, Kashmir White, Colonial White, and Viscount White.",
+    a: "For scratch- and heat-resistant kitchen countertops, dense dark granites such as Absolute Black, Black Galaxy, Black Pearl, and Tan Brown are widely preferred. For cool, bright residential flooring and staircases, Natural Stones stocks popular light and warm varieties including Chima Pink, Kashmir White, Colonial White, and Viscount White.",
   },
   {
-    q: "What slab thicknesses and surface finishes are available at Goldstone Granites?",
-    a: "Goldstone Granites stocks full granite slabs primarily in 18mm and 20mm thicknesses across multiple surface finishes. Mirror-polished slabs are stocked for flooring and kitchen countertops, while leather, honed, and flamed finishes are available for exterior cladding, bathrooms, and anti-skid pathways.",
+    q: "What slab thicknesses and surface finishes are available at Natural Stones?",
+    a: "Natural Stones stocks full granite slabs primarily in 18mm and 20mm thicknesses across multiple surface finishes. Mirror-polished slabs are stocked for flooring and kitchen countertops, while leather, honed, and flamed finishes are available for exterior cladding, bathrooms, and anti-skid pathways.",
   },
   {
     q: "Do you handle wholesale and bulk granite orders for builders and contractors?",
-    a: "Yes. Goldstone Granites supplies both individual residential builds and bulk commercial, apartment, and dealer orders with GST billing. Builders and contractors can inspect ready-stock multi-slab lots at our Bargur, Krishnagiri yard for consistent shade matching across large floor areas.",
+    a: "Yes. Natural Stones supplies both individual residential builds and bulk commercial, apartment, and dealer orders with GST billing. Builders and contractors can inspect ready-stock multi-slab lots at our Bargur, Krishnagiri yard for consistent shade matching across large floor areas.",
   },
   {
-    q: "Does Goldstone Granites deliver outside Krishnagiri across South India?",
-    a: "Yes. From our Krishnagiri showroom, Goldstone Granites arranges cushioned truck transport across Tamil Nadu, Andhra Pradesh, Karnataka (including Mandya and Shivamogga / Shimoga), Kerala, and Puducherry. Freight schedules and unloading details are confirmed upfront based on site location and order volume.",
+    q: "Does Natural Stones deliver outside Krishnagiri across South India?",
+    a: "Yes. From our Krishnagiri showroom, Natural Stones arranges cushioned truck transport across Tamil Nadu, Andhra Pradesh, Karnataka (including Mandya and Shivamogga / Shimoga), Kerala, and Puducherry. Freight schedules and unloading details are confirmed upfront based on site location and order volume.",
   },
 ] as const;
 

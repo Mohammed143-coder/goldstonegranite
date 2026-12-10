@@ -1,5 +1,5 @@
 /**
- * GOLDSTONE GRANITES — product catalogue.
+ * NATURAL STONES — product catalogue.
  *
  * Architecture supports 50+/75/100+ products: to add a stone, drop its
  * texture image at /public/images/products/<slug>/hero.webp (or hero.jpg) and
@@ -196,7 +196,7 @@ export const products: Product[] = [
     popular: true,
     availability: "enquire",
     sku: "",
-    alt: "Ice White Polish granite slab for flooring and kitchen countertops — Goldstone Granites, Krishnagiri",
+    alt: "Ice White Polish granite slab for flooring and kitchen countertops — Natural Stones, Krishnagiri",
   },
   {
     id: "45",
@@ -215,7 +215,7 @@ export const products: Product[] = [
     popular: false,
     availability: "enquire",
     sku: "",
-    alt: "Ice White Lapotra granite slab for anti-skid flooring and staircases — Goldstone Granites, Krishnagiri",
+    alt: "Ice White Lapotra granite slab for anti-skid flooring and staircases — Natural Stones, Krishnagiri",
   },
   {
     id: "28",
@@ -310,7 +310,7 @@ export const products: Product[] = [
     popular: true,
     availability: "enquire",
     sku: "",
-    alt: "Tan Brown Polish granite slab for kitchen countertops and flooring — Goldstone Granites, Krishnagiri",
+    alt: "Tan Brown Polish granite slab for kitchen countertops and flooring — Natural Stones, Krishnagiri",
   },
   {
     id: "46",
@@ -329,7 +329,7 @@ export const products: Product[] = [
     popular: true,
     availability: "enquire",
     sku: "",
-    alt: "Tan Brown Lapotra granite slab for staircases and anti-skid flooring — Goldstone Granites, Krishnagiri",
+    alt: "Tan Brown Lapotra granite slab for staircases and anti-skid flooring — Natural Stones, Krishnagiri",
   },
   {
     id: "11",
@@ -348,7 +348,7 @@ export const products: Product[] = [
     popular: false,
     availability: "enquire",
     sku: "",
-    alt: "Coffee Brown polished granite slab for kitchen countertops and flooring — Goldstone Granites, Krishnagiri",
+    alt: "Coffee Brown polished granite slab for kitchen countertops and flooring — Natural Stones, Krishnagiri",
   },
   // {
   //   id: "12",
@@ -702,7 +702,7 @@ export const products: Product[] = [
     popular: false,
     availability: "enquire",
     sku: "",
-    alt: "Asian White polished granite slab for flooring and kitchen countertops — Goldstone Granites, Krishnagiri",
+    alt: "Asian White polished granite slab for flooring and kitchen countertops — Natural Stones, Krishnagiri",
   },
   {
     id: "35",
@@ -721,7 +721,7 @@ export const products: Product[] = [
     popular: false,
     availability: "enquire",
     sku: "",
-    alt: "Astoria Pink polished granite slab for flooring and kitchen countertops — Goldstone Granites, Krishnagiri",
+    alt: "Astoria Pink polished granite slab for flooring and kitchen countertops — Natural Stones, Krishnagiri",
   },
   {
     id: "36",
@@ -740,7 +740,7 @@ export const products: Product[] = [
     popular: false,
     availability: "enquire",
     sku: "",
-    alt: "Brazil Brown polished granite slab for kitchen countertops and flooring — Goldstone Granites, Krishnagiri",
+    alt: "Brazil Brown polished granite slab for kitchen countertops and flooring — Natural Stones, Krishnagiri",
   },
   {
     id: "37",
@@ -759,7 +759,7 @@ export const products: Product[] = [
     popular: false,
     availability: "enquire",
     sku: "",
-    alt: "Cherry Red polished granite slab for kitchen countertops and flooring — Goldstone Granites, Krishnagiri",
+    alt: "Cherry Red polished granite slab for kitchen countertops and flooring — Natural Stones, Krishnagiri",
   },
   {
     id: "38",
@@ -778,7 +778,7 @@ export const products: Product[] = [
     popular: false,
     availability: "enquire",
     sku: "",
-    alt: "Fish Gold polished granite slab for kitchen countertops and flooring — Goldstone Granites, Krishnagiri",
+    alt: "Fish Gold polished granite slab for kitchen countertops and flooring — Natural Stones, Krishnagiri",
   },
   {
     id: "39",
@@ -797,7 +797,7 @@ export const products: Product[] = [
     popular: false,
     availability: "enquire",
     sku: "",
-    alt: "Fish Black polished granite slab for kitchen countertops and flooring — Goldstone Granites, Krishnagiri",
+    alt: "Fish Black polished granite slab for kitchen countertops and flooring — Natural Stones, Krishnagiri",
   },
   {
     id: "40",
@@ -816,7 +816,7 @@ export const products: Product[] = [
     popular: false,
     availability: "enquire",
     sku: "",
-    alt: "Kota Stone natural limestone slab for outdoor and commercial flooring — Goldstone Granites, Krishnagiri",
+    alt: "Kota Stone natural limestone slab for outdoor and commercial flooring — Natural Stones, Krishnagiri",
   },
   {
     id: "41",
@@ -835,7 +835,7 @@ export const products: Product[] = [
     popular: false,
     availability: "enquire",
     sku: "",
-    alt: "Kuppam White polished granite slab for flooring and kitchen countertops — Goldstone Granites, Krishnagiri",
+    alt: "Kuppam White polished granite slab for flooring and kitchen countertops — Natural Stones, Krishnagiri",
   },
   {
     id: "42",
@@ -854,7 +854,7 @@ export const products: Product[] = [
     popular: false,
     availability: "enquire",
     sku: "",
-    alt: "Pearl Blue polished granite slab for kitchen countertops and flooring — Goldstone Granites, Krishnagiri",
+    alt: "Pearl Blue polished granite slab for kitchen countertops and flooring — Natural Stones, Krishnagiri",
   },
   {
     id: "43",
@@ -873,7 +873,7 @@ export const products: Product[] = [
     popular: false,
     availability: "enquire",
     sku: "",
-    alt: "Premium Black polished granite slab for kitchen countertops and flooring — Goldstone Granites, Krishnagiri",
+    alt: "Premium Black polished granite slab for kitchen countertops and flooring — Natural Stones, Krishnagiri",
   },
   {
     id: "44",
@@ -892,7 +892,7 @@ export const products: Product[] = [
     popular: false,
     availability: "enquire",
     sku: "",
-    alt: "Red Multi polished granite slab for flooring and kitchen countertops — Goldstone Granites, Krishnagiri",
+    alt: "Red Multi polished granite slab for flooring and kitchen countertops — Natural Stones, Krishnagiri",
   },
 ];
 

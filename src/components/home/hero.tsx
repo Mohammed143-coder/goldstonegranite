@@ -131,7 +131,7 @@ export function Hero() {
   return (
     <section
       ref={sectionRef}
-      aria-label="Goldstone Granites — granite and natural stone showroom"
+      aria-label="Natural Stones — granite and natural stone showroom"
       className="grain relative min-h-svh overflow-hidden bg-charcoal sm:h-svh sm:min-h-[620px]"
     >
       {/* Background image + gradient overlays */}
@@ -222,7 +222,7 @@ export function Hero() {
             style={{ transform: "translateY(16px)", opacity: 0 }}
             className="eyebrow-light mb-3 text-[10px] tracking-[0.18em] sm:mb-5 sm:text-[11px] sm:tracking-[0.26em]"
           >
-            GOLDSTONE GRANITES &middot; KRISHNAGIRI
+            NATURAL STONES &middot; KRISHNAGIRI
           </p>
 
           <h1 className="display-1 text-ivory">
@@ -264,7 +264,7 @@ export function Hero() {
             style={{ transform: "translateY(16px)", opacity: 0 }}
             className="mt-4 max-w-md text-sm leading-relaxed text-ivory/70 sm:mt-6 lg:text-base"
           >
-Goldstone Granites, Krishnagiri's wholesale granite showroom, supplies top notch slabs for homes, interiors, and projects across South India.          </p>
+Natural Stones, Krishnagiri's wholesale granite showroom, supplies top notch slabs for homes, interiors, and projects across South India.          </p>
 
           <div
             data-hero-fade

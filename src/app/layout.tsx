@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     "Top granite showroom in Krishnagiri",
     "Black Galaxy granite",
     "granite supplier in Krishnagiri",
-    "Goldstone Granites Krishnagiri",
+    "Natural Stones Krishnagiri",
     "Black Granite",
     "Granite slabs in Krishnagiri",
     "Natural Granite Supplier in Krishnagiri",

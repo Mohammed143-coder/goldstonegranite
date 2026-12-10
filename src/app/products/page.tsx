@@ -17,7 +17,7 @@ const FindYourStone = dynamic(() =>
 export const metadata: Metadata = pageMetadata({
   title: "The Collection — Granite & Natural Stone",
   description:
-    "Explore granite and natural stone by colour, finish and application. Goldstone Granites, Krishnagiri.",
+    "Explore granite and natural stone by colour, finish and application. Natural Stones, Krishnagiri.",
   path: "/products",
 });
 
@@ -86,7 +86,7 @@ export default function ProductsPage() {
               type: "CollectionPage",
               title: "The Collection — Granite & Natural Stone",
               description:
-                "Explore granite and natural stone by colour, finish and application. Goldstone Granites, Krishnagiri.",
+                "Explore granite and natural stone by colour, finish and application. Natural Stones, Krishnagiri.",
               path: "/products",
             })
           ),

@@ -36,7 +36,7 @@ export function pageMetadata(options: {
 export function productMetadata(product: Product): Metadata {
   const fullName = productDisplayName(product);
   const title = `${fullName} in Krishnagiri | ${business.legalName}`;
-  const description = `${fullName} slabs at Goldstone Granites, Krishnagiri, Tamil Nadu. ${product.description.slice(0, 110)}… Enquire for 18mm & 20mm thickness and pricing.`;
+  const description = `${fullName} slabs at Natural Stones, Krishnagiri, Tamil Nadu. ${product.description.slice(0, 110)}… Enquire for 18mm & 20mm thickness and pricing.`;
   const url = `${siteUrl}/products/${product.slug}`;
   return {
     title,
@@ -54,7 +54,7 @@ export function productMetadata(product: Product): Metadata {
           url: product.images[0],
           width: 1024,
           height: 1024,
-          alt: `${fullName} slab — Goldstone Granites, Krishnagiri`,
+          alt: `${fullName} slab — Natural Stones, Krishnagiri`,
         },
       ],
     },
