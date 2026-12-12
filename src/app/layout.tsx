@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import dynamic from "next/dynamic";
-import { Manrope, Cormorant_Garamond } from "next/font/google";
+import { Poppins, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
@@ -20,9 +20,10 @@ const CustomCursor = dynamic(() =>
   import("@/components/shared/custom-cursor").then((m) => m.CustomCursor)
 );
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -98,7 +99,7 @@ export default function RootLayout({
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className={`${manrope.variable} ${cormorant.variable} antialiased bg-background text-foreground flex min-h-screen flex-col`}
+        className={`${poppins.variable} ${cormorant.variable} antialiased bg-background text-foreground flex min-h-screen flex-col`}
       >
         <QuoteProvider>
           <script

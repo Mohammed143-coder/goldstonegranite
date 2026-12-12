@@ -1,4 +1,5 @@
 import { products, colourOrder, type Product } from "@/data/products";
+import type { MaterialCategory, ProductRangeSlug } from "@/data/product-range";
 
 export function getProductBySlug(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);
@@ -69,10 +70,24 @@ export interface FilterState {
   query: string;
   colour: string;
   application: string;
+  material?: MaterialCategory | "all";
+  range?: ProductRangeSlug | "all";
+}
+
+export function filterByMaterial(
+  material: MaterialCategory | "all" | undefined,
+  list: Product[] = products
+): Product[] {
+  if (!material || material === "all") return list;
+  return list.filter((p) => p.material === material);
 }
 
 export function applyFilters(state: FilterState): Product[] {
   let list = products;
+  list = filterByMaterial(state.material, list);
+  if (state.range && state.range !== "all") {
+    list = list.filter((p) => p.formats.includes(state.range as ProductRangeSlug));
+  }
   list = filterByColour(state.colour, list);
   if (state.application && state.application !== "All") {
     list = list.filter((p) =>
@@ -106,6 +121,90 @@ export function getRelatedProducts(product: Product, limit = 4): Product[] {
     })
     .sort((a, b) => b.score - a.score || a.product.name.localeCompare(b.product.name));
   return scored.slice(0, limit).map((s) => s.product);
+}
+
+export interface SpecTableRow {
+  label: string;
+  value: string;
+}
+
+const MATERIAL_SPEC_DEFAULTS: Record<
+  MaterialCategory,
+  {
+    roughBlock: string;
+    gangsawSlabs: string;
+    cutterSlab: string;
+    tiles: string;
+    countertops: string;
+    others: string;
+    finishes: string;
+  }
+> = {
+  granite: {
+    roughBlock:"Enquire for Custom Dimensions",
+      // "Gangsaw: 280–330 × 160–220 × 100–150 cm · Cutter: 180–300 × 60–100 × 60–100 cm",
+    gangsawSlabs:
+      // "260–330 × 160–200 cm in 2 cm (20 mm), 3 cm (30 mm), and custom thickness",
+      "Cut-to-Size (CTS) Slabs: Custom Dimensions Available",
+    cutterSlab: "Custom Dimensions Available",
+    // "180–300 × 60–90 cm in 16 mm, 18 mm, 20 mm, and 30 mm",
+    tiles:"Calibrated & custom Dimensions",
+      // "30×30, 30×60, 40×40, 60×40, 60×60, 60×90, 60×120 cm (10–20 mm calibrated & custom)",
+    countertops:
+      "Custom cut-to-size kitchen countertops, islands & vanity tops",
+    others:
+      "Window sills, thresholds, monuments, steps & treads, flagstones & custom articles",
+    finishes:
+      "Polished, honed, leathered, bush hammered, lapotra, flamed, shotblasted",
+  },
+  marble: {
+    roughBlock:
+      "Quarry-dressed blocks (custom lot dimensions subject to natural vein yield)",
+    gangsawSlabs: "Enquire for Custom",
+    // "240–320 × 140–190 cm in 16 mm, 18 mm, and 20 mm",
+    cutterSlab: "Enquire for Custom",
+    // "180–270 × 60–120 cm in 16 mm, 18 mm, and 20 mm",
+    tiles:"Enquire for Custom",
+      // "30×30, 30×60, 60×60, 60×120 cm (15–18 mm calibrated & custom cut-to-size)",
+    countertops: "Bathroom vanity tops, tabletops & low-acid interior counters",
+    others:
+      "Wall cladding, staircase treads & risers, borders, inlays & custom mouldings",
+    finishes: "Mirror polished, honed, brushed/leathered, tumbled & antique finish",
+  },
+  tiles: {
+    roughBlock: "Processed from selected granite & marble quarry blocks",
+    gangsawSlabs:
+      "Available on order in matching parent slab lots (20 mm / 30 mm)",
+    cutterSlab: "Available on order for matching skirting, borders & steps",
+    tiles:
+      "30×30, 30×60, 40×40, 60×40, 60×60, 60×90, 60×120 cm (10 mm, 12 mm, 15 mm, 18 mm)",
+    countertops: "Coordinated backsplash & counter border strips available",
+    others:
+      "Skirting, stair treads & risers, anti-skid outdoor paving & wall cladding tiles",
+    finishes:
+      "Polished, honed, flamed (anti-skid), bush hammered & leather finish",
+  },
+};
+
+export function getProductSpecifications(product: Product): SpecTableRow[] {
+  const defaults = MATERIAL_SPEC_DEFAULTS[product.material];
+  const s = product.specifications ?? {};
+  const baseFinish = product.finish?.trim();
+  const finishes =
+    s.finishes ??
+    (baseFinish && !defaults.finishes.toLowerCase().includes(baseFinish.toLowerCase())
+      ? `${baseFinish}, ${defaults.finishes}`
+      : defaults.finishes);
+
+  return [
+    { label: "Rough Block", value: s.roughBlock ?? defaults.roughBlock },
+    { label: "Gangsaw Slabs", value: s.gangsawSlabs ?? defaults.gangsawSlabs },
+    { label: "Cutter Slab", value: s.cutterSlab ?? defaults.cutterSlab },
+    // { label: "Tiles", value: s.tiles ?? defaults.tiles },
+    { label: "Countertops", value: s.countertops ?? defaults.countertops },
+    { label: "Others", value: s.others ?? defaults.others },
+    { label: "Finishes", value: finishes },
+  ];
 }
 
 /** Deterministic shortlist for the "Find your stone" discovery tool. */

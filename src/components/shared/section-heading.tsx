@@ -21,7 +21,7 @@ export function SectionHeading({
   return (
     <Reveal
       className={cn(
-        "max-w-3xl",
+        "max-w-5xl",
         align === "center" && "mx-auto text-center",
         className
       )}
@@ -45,7 +45,7 @@ export function SectionHeading({
       <h2
         className={cn(
           "display-2 mt-4 text-4xl sm:text-5xl lg:text-6xl",
-          dark ? "text-ivory" : "text-charcoal"
+          dark ? "text-ivory" : "text-charcoal/70"
         )}
       >
         {title}
@@ -53,7 +53,7 @@ export function SectionHeading({
       {description && (
         <p
           className={cn(
-            "mt-5 max-w-xl text-base leading-relaxed sm:text-lg",
+            "mt-5 max-w-5xl text-base leading-relaxed sm:text-lg",
             align === "center" && "mx-auto",
             dark ? "text-ivory/70" : "text-stonegray"
           )}

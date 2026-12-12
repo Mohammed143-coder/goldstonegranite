@@ -127,7 +127,7 @@ export function ProductCard({
       </Link>
 
       {/* Compare */}
-      {onCompare && (
+      {/* {onCompare && (
         <div className="px-4 pb-4 md:px-5">
           <button
             type="button"
@@ -148,7 +148,7 @@ export function ProductCard({
             {comparing ? "✓ Comparing" : "+ Compare"}
           </button>
         </div>
-      )}
+      )} */}
     </article>
   );
 }

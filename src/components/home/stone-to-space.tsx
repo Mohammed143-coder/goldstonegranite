@@ -47,7 +47,7 @@ const STEPS = [
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
- * 06 — FROM STONE TO SPACE. Desktop: sticky crossfading stage on the
+ * 04 — FROM STONE TO SPACE. Desktop: sticky crossfading stage on the
  * left, six tall steps on the right; ScrollTrigger swaps the active
  * image + step as each step crosses the viewport centre. Mobile:
  * simple stacked cards, no sticky, no JS.
@@ -113,7 +113,7 @@ export function StoneToSpace() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
         <SectionHeading
           dark
-          eyebrow="07 — APPLICATION"
+          eyebrow="04 — APPLICATION"
           title={
             <>
               FROM STONE TO{" "}

@@ -6,7 +6,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-cormorant), Georgia, serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -46,7 +46,7 @@
   --color-ivory: #f5f1ea;
   --color-offwhite: #fcfbf8;
   --color-charcoal: #1c1c1a;
-  --color-stonegray: #6b6862;
+  --color-stonegray: #6b7280;
   --color-bronze: #9a7650;
   --color-bronze-deep: #7d5f3f;
   --color-sand: #d8ccba;
@@ -57,19 +57,19 @@
 :root {
   --radius: 0.125rem;
   --background: #fcfbf8;
-  --foreground: #1c1c1a;
+  --foreground: #6b7280;
   --card: #fcfbf8;
-  --card-foreground: #1c1c1a;
+  --card-foreground: #6b7280;
   --popover: #fcfbf8;
-  --popover-foreground: #1c1c1a;
+  --popover-foreground: #6b7280;
   --primary: #1c1c1a;
   --primary-foreground: #f5f1ea;
   --secondary: #f5f1ea;
-  --secondary-foreground: #1c1c1a;
+  --secondary-foreground: #6b7280;
   --muted: #f5f1ea;
-  --muted-foreground: #6b6862;
+  --muted-foreground: #6b7280;
   --accent: #e9e2d4;
-  --accent-foreground: #1c1c1a;
+  --accent-foreground: #6b7280;
   --destructive: #b3261e;
   --border: #e6e0d4;
   --input: #e6e0d4;
@@ -101,7 +101,7 @@
   --secondary: #26251f;
   --secondary-foreground: #f5f1ea;
   --muted: #26251f;
-  --muted-foreground: #a8a49b;
+  --muted-foreground: #d1d5db;
   --accent: #26251f;
   --accent-foreground: #f5f1ea;
   --destructive: #e5544b;
@@ -136,19 +136,19 @@
 }
 
 @layer utilities {
-  /* Eyebrow label — small architectural caps with rule */
+  /* Eyebrow label — small architectural caps tuned for Poppins width */
   .eyebrow {
-    @apply text-[11px] font-semibold uppercase tracking-[0.28em] text-stonegray;
+    @apply text-[10px] font-semibold uppercase tracking-[0.2em] text-stonegray sm:text-[11px] sm:tracking-[0.24em];
   }
   .eyebrow-light {
-    @apply text-[11px] font-semibold uppercase tracking-[0.28em] text-sand;
+    @apply text-[10px] font-semibold uppercase tracking-[0.2em] text-sand sm:text-[11px] sm:tracking-[0.24em];
   }
-  /* Display headline */
+  /* Display headline (uses loaded Poppins 700 bold, tighter tracking for wider glyphs) */
   .display-1 {
-    @apply font-sans font-extrabold uppercase leading-[0.95] tracking-[-0.02em];
+    @apply font-sans font-bold uppercase leading-[0.98] tracking-[-0.025em];
   }
   .display-2 {
-    @apply font-sans font-bold uppercase leading-[1.02] tracking-[-0.015em];
+    @apply font-sans font-bold uppercase leading-[1.06] tracking-[-0.02em];
   }
   /* Serif editorial accent */
   .serif-accent {

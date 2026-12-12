@@ -6,31 +6,31 @@
  * (and only these) once verified — every CTA across the site lights up.
  */
 export const business = {
-  name: "Natural Stones",
-  legalName: "Natural Stones",
+  name: "GoldStone granites",
+  legalName: "GoldStone Granites",
   category: "Granite & Natural Stone",
   tagline: "Stone that defines space.",
   description:
-    "Natural Stones is a premier granite and natural stone showroom and wholesale supplier in Jagadevipalayam, Bargur Taluk, Krishnagiri District, Tamil Nadu, serving customers across South India.",
+    "GoldStone Granites is a premier granite and natural stone showroom and wholesale supplier in Jagadevipalayam, Bargur Taluk, Krishnagiri District, Tamil Nadu, serving customers across South India.",
   city: "Krishnagiri",
-  region: "Jagadevipalayam, Bargur Taluk, Krishnagiri",
+  region: "Jagadevipalayam, Bargur Tk, Krishnagiri Dt. Tamilnadu",
   state: "Tamil Nadu",
   country: "India",
   // Contact channels — UI hides empty values until populated.
-  phone: "+918072770837",
-  phoneDisplay: "+91 80727 70837",
-  secondaryPhone: "",
-  secondaryPhoneDisplay: "",
-  whatsapp: "918072770837", // international format, e.g. "91XXXXXXXXXX"
-  email: "info@coderzweb.in",
-  secondaryEmail: "junaithdedhai2001@gmail.com",
+  phone: "+919150650736",
+  phoneDisplay: "+91 91506 50736",
+  secondaryPhone: "+919443235106",
+  secondaryPhoneDisplay: "+91 94432 35106",
+  whatsapp: "+919150650736",
+  email: "goldstonegranites123@gmail.com",
+  // secondaryEmail: "[EMAIL_ADDRESS]",
   gstin: "33BJSPR8081A1ZY",
   founder: {
-    name: "J. Shameel Ahamed, B.E., M.B.A.",
+    name: "J. SHAMEEL AHAMED, B.E.,M.B.A.",
     role: "Managing Director",
   },
   address:
-    "S.No. 405/1B, Thiruvannamalai Main Road, Jagadevipalayam, Bargur Tk, Krishnagiri Dt., Tamil Nadu, India",
+    "S.No.405/1B, Thiruvannamalai Main Road,Jagadevipalayam, Bargur Tk, Krishnagiri Dt. Tamilnadu, India",
   openingHours: [] as string[],
   // Google Maps directions link — region/address query until Place ID is supplied.
   mapsUrl:
@@ -67,7 +67,7 @@ export const siteUrl =
 export function whatsappUrl(productName?: string): string | null {
   if (!business.whatsapp) return null;
   const message = productName
-    ? `Hello Natural Stones,\n\nI am interested in ${productName}.\n\nI would like to know about availability and pricing. Checking from website`
-    : "Hello Natural Stones,\n\nI would like to know about availability and pricing for granite slabs. Checking from website";
+    ? `Hello GoldStone,\n\nI am interested in ${productName}.\n\nI would like to know about availability and pricing. Checking from website`
+    : "Hello GoldStone,\n\nI would like to know about availability and pricing for granite slabs. Checking from website";
   return `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(message)}`;
 }

@@ -9,6 +9,12 @@ import { StoneButton } from "@/components/shared/stone-button";
 import { ProductCard } from "@/components/products/product-card";
 import { colourSwatch, products, type Product } from "@/data/products";
 import {
+  MATERIAL_CATEGORIES,
+  PRODUCT_RANGE,
+  type MaterialCategory,
+  type ProductRangeSlug,
+} from "@/data/product-range";
+import {
   applyFilters,
   availabilityLabels,
   getProductBySlug,
@@ -43,12 +49,24 @@ function chipClasses(active: boolean) {
 export function ProductsExplorer({
   initialColour,
   colours,
-  applications,
 }: ProductsExplorerProps) {
   const searchParams = useSearchParams();
   const urlColour = searchParams.get("colour");
   const urlQuery = searchParams.get("q") ?? "";
+  const urlCategory = searchParams.get("category");
+  const urlRange = searchParams.get("range");
   const resolvedInitialColour = urlColour ?? initialColour;
+
+  const validCategory: MaterialCategory | "all" = MATERIAL_CATEGORIES.some(
+    (m) => m.slug === urlCategory
+  )
+    ? (urlCategory as MaterialCategory)
+    : "all";
+  const validRange: ProductRangeSlug | "all" = PRODUCT_RANGE.some(
+    (r) => r.slug === urlRange
+  )
+    ? (urlRange as ProductRangeSlug)
+    : "all";
 
   const [query, setQuery] = useState(urlQuery);
   const [colour, setColour] = useState(
@@ -56,17 +74,47 @@ export function ProductsExplorer({
       ? resolvedInitialColour
       : "All"
   );
+  const [material, setMaterial] = useState<MaterialCategory | "all">(validCategory);
+  const [range, setRange] = useState<ProductRangeSlug | "all">(validRange);
   const [application, setApplication] = useState("All");
   const [compare, setCompare] = useState<string[]>([]);
   const [overlayOpen, setOverlayOpen] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  const searchKey = `${urlCategory ?? ""}|${urlRange ?? ""}|${urlQuery}|${urlColour ?? ""}`;
+  const [prevSearchKey, setPrevSearchKey] = useState(searchKey);
+  if (searchKey !== prevSearchKey) {
+    setPrevSearchKey(searchKey);
+    setMaterial(validCategory);
+    setRange(validRange);
+    if (urlQuery) setQuery(urlQuery);
+    if (urlColour && colours.includes(urlColour)) setColour(urlColour);
+  }
+
+  useEffect(() => {
+    if (!urlCategory && !urlRange) return;
+    const t = setTimeout(() => {
+      gridRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 120);
+    return () => clearTimeout(t);
+  }, [urlCategory, urlRange]);
 
   const filtered = useMemo(
-    () => applyFilters({ query, colour, application }),
-    [query, colour, application]
+    () => applyFilters({ query, colour, application, material, range }),
+    [query, colour, application, material, range]
   );
+
+  const usingFallback =
+    filtered.length === 0 && range !== "all" && material !== "tiles";
+  const fallbackStones = useMemo(() => {
+    if (!usingFallback) return [];
+    return applyFilters({ query, colour, application, material, range: "all" });
+  }, [usingFallback, query, colour, application, material]);
+
+  const displayStones = usingFallback ? fallbackStones : filtered;
 
   useEffect(() => {
     if (showAll) return;
@@ -97,7 +145,22 @@ export function ProductsExplorer({
   );
 
   const hasActiveFilters =
-    query.trim() !== "" || colour !== "All" || application !== "All";
+    query.trim() !== "" ||
+    colour !== "All" ||
+    application !== "All" ||
+    material !== "all" ||
+    range !== "all";
+
+  const activeMaterialLabel =
+    MATERIAL_CATEGORIES.find((m) => m.slug === material)?.label ?? "All";
+  const activeRangeLabel =
+    PRODUCT_RANGE.find((r) => r.slug === range)?.title ?? "";
+  const activeHeading =
+    material === "all" && !activeRangeLabel
+      ? "All Collection"
+      : [material !== "all" ? activeMaterialLabel : "", activeRangeLabel]
+          .filter(Boolean)
+          .join(" · ");
 
   function toggleCompare(slug: string) {
     setCompare((prev) => {
@@ -110,6 +173,8 @@ export function ProductsExplorer({
   function clearFilters() {
     setQuery("");
     setColour("All");
+    setMaterial("all");
+    setRange("all");
     setApplication("All");
   }
 
@@ -133,7 +198,7 @@ export function ProductsExplorer({
       {/* ── Sticky toolbar ─────────────────────────────────────────── */}
       <div className="sticky top-16 z-30 border-b border-line bg-offwhite/95 py-4 backdrop-blur">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-around">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-around">
             {/* Search */}
             <div className="relative w-full max-w-sm">
               <Search
@@ -146,7 +211,7 @@ export function ProductsExplorer({
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search stones…"
                 aria-label="Search stones"
-                className="h-11 w-full border border-input bg-white pl-9 pr-3 text-sm text-charcoal outline-none transition-colors placeholder:text-stonegray/70 focus:border-bronze"
+                className="h-11 w-full border border-input bg-white pl-9 pr-3 text-sm text-charcoal outline-none transition-colors placeholder:text-stonegray/70 focus:border-bronze rounded-2xl"
               />
             </div>
 
@@ -208,36 +273,118 @@ export function ProductsExplorer({
               />
             </div> */}
           </div>
+
+          {/* Material + Product Range Format filters */}
+          {/* <div className="mt-3 flex flex-col gap-2.5 border-t border-line/70 pt-3 lg:flex-row lg:items-center lg:justify-between">
+            <div
+              role="group"
+              aria-label="Filter by primary material"
+              className="flex gap-2 overflow-x-auto scrollbar-none"
+            >
+              <button
+                type="button"
+                onClick={() => setMaterial("all")}
+                aria-pressed={material === "all"}
+                className={chipClasses(material === "all")}
+              >
+                All Materials
+              </button>
+              {MATERIAL_CATEGORIES.map((m) => (
+                <button
+                  key={m.slug}
+                  type="button"
+                  onClick={() => setMaterial(m.slug)}
+                  aria-pressed={material === m.slug}
+                  className={chipClasses(material === m.slug)}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
+
+            <div
+              role="group"
+              aria-label="Filter by product range format"
+              className="flex gap-2 overflow-x-auto scrollbar-none"
+            >
+              <button
+                type="button"
+                onClick={() => setRange("all")}
+                aria-pressed={range === "all"}
+                className={chipClasses(range === "all")}
+              >
+                All Formats
+              </button>
+              {PRODUCT_RANGE.map((r) => (
+                <button
+                  key={r.slug}
+                  type="button"
+                  onClick={() => setRange(r.slug)}
+                  aria-pressed={range === r.slug}
+                  className={chipClasses(range === r.slug)}
+                >
+                  {r.title}
+                </button>
+              ))}
+            </div>
+          </div> */}
         </div>
       </div>
 
       {/* ── Grid ───────────────────────────────────────────────────── */}
-      <div className="mx-auto max-w-[1440px] px-5 pb-24 pt-10 sm:px-8 sm:pt-12">
+      <div
+        id="collection-grid"
+        ref={gridRef}
+        className="mx-auto max-w-[1440px] scroll-mt-36 px-5 pb-24 pt-10 sm:px-8 sm:pt-12"
+      >
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p
-            aria-live="polite"
-            className="text-[11px] font-semibold uppercase tracking-[0.22em] text-stonegray"
-          >
-            Showing {filtered.length} of {products.length} stones
-          </p>
+          <div>
+            <h2 className="display-2 text-2xl text-charcoal sm:text-3xl">
+              {activeHeading}
+            </h2>
+            <p
+              aria-live="polite"
+              className="mt-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-stonegray"
+            >
+              Showing {displayStones.length} of {products.length} stones
+            </p>
+          </div>
           {hasActiveFilters && (
             <button
               type="button"
               onClick={clearFilters}
               className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-stonegray transition-colors hover:text-bronze focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze"
             >
-              Clear filters
+              Reset / View All
               <X aria-hidden className="h-3 w-3" />
             </button>
           )}
         </div>
 
-        {filtered.length > 0 ? (
+        {usingFallback && fallbackStones.length > 0 && (
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-line bg-offwhite px-5 py-4">
+            <p className="text-sm text-charcoal">
+              <strong>{activeRangeLabel}</strong> in {activeMaterialLabel} is
+              available to order across our Krishnagiri slab lots. Showing
+              matching {activeMaterialLabel} varieties below.
+            </p>
+            <Link
+              href={`/contact/?product=${encodeURIComponent(
+                `${activeMaterialLabel} ${activeRangeLabel}`.trim()
+              )}`}
+              className="inline-flex h-9 items-center rounded-xl bg-charcoal px-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-bronze"
+            >
+              Enquire for {activeRangeLabel}
+            </Link>
+          </div>
+        )}
+
+        {displayStones.length > 0 ? (
           <>
             <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {(showAll || hasActiveFilters
-                ? filtered
-                : filtered.slice(0, INITIAL_VISIBLE)
+                ? displayStones
+                : displayStones.slice(0, INITIAL_VISIBLE)
               ).map((product) => (
                 <div
                   key={product.slug}
@@ -251,25 +398,54 @@ export function ProductsExplorer({
                 </div>
               ))}
             </div>
-            {!showAll && !hasActiveFilters && filtered.length > INITIAL_VISIBLE && (
+            {!showAll && !hasActiveFilters && displayStones.length > INITIAL_VISIBLE && (
               <div ref={sentinelRef} aria-hidden className="h-4 w-full" />
             )}
           </>
+        ) : material === "tiles" ? (
+          <div className="mx-auto max-w-xl py-20 text-center">
+            <p className="eyebrow">Coming Soon — Catalogue Update</p>
+            <p className="display-2 mt-4 text-3xl text-charcoal sm:text-5xl">
+              TILES COLLECTION COMING SOON.
+            </p>
+            <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-stonegray sm:text-base">
+              No tile products are currently listed here — our tile catalogue is
+              being updated. You can still enquire for custom-cut granite tiles
+              from our Krishnagiri showroom or browse our Granite &amp; Marble
+              collection.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+              <StoneButton variant="outline" onClick={clearFilters}>
+                Browse Granite &amp; Marble
+              </StoneButton>
+              <Link
+                href="/contact/?product=Granite%20Tiles"
+                className="inline-flex h-11 items-center rounded-2xl bg-charcoal px-6 text-[12px] font-semibold uppercase tracking-[0.18em] text-ivory transition-colors hover:bg-bronze"
+              >
+                Enquire for Tiles
+              </Link>
+            </div>
+          </div>
         ) : (
           <div className="py-20 text-center">
             <p className="display-2 text-4xl text-charcoal sm:text-5xl">
               NO STONES MATCH.
             </p>
             <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-stonegray sm:text-base">
-              Try a different colour, application or search term.
+              Available to order across our Krishnagiri slab lots — try
+              resetting filters or send us an enquiry.
             </p>
-            <StoneButton
-              variant="outline"
-              className="mt-8"
-              onClick={clearFilters}
-            >
-              Clear all filters
-            </StoneButton>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+              <StoneButton variant="outline" onClick={clearFilters}>
+                Reset / View All
+              </StoneButton>
+              <Link
+                href="/contact/"
+                className="inline-flex h-11 items-center rounded-2xl bg-charcoal px-6 text-[12px] font-semibold uppercase tracking-[0.18em] text-ivory transition-colors hover:bg-bronze"
+              >
+                Enquire Now
+              </Link>
+            </div>
           </div>
         )}
       </div>

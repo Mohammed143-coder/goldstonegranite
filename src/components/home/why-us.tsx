@@ -41,18 +41,18 @@ const ITEMS = [
 ] as const;
 
 /**
- * 08 — WHY PERFECT STONES. Editorial numbered list — no icon cards.
+ * 07 — WHY GoldSTONE Granites. Editorial numbered list — no icon cards.
  */
 export function WhyUs() {
   return (
     <section className="bg-ivory py-24 sm:py-32">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
         <SectionHeading
-          eyebrow="10 — WHY NATURAL STONES"
+          eyebrow="07 — WHY US"
           title={
             <>
               WHY{" "}
-              <span className="serif-accent font-medium normal-case">Natural Stones</span>{" "}
+              <span className="serif-accent font-medium normal-case">GoldStone</span>{" "}
               GRANITES.
             </>
           }

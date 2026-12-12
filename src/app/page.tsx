@@ -3,10 +3,10 @@ import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { business } from "@/data/business";
 import { Hero } from "@/components/home/hero";
 import { Intro } from "@/components/home/intro";
-import { SignatureExperience } from "@/components/home/signature-experience";
-import { TextureLens } from "@/components/home/texture-lens";
-import { ColourExplorer } from "@/components/home/colour-explorer";
-import { HorizontalCollection } from "@/components/home/horizontal-collection";
+import { ProductRangeSection } from "@/components/home/product-range-section";
+// import { TextureLens } from "@/components/home/texture-lens";
+// import { ColourExplorer } from "@/components/home/colour-explorer";
+// import { HorizontalCollection } from "@/components/home/horizontal-collection";
 import { StoneToSpace } from "@/components/home/stone-to-space";
 import { FeaturedStones } from "@/components/home/featured-stones";
 import { WhyUs } from "@/components/home/why-us";
@@ -42,12 +42,12 @@ export default function HomePage() {
       {/* 1. Attract & Immerse */}
       <Hero />
       <Intro />
-      <SignatureExperience />
-      <TextureLens />
+      <ProductRangeSection />
+      {/* <TextureLens /> */}
 
       {/* 2. Discover Our Products */}
-      <ColourExplorer />
-      <HorizontalCollection />
+      {/* <ColourExplorer /> */}
+      {/* <HorizontalCollection /> */}
       <FeaturedStones />
       <StoneToSpace />
 

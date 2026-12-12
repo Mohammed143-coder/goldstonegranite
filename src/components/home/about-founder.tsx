@@ -6,91 +6,75 @@ import { SectionHeading } from "@/components/shared/section-heading";
 
 /**
  * Home — About & Founder section (#about).
- * Server component; entrances via <Reveal>.
+ * Server component; compact editorial quote-card with circular portrait.
  */
 export function AboutFounder() {
   return (
     <section
       id="about"
       aria-labelledby="about-founder-heading"
-      className="bg-offwhite py-24 sm:py-32"
+      className="bg-offwhite py-20 sm:py-28"
     >
-      <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-        {/* Founder portrait frame (replace src with founder portrait when ready) */}
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
         <Reveal>
-          <div className="relative mx-auto max-w-md lg:max-w-none">
-            <div className="relative aspect-[4/5] overflow-hidden bg-charcoal">
+          <SectionHeading
+            eyebrow="08 — THE FOUNDER"
+            title={
+              <span id="about-founder-heading">
+                BUILT FROM{" "}
+                <span className="serif-accent font-medium normal-case">
+                  the ground up.
+                </span>
+              </span>
+            }
+          />
+        </Reveal>
+
+        <Reveal delay={100}>
+          <div className="mt-10 flex flex-col items-center gap-8 rounded-2xl border border-line bg-ivory px-6 py-10 sm:flex-row sm:items-center sm:gap-12 sm:px-12 sm:py-12">
+            {/* Left — Circular founder portrait */}
+            <div className="relative h-44 w-44 shrink-0 overflow-hidden rounded-full bg-charcoal ring-4 ring-offwhite shadow-sm sm:h-52 sm:w-52">
               <Image
                 src="/images/showroom/gold-stone-granite-founder.webp"
                 alt={`${business.founder.name}, ${business.founder.role} of ${business.legalName}, Krishnagiri`}
                 fill
-                quality={80}
-                sizes="(min-width: 1024px) 42vw, 100vw"
-                className="object-cover"
+                quality={75}
+                loading="lazy"
+                sizes="(min-width: 640px) 208px, 176px"
+                className="object-cover object-top"
               />
-              <div
-                aria-hidden
-                className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-transparent"
-              />
-              <div className="absolute inset-x-0 bottom-0 p-6 text-ivory">
-                <p className="eyebrow-light">{business.founder.role}</p>
-                <p className="display-2 mt-1 text-xl sm:text-2xl">
+            </div>
+
+            {/* Right — Founder statement + right-aligned signature */}
+            <div className="flex flex-1 flex-col">
+              <p className="text-base leading-relaxed text-stonegray sm:text-lg">
+                &ldquo;Our principle has never changed: stand behind every
+                block, show the full slab under honest daylight, and treat every
+                homeowner, architect, and contractor with straight-talking
+                care.&rdquo;
+              </p>
+
+              <div className="mt-6 flex flex-col items-end text-right">
+                <p className="text-base font-semibold text-charcoal sm:text-lg">
                   {business.founder.name}
+                </p>
+                <p className="text-sm text-stonegray">
+                  ({business.founder.role})
+                </p>
+              </div>
+
+              <div className="mt-6 border-t border-line pt-4">
+                <p className="flex items-start gap-2 text-xs text-stonegray sm:text-sm">
+                  <MapPin
+                    aria-hidden
+                    className="mt-0.5 h-4 w-4 shrink-0 text-bronze"
+                  />
+                  <span>{business.address}</span>
                 </p>
               </div>
             </div>
           </div>
         </Reveal>
-
-        {/* Founder story */}
-        <div>
-          <Reveal>
-            <SectionHeading
-              eyebrow="11 — THE FOUNDER"
-              title={
-                <span id="about-founder-heading">
-                  BUILT FROM{" "}
-                  <span className="serif-accent font-medium normal-case">
-                    the ground up.
-                  </span>
-                </span>
-              }
-            />
-          </Reveal>
-
-          <Reveal delay={120}>
-            <div className="mt-8 max-w-xl space-y-5 text-base leading-relaxed text-stonegray sm:text-lg">
-              <p>
-                Natural Stones was built from scratch through persistence,
-                hands-on grit, and a deep respect for natural stone — starting
-                from the yard floor and earning trust one slab at a time.
-              </p>
-              <p>
-                Our founder&rsquo;s principle has never changed: stand behind
-                every block, show the full slab under honest light, and treat
-                every homeowner and contractor with the same straight-talking
-                care.
-              </p>
-              <p>
-                What began as a determined vision in Krishnagiri&rsquo;s granite
-                belt now serves homes, architects, and wholesale buyers across
-                South India.
-              </p>
-            </div>
-          </Reveal>
-
-          <Reveal delay={200}>
-            <div className="mt-8 border-t border-line pt-6">
-              <p className="flex items-start gap-2.5 text-sm text-charcoal">
-                <MapPin
-                  aria-hidden
-                  className="mt-0.5 h-4 w-4 shrink-0 text-bronze"
-                />
-                <span>{business.address}</span>
-              </p>
-            </div>
-          </Reveal>
-        </div>
       </div>
     </section>
   );

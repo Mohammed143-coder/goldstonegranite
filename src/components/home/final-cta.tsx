@@ -27,7 +27,7 @@ export function FinalCta() {
 
       <div className="relative mx-auto max-w-[1440px] px-5 py-32 text-center sm:px-8 sm:py-40">
         <Reveal>
-          <p className="eyebrow-light">14 — BEGIN</p>
+          <p className="eyebrow-light">11 — BEGIN</p>
         </Reveal>
         <Reveal delay={90}>
           <h2

@@ -8,7 +8,7 @@ import { StoneButton, StoneLink } from "@/components/shared/stone-button";
 import { Reveal } from "@/components/shared/reveal";
 
 /**
- * 09 — THE SHOWROOM. Layered architectural images + invitation CTAs.
+ * 06 — THE SHOWROOM. Layered architectural images + invitation CTAs.
  * Client component so the "Plan a Visit" button can open the quote modal.
  */
 export function ShowroomSection() {
@@ -48,8 +48,8 @@ export function ShowroomSection() {
         {/* Copy + CTAs */}
         <div>
           <Reveal>
-            <p className="eyebrow">09 — THE SHOWROOM</p>
-            <h2 className="display-2 mt-4 text-4xl text-charcoal sm:text-5xl lg:text-6xl">
+            <p className="eyebrow">06 — THE SHOWROOM</p>
+            <h2 className="display-2 mt-4 text-4xl text-charcoal/60 sm:text-5xl lg:text-6xl">
               SEE THE STONE.{" "}
               <span className="serif-accent font-medium normal-case">feel</span>{" "}
               THE DIFFERENCE.

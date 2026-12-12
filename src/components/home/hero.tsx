@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
@@ -18,26 +18,7 @@ export function Hero() {
   const bgRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const cueLineRef = useRef<HTMLSpanElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [videoReady, setVideoReady] = useState(false);
   const { openQuote } = useQuote();
-
-  // Load hero video on first user interaction so initial page load stays ~550 KiB.
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video || prefersReducedMotion()) return;
-    const events = ["pointerdown", "scroll", "keydown"] as const;
-    const startVideo = () => {
-      events.forEach((ev) => window.removeEventListener(ev, startVideo));
-      video.src = "/videos/stones-hero.mp4";
-      video.load();
-      video.play().catch(() => {});
-    };
-    events.forEach((ev) =>
-      window.addEventListener(ev, startVideo, { once: true, passive: true })
-    );
-    return () => events.forEach((ev) => window.removeEventListener(ev, startVideo));
-  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -131,84 +112,31 @@ export function Hero() {
   return (
     <section
       ref={sectionRef}
-      aria-label="Natural Stones — granite and natural stone showroom"
-      className="grain relative min-h-svh overflow-hidden bg-charcoal sm:h-svh sm:min-h-[620px]"
+      aria-label="Goldstone Granites — granite and natural stone showroom"
+      className="grain relative min-h-svh overflow-hidden bg-[#0b0b0a] sm:h-svh sm:min-h-[620px]"
     >
-      {/* Background image + gradient overlays */}
-      {/* <div ref={bgRef} className="absolute inset-0 will-change-transform">
-        {/* <Image
-          src="/images/hero/home-hero.jpg"
-          alt="Large polished granite slabs standing upright in a warmly lit stone showroom"
-          fill
-          priority
-          quality={85}
-          sizes="100vw"
-          className="object-cover"
-        /> 
-        <video
-          muted
-          loop
-          playsInline
-          autoPlay
-          
-          preload="metadata"
-          poster="/images/hero/home-hero.jpg"
-        >
-          <source
-            src="/videos/stones-hero.mp4"
-            type="video/mp4"
-          />
-        </video>
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/30 to-charcoal/25"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-gradient-to-r from-charcoal/45 via-transparent to-transparent"
-        />
-      </div> */}
-      {/* Background poster + deferred video + gradient overlays */}
+      {/* Static black-and-gold Alaska Gold granite hero + gradient vignette */}
       <div
         ref={bgRef}
         className="absolute inset-0 overflow-hidden will-change-transform"
       >
         <Image
-          src="/images/hero/home-hero.jpg"
-          alt=""
-          aria-hidden="true"
+          src="/images/hero/home-hero.webp"
+          alt="Polished Alaska Gold granite slab on an architectural easel in Goldstone Granites' black-and-gold showroom"
           fill
           priority
           fetchPriority="high"
-          quality={70}
+          quality={75}
           sizes="100vw"
-          className="object-cover object-center"
-        />
-        <video
-          ref={videoRef}
-          muted
-          loop
-          playsInline
-          preload="none"
-          onCanPlay={() => setVideoReady(true)}
-          aria-hidden="true"
-          tabIndex={-1}
-          className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${
-            videoReady ? "opacity-100" : "opacity-0"
-          }`}
+          className="object-cover object-[72%_center] sm:object-center"
         />
 
-        {/* Dark overlay */}
-        <div
+        {/* Soft black-and-gold vignette overlays for crisp text contrast */}
+        {/* <div
           aria-hidden
-          className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/30 to-charcoal/25"
-        />
-
-        {/* Left-side readability overlay */}
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-gradient-to-r from-charcoal/45 via-transparent to-transparent"
-        />
+          className="absolute inset-0 bg-gradient-to-t from-[#0b0b0a]/85 via-[#0b0b0a]/25 to-[#0b0b0a]/45"
+        /> */}
+        
       </div>
 
       {/* Content — centered on mobile for balanced clearance; bottom-left on sm+ */}
@@ -219,19 +147,24 @@ export function Hero() {
         >
           <p
             data-hero-fade
-            style={{ transform: "translateY(16px)", opacity: 0 }}
-            className="eyebrow-light mb-3 text-[10px] tracking-[0.18em] sm:mb-5 sm:text-[11px] sm:tracking-[0.26em]"
+            style={{
+              transform: "translateY(16px)",
+              opacity: 0,
+              backgroundImage:
+                "linear-gradient(135deg, #fdeab1 0%, #f6cf7c 35%, #b8802e 70%, #694515 100%)",
+            }}
+            className="eyebrow-light mb-3 bg-clip-text text-[11px] font-semibold tracking-[0.22em] text-transparent sm:mb-5 sm:text-xs sm:tracking-[0.28em]"
           >
-            NATURAL STONES &middot; KRISHNAGIRI
+            Jagadevipalayam, Bargur Tk &middot; KRISHNAGIRI
           </p>
 
           <h1 className="display-1 text-ivory">
             <span
               data-hero-line
               style={{ transform: "translateY(16px)" }}
-              className="block text-[14vw] leading-[0.9] lg:text-[9rem]"
+              className="serif-accent block text-[14vw] leading-[0.9] lg:text-[9rem] "
             >
-              Natural
+              GoldStone
             </span>
             <span
               data-hero-line
@@ -239,7 +172,7 @@ export function Hero() {
               className="block text-[14vw] leading-[0.9] sm:text-[11vw] lg:text-[9rem]"
             >
               <span className="serif-accent font-medium normal-case tracking-normal">
-                stones
+                Granites
               </span>
             </span>
           </h1>
@@ -255,8 +188,13 @@ export function Hero() {
           <span
             data-hero-rule
             aria-hidden
-            style={{ transform: "scaleX(0)", transformOrigin: "left center" }}
-            className="mt-4 block h-px w-44 bg-bronze sm:mt-6"
+            style={{
+              transform: "scaleX(0)",
+              transformOrigin: "left center",
+              backgroundImage:
+                "linear-gradient(90deg, #f6cf7c 0%, #b8802e 65%, #694515 100%)",
+            }}
+            className="mt-4 block h-px w-44 sm:mt-6"
           />
 
           <p
@@ -264,7 +202,7 @@ export function Hero() {
             style={{ transform: "translateY(16px)", opacity: 0 }}
             className="mt-4 max-w-md text-sm leading-relaxed text-ivory/70 sm:mt-6 lg:text-base"
           >
-Natural Stones, Krishnagiri's wholesale granite showroom, supplies top notch slabs for homes, interiors, and projects across South India.          </p>
+            Goldstone Granite, Krishnagiri's wholesale granite showroom, supplies top notch slabs for homes, interiors, and projects across South India.          </p>
 
           <div
             data-hero-fade

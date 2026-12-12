@@ -77,7 +77,7 @@ export function FaqSection() {
       <div className="mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading
-            eyebrow="13 — QUESTIONS & ANSWERS"
+            eyebrow="10 — QUESTIONS & ANSWERS"
             title={
               <span id="faq-heading">
                 FREQUENT{" "}
@@ -104,7 +104,7 @@ export function FaqSection() {
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
               <Link
-                href="/south-india-supply"
+                href="/wholesale-granite-supplier-in-south-india"
                 className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-widest text-stonegray transition-colors hover:text-charcoal"
               >
                 Delivery Corridors
@@ -131,7 +131,7 @@ export function FaqSection() {
                     onClick={() => setOpenIndex(isOpen ? null : i)}
                     className="flex w-full items-center justify-between gap-6 py-6 text-left transition-colors hover:text-bronze focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze"
                   >
-                    <span className="display-2 text-lg text-charcoal sm:text-xl">
+                    <span className="display-2 text-lg text-charcoal/70 ">
                       {item.q}
                     </span>
                     <Plus

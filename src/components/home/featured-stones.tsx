@@ -18,7 +18,7 @@ export function FeaturedStones() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHeading
-            eyebrow="06 — SELECTED"
+            eyebrow="03 — SELECTED"
             title="SELECTED STONES."
             description="A cross-section of the yard — popular granites across the palette, each chosen slab by slab."
           />
@@ -36,7 +36,7 @@ export function FeaturedStones() {
                 href={`/products/${stone.slug}`}
                 data-cursor-label="VIEW STONE"
                 aria-label={`View ${stone.name} granite`}
-                className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze hover:scale-105 transition-all duration-300 ease-in-out"
+                className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze hover:scale-105 transition-all duration-300 ease-in-out "
               >
                 <div className="relative aspect-[4/5] overflow-hidden bg-sand ">
                   <Image

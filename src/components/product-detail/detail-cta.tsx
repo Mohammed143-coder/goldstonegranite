@@ -1,17 +1,9 @@
 "use client";
 
-import { MessageCircle } from "lucide-react";
 import { StoneButton, StoneLink } from "@/components/shared/stone-button";
 import { Reveal } from "@/components/shared/reveal";
 import { useQuote } from "@/components/shared/quote-modal";
-import { whatsappUrl } from "@/data/business";
 import { cn } from "@/lib/utils";
-
-const whatsappLightClasses =
-  "inline-flex h-14 items-center justify-center gap-3 rounded-2xl border border-ivory/40 px-8 text-[13px] font-semibold uppercase tracking-[0.18em] text-ivory transition-all duration-300 hover:-translate-y-px hover:border-ivory hover:bg-ivory hover:text-charcoal focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze";
-
-const whatsappOutlineClasses =
-  "inline-flex h-14 items-center justify-center gap-3 rounded-2xl border border-charcoal/30 px-8 text-[13px] font-semibold uppercase tracking-[0.18em] text-charcoal transition-all duration-300 hover:-translate-y-px hover:border-charcoal hover:bg-charcoal hover:text-ivory focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze";
 
 interface DetailCtaProps {
   productName: string;
@@ -19,23 +11,24 @@ interface DetailCtaProps {
 }
 
 /**
- * Compact CTA row rendered over the product hero (dark background):
+ * Compact CTA row below the specification table:
  * Request a Quote opens the global quote modal pre-filled with the stone.
  */
 export function DetailCta({ productName, className }: DetailCtaProps) {
   const { openQuote } = useQuote();
-  const wa = whatsappUrl(productName);
 
   return (
     <div className={cn("flex flex-wrap items-center gap-4", className)}>
       <StoneButton
-        variant="bronze"
+        variant="primary"
         size="lg"
         onClick={() => openQuote(productName)}
       >
         Request a Quote
       </StoneButton>
-      
+      <StoneLink href="/products/" variant="outline" size="lg" withArrow>
+        Explore More Stones
+      </StoneLink>
     </div>
   );
 }

@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { business } from "@/data/business";
 import { products } from "@/data/products";
 import {
-  availabilityLabels,
   getProductBySlug,
+  getProductSpecifications,
   getRelatedProducts,
   productDisplayName,
 } from "@/lib/product-utils";
@@ -15,11 +14,10 @@ import {
   productJsonLd,
   productMetadata,
 } from "@/lib/seo";
-import { ProductGallery } from "@/components/product-detail/product-gallery";
-import { DetailCta, DetailCtaFooter } from "@/components/product-detail/detail-cta";
+import { DetailCta } from "@/components/product-detail/detail-cta";
+import { SlabViewer } from "@/components/product-detail/slab-viewer";
 import { ProductCard } from "@/components/products/product-card";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { Reveal } from "@/components/shared/reveal";
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -36,18 +34,6 @@ export async function generateMetadata({
   return productMetadata(product);
 }
 
-/** Short, generic line per application — never a business claim. */
-const APPLICATION_LINES: Record<string, string> = {
-  Kitchen: "Worktops and splashbacks that handle daily life.",
-  Flooring: "Large floors with even tone and polish.",
-  Staircase: "Steps and risers with confident grain.",
-  "Wall Cladding": "Feature walls with depth and light.",
-  Vanity: "Bathrooms with a polished, personal surface.",
-  "Commercial Interiors": "Lobbies and counters that carry presence.",
-  Exterior: "Facades and outdoor surfaces, weather-hardy.",
-  "Feature Surfaces": "Statement pieces — islands, tables, altars.",
-};
-
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
 }
@@ -57,188 +43,174 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const product = getProductBySlug(slug);
   if (!product) notFound();
 
+  const fullName = productDisplayName(product);
+  const specRows = getProductSpecifications(product);
   const related = getRelatedProducts(product, 4);
+  const primaryAlt =
+    product.alt ??
+    `${fullName} polished slab — ${product.colour.toLowerCase()} natural stone at ${business.legalName}, Krishnagiri`;
 
-  // Split the description: first sentence leads large, the rest follows.
-  const dotIndex = product.description.indexOf(". ");
-  const lead = dotIndex === -1 ? product.description : product.description.slice(0, dotIndex + 1);
-  const rest = dotIndex === -1 ? "" : product.description.slice(dotIndex + 2);
-
-  /* Specification rows — empty optional fields are omitted entirely. */
-  const specRows: { label: string; value: ReactNode }[] = [
-    { label: "Colour", value: product.colour },
-    { label: "Category", value: product.category },
+  const faqs = [
+    {
+      q: `What slab thicknesses and sizes are available for ${fullName}?`,
+      a: `${fullName} is stocked in gangsaw slabs (280 × 180 cm & up in 20 mm and 30 mm), cutter slabs (180 × 60 cm & up in 16 mm, 18 mm, 20 mm, and 30 mm), calibrated tiles, and custom countertops.`,
+    },
+    {
+      q: `Can I inspect ${fullName} slabs before dispatch from Krishnagiri?`,
+      a: `Yes. Buyers, architects, and contractors can inspect full slab lots in person at our Jagadevipalayam, Bargur, Krishnagiri yard or request a live WhatsApp video walkthrough before loading.`,
+    },
+    // {
+    //   q: `Which surface finishes can be supplied for ${fullName}?`,
+    //   a: `Depending on your application, we supply ${fullName} in polished, honed, leathered, bush-hammered, lapotra, flamed, and shotblasted finishes.`,
+    // },
   ];
-  if (product.finish?.trim()) {
-    specRows.push({ label: "Finish", value: product.finish });
-  }
-  if (product.origin?.trim()) {
-    specRows.push({ label: "Origin", value: product.origin });
-  }
-  specRows.push({
-    label: "Thickness",
-    value: product.thickness?.length ? product.thickness.join("&") : "18mm & 20mm",
-  });
-  specRows.push({
-    label: "Availability",
-    value: availabilityLabels[product.availability ?? "enquire"],
-  });
+
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  };
 
   return (
     <>
-      <nav aria-label="Breadcrumb" className="sr-only">
-        <ol>
-          <li>
-            <Link href="/">Home</Link>
-          </li>
-          <li>
-            <Link href="/products">Products</Link>
-          </li>
-          <li aria-current="page">{product.name}</li>
-        </ol>
-      </nav>
-
-      {/* ── A) Full-bleed hero ───────────────────────────────────────── */}
-      <section className="relative h-[92vh] min-h-[540px] overflow-hidden bg-charcoal">
-        <Image
-          src={product.images[0]}
-          alt={
-            product.alt ??
-            `${productDisplayName(product)} slab — ${product.colour.toLowerCase()} natural stone at Natural Stones, Krishnagiri`
-          }
-          fill
-          priority
-          fetchPriority="high"
-          sizes="100vw"
-          quality={70}
-          className="object-cover"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/35 to-charcoal/10"
-        />
-        <div className="absolute inset-x-0 bottom-0">
-          <div className="mx-auto max-w-[1440px] px-5 pb-24 sm:px-8 sm:pb-16">
-            <div>
-              <p className="eyebrow-light">
-                {product.category} — {product.colour}
-              </p>
-              <h1 className="display-1 mt-4 text-5xl text-ivory sm:text-7xl lg:text-8xl">
-                {product.name}
-              </h1>
-              <p className="mt-5 max-w-xl text-base text-ivory/75 sm:text-lg">
-                Explore the character of this stone.
-              </p>
-              <DetailCta productName={product.name} className="mt-9" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── B) The stone + C) Gallery ────────────────────────────────── */}
-      <section className="bg-offwhite py-16 sm:py-24">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
-          <Reveal className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
-            <div>
-              <p className="eyebrow">01 — THE STONE</p>
-            </div>
-            <div>
-              <p className="text-2xl font-light leading-snug text-charcoal">
-                {lead}
-              </p>
-              {rest && (
-                <p className="mt-6 text-lg leading-relaxed text-stonegray">
-                  {rest}
-                </p>
-              )}
-            </div>
-          </Reveal>
-
-          <div className="mt-14 sm:mt-20">
-            <ProductGallery product={product} />
-          </div>
-        </div>
-      </section>
-
-      {/* ── D) Specification ─────────────────────────────────────────── */}
-      <section className="bg-ivory py-16 sm:py-24">
-        <div className="mx-auto grid max-w-[1440px] gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_1.6fr]">
-          <Reveal>
-            <p className="eyebrow">02 — SPECIFICATION</p>
-            <h2 className="display-2 mt-4 text-4xl text-charcoal sm:text-5xl">
-              SPECIFICATION.
-            </h2>
-          </Reveal>
-          <Reveal delay={120}>
-            <dl>
-              {specRows.map((row) => (
-                <div
-                  key={row.label}
-                  className="grid gap-1 border-t border-line py-4 sm:grid-cols-[180px_1fr] sm:gap-6"
+      {/* ── Top editorial header + 2-column showcase ───────────────── */}
+      <section className="mx-auto max-w-[90vw] bg-offwhite pb-16 pt-24 sm:pb-24 sm:pt-28">
+        <div className="mx-auto px-5 sm:px-8">
+          <nav aria-label="Breadcrumb" className="text-xs text-stonegray">
+            <ol className="flex flex-wrap items-center gap-1.5">
+              <li>
+                <Link href="/" className="transition-colors hover:text-charcoal">
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link
+                  href="/products/"
+                  className="transition-colors hover:text-charcoal"
                 >
-                  <dt className="eyebrow pt-1">{row.label}</dt>
-                  <dd className="text-base text-charcoal">{row.value}</dd>
-                </div>
-              ))}
-              <div aria-hidden className="border-t border-line" />
-            </dl>
-          </Reveal>
+                  Collection
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" className="font-medium text-charcoal">
+                {fullName}
+              </li>
+            </ol>
+          </nav>
+
+          <h1 className="mt-6 text-center text-3xl font-light tracking-[0.06em] text-charcoal sm:mt-8 sm:text-4xl lg:text-5xl">
+            {fullName}
+          </h1>
+
+          {/* Side-by-side square slab + 7-row specification table */}
+          <div className="mt-10 grid grid-cols-1 items-start gap-10 lg:mt-12 lg:grid-cols-2 lg:gap-14">
+            <SlabViewer
+              images={product.images}
+              alt={primaryAlt}
+              name={fullName}
+            />
+
+            <div>
+              <table className="w-full border-collapse text-left">
+                <tbody className="divide-y divide-line border-b border-t border-line">
+                  {specRows.map((row) => (
+                    <tr key={row.label}>
+                      <th
+                        scope="row"
+                        className="w-36 py-4 pr-4 align-top text-sm font-medium text-charcoal sm:w-44 sm:text-base"
+                      >
+                        {row.label}
+                      </th>
+                      <td className="whitespace-pre-line py-4 align-top text-sm leading-relaxed text-stonegray sm:text-base">
+                        {row.value}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+
+              {/* Original two-button CTA pair */}
+              <DetailCta productName={product.name} className="pt-6" />
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* ── E) In space ──────────────────────────────────────────────── */}
-      {product.applications && product.applications.length > 0 && (
-        <section className="bg-charcoal py-16 text-ivory sm:py-24">
-          <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
-            <Reveal>
-              <p className="eyebrow-light">03 — IN SPACE</p>
-              <h2 className="display-2 mt-4 text-4xl sm:text-5xl">
-                WHERE IT WORKS.
-              </h2>
-            </Reveal>
-            <ul className="mt-12">
-              {product.applications.map((app, i) => {
-                const line = APPLICATION_LINES[app];
-                return (
-                  <li key={app} className="border-t border-line-dark py-6 last:border-b">
-                    <div className="grid gap-2 sm:grid-cols-[64px_1fr_1.2fr] sm:items-baseline sm:gap-8">
-                      <span className="text-xs font-semibold tracking-[0.2em] text-sand">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <h3 className="display-2 text-2xl sm:text-3xl">{app}</h3>
-                      {line && (
-                        <p className="text-sm leading-relaxed text-ivory/60 sm:text-base">
-                          {line}
-                        </p>
-                      )}
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
+      {/* ── Stone Overview & Applications ──────────────────────────── */}
+      <section className="border-t border-line bg-ivory py-14 sm:py-20">
+        <div className="mx-auto max-w-7xl grid gap-10 px-5 sm:px-8 lg:grid-cols-[1.4fr_1fr]">
+          <div>
+            <p className="eyebrow">Overview</p>
+            <h2 className="display-2 mt-3 text-2xl text-charcoal sm:text-3xl">
+              About {fullName}
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-stonegray sm:text-base">
+              {product.description}
+            </p>
           </div>
-        </section>
-      )}
-      {/* ── F) CTA ─────────────────────────────────────────────── */}
-      <DetailCtaFooter productName={product.name} />
 
-      {/* ── G) Related stones ────────────────────────────────────────── */}
-      <section className="bg-offwhite py-20 sm:py-24">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
-          <SectionHeading eyebrow="YOU MAY ALSO LIKE" title="YOU MAY ALSO LIKE." />
-          <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-            {related.map((p, i) => (
-              <Reveal key={p.slug} delay={i * 70}>
-                <ProductCard product={p} />
-              </Reveal>
+          {product.applications && product.applications.length > 0 && (
+            <div>
+              <p className="eyebrow">Recommended Applications</p>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {product.applications.map((app) => (
+                  <li
+                    key={app}
+                    className="rounded-xl border border-line bg-white px-3.5 py-2 text-xs font-medium text-charcoal"
+                  >
+                    {app}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ── Stone-Specific FAQs ────────────────────────────────────── */}
+      <section className="border-t border-line bg-offwhite py-14 sm:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <p className="eyebrow">Buying Guide</p>
+          <h2 className="display-2 mt-3 text-2xl text-charcoal sm:text-3xl">
+            Frequently Asked Questions
+          </h2>
+          <dl className="mt-8 divide-y divide-line border-b border-t border-line">
+            {faqs.map((item) => (
+              <div key={item.q} className="py-5">
+                <dt className="text-base font-medium text-charcoal">{item.q}</dt>
+                <dd className="mt-2 text-sm leading-relaxed text-stonegray sm:text-base">
+                  {item.a}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* ── Related Granites ───────────────────────────────────────── */}
+      <section className="border-t border-line bg-ivory py-16 sm:py-24">
+        <div className="mx-auto px-5 sm:px-8">
+          <SectionHeading
+            eyebrow="RELATED STONES"
+            title="YOU MAY ALSO LIKE."
+          />
+          <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {related.map((p) => (
+              <ProductCard key={p.slug} product={p} />
             ))}
           </div>
         </div>
       </section>
 
-
-
-      {/* ── Structured data ──────────────────────────────────────────── */}
+      {/* ── Structured data ────────────────────────────────────────── */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd(product)) }}
@@ -249,11 +221,15 @@ export default async function ProductPage({ params }: ProductPageProps) {
           __html: JSON.stringify(
             breadcrumbJsonLd([
               { name: "Home", path: "/" },
-              { name: "Products", path: "/products" },
-              { name: product.name, path: `/products/${product.slug}` },
+              { name: "Collection", path: "/products/" },
+              { name: fullName, path: `/products/${product.slug}/` },
             ])
           ),
         }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
     </>
   );

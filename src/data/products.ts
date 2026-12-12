@@ -9,11 +9,25 @@
  * NOTE: unverified spec fields (finish / origin / thickness / sku) are
  * intentionally left empty and are hidden in the UI until populated.
  */
+import type { MaterialCategory, ProductRangeSlug } from "@/data/product-range";
+
+export interface ProductSpecifications {
+  roughBlock?: string;
+  gangsawSlabs?: string;
+  cutterSlab?: string;
+  tiles?: string;
+  countertops?: string;
+  others?: string;
+  finishes?: string;
+}
+
 export interface Product {
   id: string;
   name: string;
   slug: string;
   category: string;
+  material: MaterialCategory;
+  formats: ProductRangeSlug[];
   colour: string;
   finish?: string;
   origin?: string;
@@ -26,6 +40,7 @@ export interface Product {
   availability?: "available" | "limited" | "enquire";
   sku?: string;
   alt?: string;
+  specifications?: ProductSpecifications;
 }
 
 const IMG = (slug: string) => `/images/products/${slug}/hero.jpg`;
@@ -38,6 +53,8 @@ export const products: Product[] = [
     name: "Black Galaxy",
     slug: "black-galaxy",
     category: "Granite",
+    material: "granite",
+    formats: ["rough-blocks", "gangsaw-slabs", "cutter-slabs", "countertops", "granite-tiles", "monuments"],
     colour: "Black",
     finish: "",
     origin: "",
@@ -74,6 +91,8 @@ export const products: Product[] = [
     name: "Black Pearl",
     slug: "black-pearl",
     category: "Granite",
+    material: "granite",
+    formats: ["rough-blocks", "gangsaw-slabs", "cutter-slabs", "countertops", "granite-tiles", "monuments"],
     colour: "Black",
     finish: "",
     origin: "",
@@ -92,6 +111,8 @@ export const products: Product[] = [
     name: "Black Lapotra",
     slug: "black-lapotra",
     category: "Granite",
+    material: "granite",
+    formats: ["gangsaw-slabs", "cutter-slabs", "countertops", "granite-tiles", "monuments", "pool-copings", "steps-and-treads"],
     colour: "Black",
     finish: "Lapotra",
     origin: "South India",
@@ -110,6 +131,8 @@ export const products: Product[] = [
     name: "Black Marquino",
     slug: "black-marquino",
     category: "Granite",
+    material: "granite",
+    formats: ["gangsaw-slabs", "cutter-slabs", "countertops", "monuments"],
     colour: "Black",
     finish: "Polished",
     origin: "Krishnagiri / South India",
@@ -148,6 +171,8 @@ export const products: Product[] = [
     name: "Moon White",
     slug: "moon-white",
     category: "Granite",
+    material: "granite",
+    formats: ["rough-blocks", "gangsaw-slabs", "cutter-slabs", "countertops", "granite-tiles"],
     colour: "White",
     finish: "",
     origin: "",
@@ -184,6 +209,8 @@ export const products: Product[] = [
     name: "Ice White – Polish",
     slug: "ice-white-polish",
     category: "Granite",
+    material: "granite",
+    formats: ["gangsaw-slabs", "cutter-slabs", "countertops", "granite-tiles"],
     colour: "White",
     finish: "Polish",
     origin: "Tamil Nadu",
@@ -203,6 +230,8 @@ export const products: Product[] = [
     name: "Ice White – Lapotra",
     slug: "ice-white-lapotra",
     category: "Granite",
+    material: "granite",
+    formats: ["gangsaw-slabs", "cutter-slabs", "granite-tiles", "pool-copings", "steps-and-treads"],
     colour: "White",
     finish: "Lapotra",
     origin: "Tamil Nadu",
@@ -222,6 +251,8 @@ export const products: Product[] = [
     name: "Star White",
     slug: "star-white",
     category: "Granite",
+    material: "granite",
+    formats: ["gangsaw-slabs", "cutter-slabs", "countertops", "granite-tiles", "steps-and-treads"],
     colour: "White",
     finish: "Polished",
     origin: "Tamil Nadu",
@@ -242,6 +273,8 @@ export const products: Product[] = [
     name: "Steel Grey",
     slug: "steel-grey",
     category: "Granite",
+    material: "granite",
+    formats: ["rough-blocks", "gangsaw-slabs", "cutter-slabs", "countertops", "granite-tiles", "pool-copings", "steps-and-treads"],
     colour: "Grey",
     finish: "Polished / Lapotra",
     origin: "South India",
@@ -275,9 +308,11 @@ export const products: Product[] = [
   // },
   {
     id: "09",
-    name: " Iskon White (Viscount White)",
+    name: " Iskon White",
     slug: "viscount-white",
     category: "Granite",
+    material: "granite",
+    formats: ["rough-blocks", "gangsaw-slabs", "cutter-slabs", "countertops", "granite-tiles"],
     colour: "White",
     finish: "Polished",
     origin: "South India",
@@ -298,6 +333,8 @@ export const products: Product[] = [
     name: "Tan Brown – Polish",
     slug: "tan-brown-polish",
     category: "Granite",
+    material: "granite",
+    formats: ["rough-blocks", "gangsaw-slabs", "cutter-slabs", "countertops", "granite-tiles"],
     colour: "Brown",
     finish: "Polish",
     origin: "South India",
@@ -317,6 +354,8 @@ export const products: Product[] = [
     name: "Tan Brown – Lapotra",
     slug: "tan-brown-lapotra",
     category: "Granite",
+    material: "granite",
+    formats: ["rough-blocks", "gangsaw-slabs", "cutter-slabs", "countertops", "granite-tiles", "pool-copings", "steps-and-treads"],
     colour: "Brown",
     finish: "Lapotra",
     origin: "South India",
@@ -336,6 +375,8 @@ export const products: Product[] = [
     name: "Coffee Brown",
     slug: "coffee-brown",
     category: "Granite",
+    material: "granite",
+    formats: ["gangsaw-slabs", "cutter-slabs", "countertops"],
     colour: "Brown",
     finish: "Polished",
     origin: "South India",
@@ -373,6 +414,8 @@ export const products: Product[] = [
     name: "Choco Brown",
     slug: "choco-brown",
     category: "Granite",
+    material: "granite",
+    formats: ["gangsaw-slabs", "cutter-slabs", "countertops", "granite-tiles", "steps-and-treads"],
     colour: "Brown",
     finish: "Polished",
     origin: "Krishnagiri, Tamil Nadu",
@@ -391,6 +434,8 @@ export const products: Product[] = [
     name: "Indian Juparana",
     slug: "indian-juparana",
     category: "Granite",
+    material: "granite",
+    formats: ["rough-blocks", "gangsaw-slabs", "cutter-slabs", "countertops", "granite-tiles"],
     colour: "Pink",
     finish: "Polished",
     origin: "South India",
@@ -411,6 +456,8 @@ export const products: Product[] = [
     name: "Alaska Gold",
     slug: "alaska-gold",
     category: "Granite",
+    material: "granite",
+    formats: ["rough-blocks", "gangsaw-slabs", "cutter-slabs", "countertops", "granite-tiles"],
     colour: "Gold",
     finish: "Polished",
     origin: "India",
@@ -541,6 +588,8 @@ export const products: Product[] = [
     name: "Indian Green Marble",
     slug: "indian-green-marble",
     category: "Marble",
+    material: "marble",
+    formats: ["gangsaw-slabs", "cutter-slabs", "granite-tiles"],
     colour: "Green",
     finish: "Polished",
     origin: "India",
@@ -615,6 +664,8 @@ export const products: Product[] = [
     name: "Honey Blue Lapotra",
     slug: "honey-blue-lapotra",
     category: "Granite",
+    material: "granite",
+    formats: ["gangsaw-slabs", "cutter-slabs", "granite-tiles", "pool-copings", "steps-and-treads"],
     colour: "Blue",
     finish: "Lapotra",
     origin: "Krishnagiri & Bargur, Tamil Nadu",
@@ -690,6 +741,8 @@ export const products: Product[] = [
     name: "Asian White",
     slug: "asian-white",
     category: "Granite",
+    material: "granite",
+    formats: ["gangsaw-slabs", "cutter-slabs", "countertops", "granite-tiles"],
     colour: "White",
     finish: "Polished",
     origin: "South India",
@@ -709,6 +762,8 @@ export const products: Product[] = [
     name: "Astoria Pink",
     slug: "astoria-pink",
     category: "Granite",
+    material: "granite",
+    formats: ["gangsaw-slabs", "cutter-slabs", "countertops", "granite-tiles"],
     colour: "Pink",
     finish: "Polished",
     origin: "South India",
@@ -728,6 +783,8 @@ export const products: Product[] = [
     name: "Brazil Brown",
     slug: "brazil-brown",
     category: "Granite",
+    material: "granite",
+    formats: ["gangsaw-slabs", "cutter-slabs", "countertops", "granite-tiles", "steps-and-treads"],
     colour: "Brown",
     finish: "Polished",
     origin: "South India",
@@ -747,6 +804,8 @@ export const products: Product[] = [
     name: "Cherry Red",
     slug: "cherry-red",
     category: "Granite",
+    material: "granite",
+    formats: ["rough-blocks", "gangsaw-slabs", "cutter-slabs", "countertops", "granite-tiles"],
     colour: "Red",
     finish: "Polished",
     origin: "South India",
@@ -766,6 +825,8 @@ export const products: Product[] = [
     name: "Fish Gold",
     slug: "fish-gold",
     category: "Granite",
+    material: "granite",
+    formats: ["gangsaw-slabs", "cutter-slabs", "countertops", "granite-tiles"],
     colour: "Gold",
     finish: "Polished",
     origin: "South India",
@@ -785,6 +846,8 @@ export const products: Product[] = [
     name: "Fish Black",
     slug: "fish-black",
     category: "Granite",
+    material: "granite",
+    formats: ["gangsaw-slabs", "cutter-slabs", "countertops", "granite-tiles", "monuments", "steps-and-treads"],
     colour: "Black",
     finish: "Polished",
     origin: "South India",
@@ -804,6 +867,8 @@ export const products: Product[] = [
     name: "Kota Stone",
     slug: "kota-stone",
     category: "Natural Stone",
+    material: "granite",
+    formats: ["granite-tiles", "steps-and-treads", "pool-copings"],
     colour: "Green",
     finish: "Honed / Natural",
     origin: "India",
@@ -823,6 +888,8 @@ export const products: Product[] = [
     name: "Kuppam White",
     slug: "kuppam-white",
     category: "Granite",
+    material: "granite",
+    formats: ["rough-blocks", "gangsaw-slabs", "cutter-slabs", "countertops", "granite-tiles"],
     colour: "White",
     finish: "Polished",
     origin: "South India",
@@ -842,6 +909,8 @@ export const products: Product[] = [
     name: "Pearl Blue",
     slug: "pearl-blue",
     category: "Granite",
+    material: "granite",
+    formats: ["gangsaw-slabs", "cutter-slabs", "countertops", "granite-tiles"],
     colour: "Blue",
     finish: "Polished",
     origin: "South India",
@@ -861,6 +930,8 @@ export const products: Product[] = [
     name: "Premium Black",
     slug: "premium-black",
     category: "Granite",
+    material: "granite",
+    formats: ["rough-blocks", "gangsaw-slabs", "cutter-slabs", "countertops", "granite-tiles", "monuments", "steps-and-treads"],
     colour: "Black",
     finish: "Polished",
     origin: "South India",
@@ -880,6 +951,8 @@ export const products: Product[] = [
     name: "Red Multi",
     slug: "red-multi",
     category: "Granite",
+    material: "granite",
+    formats: ["rough-blocks", "gangsaw-slabs", "cutter-slabs", "countertops", "granite-tiles", "pool-copings"],
     colour: "Red",
     finish: "Polished",
     origin: "South India",

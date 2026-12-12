@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/`, lastModified, changeFrequency: "weekly", priority: 1 },
     { url: `${siteUrl}/products`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteUrl}/contact`, lastModified, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}/privacy-policy/`, lastModified, changeFrequency: "yearly", priority: 0.3 },
   ];
 
   const productPages: MetadataRoute.Sitemap = products.map((product) => ({
