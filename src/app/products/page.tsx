@@ -67,7 +67,7 @@ export default function ProductsPage() {
       </Suspense>
 
       {/* ── Find your stone ──────────────────────────────────────────── */}
-      <section className="bg-ivory py-20 sm:py-24">
+      {/* <section className="bg-ivory py-20 sm:py-24">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
           <SectionHeading
             eyebrow="NOT SURE WHERE TO START?"
@@ -76,7 +76,7 @@ export default function ProductsPage() {
           />
           <FindYourStone colours={colours} />
         </div>
-      </section>
+      </section> */}
 
       <script
         type="application/ld+json"

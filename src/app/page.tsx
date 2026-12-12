@@ -64,7 +64,7 @@ export default function HomePage() {
 
       {/* 6. FAQ & Final Conversion */}
       <FaqSection />
-      <FinalCta />
+      {/* <FinalCta /> */}
     </>
   );
 }

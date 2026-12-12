@@ -153,7 +153,7 @@ export function Hero() {
               backgroundImage:
                 "linear-gradient(135deg, #fdeab1 0%, #f6cf7c 35%, #b8802e 70%, #694515 100%)",
             }}
-            className="eyebrow-light mb-3 bg-clip-text text-[11px] font-semibold tracking-[0.22em] text-transparent sm:mb-5 sm:text-xs sm:tracking-[0.28em]"
+            className="text-white md:eyebrow-light mb-3 bg-clip-text text-[11px] font-semibold tracking-[0.22em]  md:text-transparent sm:mb-5 sm:text-xs sm:tracking-[0.28em]"
           >
             Jagadevipalayam, Bargur Tk &middot; KRISHNAGIRI
           </p>
@@ -162,7 +162,7 @@ export function Hero() {
             <span
               data-hero-line
               style={{ transform: "translateY(16px)" }}
-              className="serif-accent block text-[14vw] leading-[0.9] lg:text-[9rem] "
+              className="serif-accent block text-[15vw] leading-[0.9] md:text-[9rem] "
             >
               GoldStone
             </span>
@@ -180,7 +180,7 @@ export function Hero() {
           <p
             data-hero-fade
             style={{ transform: "translateY(16px)", opacity: 0 }}
-            className="mt-4 text-sm uppercase tracking-[0.22em] text-ivory/85 sm:mt-6 sm:text-sm sm:tracking-[0.3em]"
+            className="mt-4 text-sm uppercase tracking-[0.22em] text-white md:text-ivory/90 sm:mt-6 sm:text-sm sm:tracking-[0.3em]"
           >
             STONE THAT MAKES THE SPACE.
           </p>
@@ -200,7 +200,7 @@ export function Hero() {
           <p
             data-hero-fade
             style={{ transform: "translateY(16px)", opacity: 0 }}
-            className="mt-4 max-w-md text-sm leading-relaxed text-ivory/70 sm:mt-6 lg:text-base"
+            className="mt-4 max-w-md text-sm leading-relaxed text-white md:text-ivory/90 sm:mt-6 lg:text-base"
           >
             Goldstone Granite, Krishnagiri's wholesale granite showroom, supplies top notch slabs for homes, interiors, and projects across South India.          </p>
 
@@ -225,7 +225,7 @@ export function Hero() {
           <p
             data-hero-fade
             style={{ transform: "translateY(16px)", opacity: 0 }}
-            className="eyebrow-light mt-6 text-[10px] sm:mt-10 lg:hidden"
+            className="text-white md:eyebrow-light mt-6 text-[10px] sm:mt-10 lg:hidden"
           >
             KRISHNAGIRI • TAMIL NADU
           </p>
