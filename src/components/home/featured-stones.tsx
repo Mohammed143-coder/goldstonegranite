@@ -7,7 +7,7 @@ import { Reveal } from "@/components/shared/reveal";
 import { StoneLink } from "@/components/shared/stone-button";
 
 /**
- * 07 — SELECTED STONES. Server component with local card markup
+ * 03 — SELECTED STONES. Server component with local card markup
  * (image on top, text block below, bronze line grows on hover).
  */
 export function FeaturedStones() {

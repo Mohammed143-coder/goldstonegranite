@@ -104,7 +104,7 @@ export const siloPages: SiloPage[] = [
     metaTitle: "Wholesale Granite Supplier in South India",
     metaDescription:
       "Wholesale granite slabs from Krishnagiri serving Chennai, Coimbatore, Madurai, Salem, Kerala, Puducherry, Karnataka, and Andhra Pradesh.",
-    heroImage: "/images/showroom/yard-01.jpg",
+    heroImage: "/images/about/craft-01.jpg",
     heroAlt: "Wholesale granite slab inventory lined up in the GoldStone Granite yard",
     intro:
       "GoldStone Granite Works with contractors, interior designers, dealers, and homeowners across South India. Located along Thiruvannamalai Main Road in Krishnagiri District, we make wholesale slab selection and project enquiries simple.",
@@ -147,7 +147,7 @@ export const siloPages: SiloPage[] = [
     metaTitle: "Factory Direct Granite Outlet in Jagadevi, Bargur",
     metaDescription:
       "Visit GoldStone Granite at S.No. 405/1B, Thiruvannamalai Main Road, Jagadevipalayam, Bargur Taluk, Krishnagiri District.",
-    heroImage: "/images/showroom/showroom-01.jpg",
+    heroImage: "/images/cta/cta-dark.jpg",
     heroAlt: "GoldStone Granite showroom floor in Jagadevipalayam, Bargur Taluk",
     intro:
       "Conveniently situated on Thiruvannamalai Main Road in Jagadevipalayam, Bargur Taluk, GoldStone Granite gives local homeowners and visiting contractors direct access to a curated yard of granite slabs.",
@@ -173,7 +173,7 @@ export const siloPages: SiloPage[] = [
     metaTitle: "GoldStone Granite Showroom in Krishnagiri, Tamil Nadu",
     metaDescription:
       "Explore natural granite and marble surfaces at GoldStone Granite in Krishnagiri, Tamil Nadu.",
-    heroImage: "/images/hero/home-hero.jpg",
+    heroImage: "/images/gallery/commercial-01.jpg",
     heroAlt: "Polished natural stone slabs standing in a warmly lit showroom",
     intro:
       "Every natural stone slab carries a geological signature that engineered surfaces cannot replicate. At GoldStone Granite in Krishnagiri, Tamil Nadu, we present natural granite selected for architectural character and everyday durability.",

@@ -31,7 +31,7 @@ export function AboutFounder() {
         </Reveal>
 
         <Reveal delay={100}>
-          <div className="mt-10 flex flex-col items-center gap-8 rounded-2xl border border-line bg-ivory px-6 py-10 sm:flex-row sm:items-center sm:gap-12 sm:px-12 sm:py-12">
+          <div className="mt-10 flex flex-col items-center gap-8 rounded-2xl border border-line bg-ivory px-6 py-10 sm:flex-row sm:items-center md:gap-12 md:px-12 md:py-18">
             {/* Left — Circular founder portrait */}
             <div className="relative h-44 w-44 shrink-0 overflow-hidden rounded-full bg-charcoal ring-4 ring-offwhite shadow-sm sm:h-52 sm:w-52">
               <Image
@@ -41,7 +41,7 @@ export function AboutFounder() {
                 quality={75}
                 loading="lazy"
                 sizes="(min-width: 640px) 208px, 176px"
-                className="object-cover object-top"
+                className="object-cover object-center"
               />
             </div>
 

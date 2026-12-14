@@ -5,14 +5,14 @@ import { cn } from "@/lib/utils";
 const STEPS = [
   {
     word: "STONE",
-    img: "/images/products/black-pearl/hero.jpg",
+    img: "/images/gallery/stone-gallery.avif",
     alt: "Black Galaxy granite slab with golden mineral sparkle",
     line: "Every space begins with a slab — grain, depth and sparkle.",
     aspect: "aspect-[4/5]",
   },
   {
     word: "KITCHEN",
-    img: "/images/gallery/kitchen-01.jpg",
+    img: "/images/gallery/kitchen-02.jpg",
     alt: "Kitchen with a polished dark granite countertop and full-height stone backsplash",
     line: "A surface that carries the daily life of a home.",
     aspect: "aspect-[4/3]",
@@ -33,14 +33,14 @@ const STEPS = [
   },
   {
     word: "WALL",
-    img: "/images/gallery/wall-01.jpg",
+    img: "/images/gallery/granite-wall-gallery.avif",
     alt: "Living room with a natural stone feature wall in warm grey tones",
     line: "The same material, standing tall.",
     aspect: "aspect-[5/4]",
   },
   {
     word: "SPACE",
-    img: "/images/showroom/showroom-01.jpg",
+    img: "/images/gallery/granite-living-area.avif",
     alt: "Showroom with granite slabs displayed upright under warm spotlights",
     line: "And finally — a space you live in.",
     aspect: "aspect-[4/5]",

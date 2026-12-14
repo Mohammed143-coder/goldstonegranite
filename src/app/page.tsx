@@ -52,8 +52,9 @@ export default function HomePage() {
       <StoneToSpace />
 
       {/* 3. Build Trust & Showroom */}
-      <Testimonials />
       <ShowroomSection />
+      <Testimonials />
+      
 
       {/* 4. Why Us & Founder Story */}
       <WhyUs />

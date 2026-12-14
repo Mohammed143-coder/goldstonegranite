@@ -27,7 +27,7 @@ const SECTIONS = [
   { id: "sharing-security", label: "4. Data Sharing, Security & Retention" },
   { id: "cookies-links", label: "5. Cookies & Third-Party Links" },
   { id: "privacy-rights", label: "6. Your Privacy Rights & Consent" },
-  { id: "stone-disclaimer", label: "7. Natural Stone Disclaimer & Contact" },
+  { id: "stone-disclaimer", label: "7. GoldStone Granites Disclaimer & Contact" },
 ] as const;
 
 export default function PrivacyPolicyPage() {
@@ -257,7 +257,7 @@ export default function PrivacyPolicyPage() {
             {/* 7 */}
             <section id="stone-disclaimer" className="scroll-mt-24 space-y-4">
               <h2 className="display-2 text-xl text-charcoal sm:text-2xl">
-                7. Natural Stone, Packaging &amp; Delivery Disclaimer
+                7. GoldStone Granite, Packaging &amp; Delivery Disclaimer
               </h2>
               <p>
                 <strong className="text-charcoal">
@@ -269,7 +269,7 @@ export default function PrivacyPolicyPage() {
               </p>
               <p>
                 <strong className="text-charcoal">
-                  Natural Stone Variation:
+                  GoldStone Granite Variation:
                 </strong>{" "}
                 Granite is a natural quarried stone, so variations in colour,
                 veining, and mineral grain are inherent. We encourage full-slab

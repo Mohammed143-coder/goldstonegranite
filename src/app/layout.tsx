@@ -44,14 +44,14 @@ export const metadata: Metadata = {
   description: business.description,
   keywords: [
     "best granites in Krishnagiri",
-    "natural stone Tamil Nadu",
+    "Granite Tamil Nadu",
     "Top granite showroom in Krishnagiri",
     "Black Galaxy granite",
     "granite supplier in Krishnagiri",
-    "Natural Stones Krishnagiri",
+    "granite Stones Krishnagiri",
     "Black Granite",
     "Granite slabs in Krishnagiri",
-    "Natural Granite Supplier in Krishnagiri",
+    "GoldStone Granite Supplier in Krishnagiri",
     "Granite Showroom in Krishnagiri",
     "Granite Manufacturers in Krishnagiri",
     "Granite Exporters in Krishnagiri"

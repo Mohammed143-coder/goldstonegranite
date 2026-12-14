@@ -153,7 +153,7 @@ export function Hero() {
               backgroundImage:
                 "linear-gradient(135deg, #fdeab1 0%, #f6cf7c 35%, #b8802e 70%, #694515 100%)",
             }}
-            className="text-white md:eyebrow-light mb-3 bg-clip-text text-[11px] font-semibold tracking-[0.22em]  md:text-transparent sm:mb-5 sm:text-xs sm:tracking-[0.28em]"
+            className="hidden md:block text-white md:eyebrow-light mb-3 bg-clip-text text-[11px] font-semibold tracking-[0.22em]  md:text-transparent sm:mb-5 sm:text-xs sm:tracking-[0.28em]"
           >
             Jagadevipalayam, Bargur Tk &middot; KRISHNAGIRI
           </p>
@@ -225,7 +225,7 @@ export function Hero() {
           <p
             data-hero-fade
             style={{ transform: "translateY(16px)", opacity: 0 }}
-            className="text-white md:eyebrow-light mt-6 text-[10px] sm:mt-10 lg:hidden"
+            className="text-white font-bold md:eyebrow-light mt-6 text-[10px] sm:mt-10 lg:hidden"
           >
             KRISHNAGIRI • TAMIL NADU
           </p>

@@ -33,8 +33,7 @@ export const business = {
     "S.No.405/1B, Thiruvannamalai Main Road,Jagadevipalayam, Bargur Tk, Krishnagiri Dt. Tamilnadu, India",
   openingHours: [] as string[],
   // Google Maps directions link — region/address query until Place ID is supplied.
-  mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Natural+Stones+Jagadevipalayam+Bargur+Krishnagiri+Tamil+Nadu",
+  mapsUrl:"https://www.google.com/maps/place/GOLDSTONE+GRANITES/@12.4833266,78.3062527,17z/data=!3m1!4b1!4m6!3m5!1s0x3bac4baf39b341eb:0x3cea545a2ddd9c11!8m2!3d12.4833266!4d78.3088276!16s%2Fg%2F11z74yjvkk?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
   serviceArea: [
     "Chennai",
     "Coimbatore",

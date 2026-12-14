@@ -10,7 +10,7 @@ import { PageHero } from "@/components/layout/page-hero";
 export const metadata: Metadata = pageMetadata({
   title: "Contact — Let's Find Your Stone",
   description:
-    "Visit the Natural Stones showroom in Jagadevipalayam, Bargur Taluk, Krishnagiri District, Tamil Nadu, or send an enquiry about granite and natural stone for your project.",
+    "Visit the GoldStone Granites showroom in Jagadevipalayam, Bargur Taluk, Krishnagiri District, Tamil Nadu, or send an enquiry about granite and natural stone for your project.",
   path: "/contact",
 });
 
@@ -143,7 +143,7 @@ export default function ContactPage() {
                       </a>
                     </li>
                   )}
-                  {business.secondaryEmail && (
+                  {/* {business.secondaryEmail && (
                     <li>
                       <a
                         href={`mailto:${business.secondaryEmail}`}
@@ -153,7 +153,7 @@ export default function ContactPage() {
                         {business.secondaryEmail}
                       </a>
                     </li>
-                  )}
+                  )} */}
                 </ul>
               ) : (
                 <p className="mt-3 text-sm leading-relaxed text-stonegray">
@@ -201,7 +201,7 @@ export default function ContactPage() {
               type: "ContactPage",
               title: "Contact — Let's Find Your Stone",
               description:
-                "Visit the Natural Stones showroom in Jagadevipalayam, Bargur Taluk, Krishnagiri District, Tamil Nadu, or send an enquiry about granite and natural stone for your project.",
+                "Visit the GoldStone Granites showroom in Jagadevipalayam, Bargur Taluk, Krishnagiri District, Tamil Nadu, or send an enquiry about granite and natural stone for your project.",
               path: "/contact",
             })
           ),

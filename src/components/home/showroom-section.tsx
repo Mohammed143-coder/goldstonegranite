@@ -48,7 +48,7 @@ export function ShowroomSection() {
         {/* Copy + CTAs */}
         <div>
           <Reveal>
-            <p className="eyebrow">06 — THE SHOWROOM</p>
+            <p className="eyebrow">05 — THE SHOWROOM</p>
             <h2 className="display-2 mt-4 text-4xl text-charcoal/60 sm:text-5xl lg:text-6xl">
               SEE THE STONE.{" "}
               <span className="serif-accent font-medium normal-case">feel</span>{" "}
