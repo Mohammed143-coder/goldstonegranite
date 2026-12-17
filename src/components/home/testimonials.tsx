@@ -90,7 +90,7 @@ export function Testimonials() {
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {TRUST_CARDS.map((card, i) => (
             <Reveal key={card.badge} delay={i * 80}>
-              <article className="flex h-full flex-col justify-between rounded-sm border border-line bg-white p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-sand hover:shadow-md sm:p-8">
+              <article className="flex h-full flex-col justify-between rounded-3xl border border-line bg-white p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-sand hover:shadow-md sm:p-8">
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-ivory px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-charcoal">

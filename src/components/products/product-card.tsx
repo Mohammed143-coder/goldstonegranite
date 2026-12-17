@@ -22,7 +22,7 @@ export function ProductCard({
   return (
     <article
       className={cn(
-        "group overflow-hidden rounded-2xl",
+        "group overflow-hidden rounded-3xl",
         "bg-white/80",
         "shadow-sm",
         "ring-1 ring-black/5",

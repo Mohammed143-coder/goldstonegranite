@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { business, siteUrl } from "@/data/business";
+import { business, siteUrl, SOCIAL_LINKS } from "@/data/business";
 import type { Product } from "@/data/products";
 import { productDisplayName } from "@/lib/product-utils";
 
@@ -120,6 +120,7 @@ export function organizationJsonLd() {
         }
       : {}),
     ...(business.mapsUrl ? { hasMap: business.mapsUrl } : {}),
+    sameAs: SOCIAL_LINKS.map((s) => s.href),
     address: {
       "@type": "PostalAddress",
       streetAddress: business.address,

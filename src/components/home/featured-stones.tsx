@@ -36,9 +36,9 @@ export function FeaturedStones() {
                 href={`/products/${stone.slug}`}
                 data-cursor-label="VIEW STONE"
                 aria-label={`View ${stone.name} granite`}
-                className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze hover:scale-105 transition-all duration-300 ease-in-out "
+                className="group block overflow-hidden rounded-3xl border border-line bg-offwhite transition-all duration-300 ease-in-out hover:scale-105 hover:border-bronze/40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze"
               >
-                <div className="relative aspect-[4/5] overflow-hidden bg-sand ">
+                <div className="relative aspect-[4/5] overflow-hidden bg-sand">
                   <Image
                     src={stone.images[0]}
                     alt={`${stone.name} — ${stone.colour.toLowerCase()} granite slab texture`}
@@ -52,7 +52,7 @@ export function FeaturedStones() {
                     className="absolute inset-0 bg-gradient-to-t from-charcoal/25 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                   />
                 </div>
-                <div className="border-x border-b border-line bg-offwhite p-4 transition-colors duration-300 sm:p-5 group-hover:border-bronze/40">
+                <div className="bg-offwhite p-4 transition-colors duration-300 sm:p-5">
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-charcoal">

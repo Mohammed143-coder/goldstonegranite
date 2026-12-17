@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
-import { business } from "@/data/business";
+import { business, SOCIAL_LINKS, type SocialLink } from "@/data/business";
 // import { colourSwatch } from "@/data/products";
 import { siloPages } from "@/data/silo-pages";
 import { getAvailableColours } from "@/lib/product-utils";
@@ -17,6 +17,39 @@ const nav = [
 ];
 
 const footerGuides = siloPages.slice(0, 5);// Total 11 keyword/guide pages
+
+function SocialIcon({ kind }: { kind: SocialLink["key"] }) {
+  switch (kind) {
+    case "instagram":
+      return (
+        <svg className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+        </svg>
+      );
+    case "facebook":
+      return (
+        <svg className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M13.5 22v-8h2.7l.4-3H13.5V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.5v3h2.8v8h3.2z" />
+        </svg>
+      );
+    case "pinterest":
+      return (
+        <svg className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.2 2C6.8 2 4 5.6 4 9.5c0 1.8.9 4 2.5 4.7.2.1.4 0 .4-.2l.4-1.4c0-.1 0-.3-.1-.4-.5-.6-.9-1.7-.9-2.8 0-2.7 2-5.3 5.5-5.3 3 0 5 2 5 4.8 0 3.2-1.6 5.5-3.7 5.5-1.2 0-2-1-1.7-2.2.3-1.4 1-2.9 1-3.9 0-.9-.5-1.6-1.5-1.6-1.2 0-2.1 1.2-2.1 2.8 0 1 .3 1.7.3 1.7l-1.4 5.8c-.3 1.3-.1 3-.1 3.1 0 .1.2.2.3.1.1-.1 1.4-1.7 1.8-3.2l.7-2.8c.4.7 1.5 1.3 2.6 1.3 3.5 0 6-3.2 6-7.2C19.2 5.2 16.3 2 12.2 2z" />
+        </svg>
+      );
+    case "threads":
+      return (
+        <svg className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.2 2C6.5 2 2.5 6 2.5 12s4 10 9.7 10c4 0 7-1.8 8.3-4.7l-1.9-.8c-1 2.2-3.3 3.5-6.4 3.5-4.5 0-7.6-3.2-7.6-8s3.1-8 7.6-8c4.4 0 7.1 2.8 7.1 7.1 0 2.6-1 4.2-2.6 4.2-1 0-1.6-.6-1.6-1.7V8.4h-2v1.2c-.6-.9-1.6-1.4-2.8-1.4-2.3 0-4 1.8-4 4.3 0 2.5 1.7 4.3 4 4.3 1.3 0 2.3-.5 2.9-1.4.4 1.1 1.4 1.8 2.8 1.8 2.8 0 4.6-2.4 4.6-6.1C21.3 5.6 17.7 2 12.2 2zm-.5 12.9c-1.3 0-2.2-1-2.2-2.4s.9-2.4 2.2-2.4 2.2 1 2.2 2.4-.9 2.4-2.2 2.4z" />
+        </svg>
+      );
+    case "google":
+      return <MapPin className="h-[18px] w-[18px]" aria-hidden="true" />;
+  }
+}
 
 export function Footer() {
   const colours = getAvailableColours().slice(0, 6);
@@ -93,7 +126,7 @@ export function Footer() {
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </p>
-              {(business.phone || business.secondaryPhone) && (
+              {(business.phone) && (
                 <div className="flex items-start gap-2.5">
                   <Phone
                     className="mt-0.5 h-4 w-4 shrink-0 text-sand"
@@ -105,14 +138,14 @@ export function Footer() {
                         {business.phoneDisplay || business.phone}
                       </a>
                     )}
-                    {business.secondaryPhone && (
+                    {/* {business.secondaryPhone && (
                       <a
                         href={`tel:${business.secondaryPhone}`}
                         className="link-underline w-fit"
                       >
                         {business.secondaryPhoneDisplay || business.secondaryPhone}
                       </a>
-                    )}
+                    )} */}
                   </div>
                 </div>
               )}
@@ -242,7 +275,7 @@ export function Footer() {
         </div>
 
         {/* Bottom legal bar */}
-        <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-ivory/10 pb-24 pt-6 text-xs text-ivory/50 sm:flex-row md:pb-8">
+        <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t border-ivory/10 pb-24 pt-6 text-xs text-ivory/50 md:flex-row md:pb-8">
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
             <p>
               © {new Date().getFullYear()} {business.legalName}. All rights
@@ -255,13 +288,32 @@ export function Footer() {
               Privacy Policy
             </Link>
           </div>
+
+          <div
+            aria-label="Social media and Google Maps links"
+            className="flex items-center justify-center gap-2.5"
+          >
+            {SOCIAL_LINKS.map((item) => (
+              <a
+                key={item.key}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={item.ariaLabel}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-ivory/75 transition-colors hover:border-[#D4A24C] hover:text-[#F3D078] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A24C]"
+              >
+                <SocialIcon kind={item.key} />
+              </a>
+            ))}
+          </div>
+
           <a
             href="https://coderzweb.in"
             target="_blank"
             rel="noopener noreferrer"
             className="link-underline transition-colors hover:text-ivory"
           >
-            Crafted with ❤️ by CoderzWeb
+            Crafted with ❤️ By CoderzWeb
           </a>
         </div>
       </div>

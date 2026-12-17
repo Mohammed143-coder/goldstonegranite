@@ -50,7 +50,7 @@ export default async function SiloGuidePage({
   const matchingProducts = getSiloProducts(page);
   const relatedGuides = siloPages
     .filter((p) => p.slug !== page.slug)
-    .slice(0, 3);
+    .slice(4,10);
 
   return (
     <>

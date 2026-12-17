@@ -63,7 +63,7 @@ export function AboutFounder() {
                 </p>
               </div>
 
-              <div className="mt-6 border-t border-line pt-4">
+              {/* <div className="mt-6 border-t border-line pt-4">
                 <p className="flex items-start gap-2 text-xs text-stonegray sm:text-sm">
                   <MapPin
                     aria-hidden
@@ -71,7 +71,7 @@ export function AboutFounder() {
                   />
                   <span>{business.address}</span>
                 </p>
-              </div>
+              </div> */}
             </div>
           </div>
         </Reveal>

@@ -16,9 +16,9 @@ const Toaster = dynamic(() =>
 const WhatsAppWidget = dynamic(() =>
   import("@/components/shared/whatsapp-widget").then((m) => m.WhatsAppWidget)
 );
-const CustomCursor = dynamic(() =>
-  import("@/components/shared/custom-cursor").then((m) => m.CustomCursor)
-);
+// const CustomCursor = dynamic(() =>
+//   import("@/components/shared/custom-cursor").then((m) => m.CustomCursor)
+// );
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -119,7 +119,7 @@ export default function RootLayout({
             Skip to content
           </a>
           <ScrollProgress />
-          <CustomCursor />
+          {/* <CustomCursor /> */}
           <Header />
           <main id="main" className="flex-1">
             {children}

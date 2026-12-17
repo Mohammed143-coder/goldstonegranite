@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
@@ -128,12 +129,20 @@ export function Header() {
           {/* Logo */}
           <Link
             href="/"
-            className="group flex items-baseline gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze"
+            className="group flex shrink-0 items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze"
             aria-label={`${business.legalName} — home`}
           >
+            <Image
+              src="/images/gold-stone-favicon_io/android-chrome-192x192.png"
+              alt=""
+              width={32}
+              height={32}
+              priority
+              className="h-7 w-7 shrink-0 rounded-xl bg-charcoal/90 object-contain p-0.5 ring-1 ring-ivory/20 sm:h-8 sm:w-8"
+            />
             <span
               className={cn(
-                "display-1 text-lg tracking-[0.08em] transition-colors sm:text-xl",
+                "display-1 whitespace-nowrap text-base tracking-[0.08em] transition-colors sm:text-xl",
                 isSolid ? "text-charcoal" : "text-ivory"
               )}
             >

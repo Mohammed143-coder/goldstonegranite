@@ -19,8 +19,8 @@ export const business = {
   // Contact channels — UI hides empty values until populated.
   phone: "+919150650736",
   phoneDisplay: "+91 91506 50736",
-  secondaryPhone: "+919443235106",
-  secondaryPhoneDisplay: "+91 94432 35106",
+  // secondaryPhone: "+919443235106",
+  // secondaryPhoneDisplay: "+91 94432 35106",
   whatsapp: "+919150650736",
   email: "goldstonegranites123@gmail.com",
   // secondaryEmail: "[EMAIL_ADDRESS]",
@@ -70,3 +70,43 @@ export function whatsappUrl(productName?: string): string | null {
     : "Hello GoldStone,\n\nI would like to know about availability and pricing for granite slabs. Checking from website";
   return `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(message)}`;
 }
+
+export interface SocialLink {
+  key: "instagram" | "facebook" | "pinterest" | "threads" | "google";
+  label: string;
+  ariaLabel: string;
+  href: string;
+}
+
+export const SOCIAL_LINKS: readonly SocialLink[] = [
+  {
+    key: "instagram",
+    label: "Instagram",
+    ariaLabel: "Goldstone Granites on Instagram",
+    href: "https://www.instagram.com/goldstone_granites/reels/",
+  },
+  {
+    key: "facebook",
+    label: "Facebook",
+    ariaLabel: "Goldstone Granites on Facebook",
+    href: "https://www.facebook.com/profile.php?id=61589440536782",
+  },
+  {
+    key: "pinterest",
+    label: "Pinterest",
+    ariaLabel: "Goldstone Granites on Pinterest",
+    href: "https://in.pinterest.com/goldstonegranites123/",
+  },
+  {
+    key: "threads",
+    label: "Threads",
+    ariaLabel: "Goldstone Granites on Threads",
+    href: "https://www.threads.com/@goldstone_granites",
+  },
+  {
+    key: "google",
+    label: "Google Maps",
+    ariaLabel: "Goldstone Granites on Google Maps",
+    href: "https://share.google/JlGJ7Rnij0I9lSlPD",
+  },
+] as const;

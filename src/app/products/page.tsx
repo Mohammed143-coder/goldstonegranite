@@ -7,7 +7,7 @@ import {
 } from "@/lib/product-utils";
 import { breadcrumbJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { ProductsExplorer } from "@/components/products/products-explorer";
-import { SectionHeading } from "@/components/shared/section-heading";
+// import { SectionHeading } from "@/components/shared/section-heading";
 import { PageHero } from "@/components/layout/page-hero";
 
 const FindYourStone = dynamic(() =>
@@ -37,7 +37,7 @@ export default function ProductsPage() {
                   Collections.
                 </>
               }
-              description="A granite, marble and natural stone showroom in Jagadevipalayam, Bargur Taluk, Krishnagiri District, Tamil Nadu — built around one idea: stone that defines space."
+              description="A top quality granites, marbles and natural stones showroom in Jagadevipalayam, Bargur Taluk, Krishnagiri District, Tamil Nadu — built around one idea, stone that defines space."
               image="/images/about/arch-01.jpg"
               imageAlt="Natural stone wall with dramatic raking light"
             />

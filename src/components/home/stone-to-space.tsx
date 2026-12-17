@@ -75,7 +75,7 @@ export function StoneToSpace() {
               key={s.word}
               tabIndex={0}
               className={cn(
-                "group relative w-full break-inside-avoid overflow-hidden rounded-xl border border-ivory/10 bg-charcoal/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sand",
+                "group relative w-full break-inside-avoid overflow-hidden rounded-3xl border border-ivory/10 bg-charcoal/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sand",
                 s.aspect
               )}
             >

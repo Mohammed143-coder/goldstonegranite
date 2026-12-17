@@ -200,7 +200,7 @@ export function ProductsExplorer({
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-around">
             {/* Search */}
-            <div className="relative w-full max-w-sm">
+            {/* <div className="relative w-full max-w-sm">
               <Search
                 aria-hidden
                 className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stonegray"
@@ -213,10 +213,10 @@ export function ProductsExplorer({
                 aria-label="Search stones"
                 className="h-11 w-full border border-input bg-white pl-9 pr-3 text-sm text-charcoal outline-none transition-colors placeholder:text-stonegray/70 focus:border-bronze rounded-2xl"
               />
-            </div>
+            </div> */}
 
             {/* Colour chips */}
-            <div
+            {/* <div
               role="group"
               aria-label="Filter by colour"
               className="flex gap-2 overflow-x-auto scrollbar-none"
@@ -250,7 +250,7 @@ export function ProductsExplorer({
                   {c}
                 </button>
               ))}
-            </div>
+            </div> */}
 
             {/* Application filter */}
             {/* <div className="relative shrink-0">

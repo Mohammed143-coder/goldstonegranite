@@ -11,7 +11,7 @@ export interface FaqItem {
   a: string;
 }
 
-export const FAQS: readonly FaqItem[] = [
+export const HOME_FAQS: readonly FaqItem[] = [
   {
     q: "Where is the GoldStone Granites showroom located in Krishnagiri?",
     a: "GoldStone Granites is located at S.No. 405/1B, Thiruvannamalai Main Road, Jagadevipalayam (Jagadevi), Bargur Taluk, Krishnagiri District, Tamil Nadu 635203. Our factory outlet and slab display yard sit directly along the Bargur–Thiruvannamalai highway corridor for walk-in homeowners, architects, and builders.",
@@ -40,12 +40,46 @@ export const FAQS: readonly FaqItem[] = [
     q: "Does GoldStone Granites deliver outside Krishnagiri across South India?",
     a: "Yes. From our Krishnagiri showroom, GoldStone Granites arranges cushioned truck transport across Tamil Nadu, Andhra Pradesh, Karnataka (including Mandya and Shivamogga / Shimoga), Kerala, and Puducherry. Freight schedules and unloading details are confirmed upfront based on site location and order volume.",
   },
+  {
+    q: "Krishnagiri, Bargur or Jagadevi: Where Does Your Granite Come From?",
+    a: "Goldstone Granites operates directly in the Krishnagiri–Bargur granite belt at Jagadevipalayam, Bargur Taluk, Krishnagiri – 635203. We source both local Tamil Nadu granite blocks and selected popular stones from Andhra Pradesh, Karnataka, and North India so you can inspect full slabs in one yard.",
+  },
+  {
+    q: "Granite Manufacturer vs Dealer: Which Should You Buy From and Why?",
+    a: "Buying from a factory-direct yard like Goldstone Granites gives you wider full-slab lot choice, clearer shade grading, and lower markup than a city retail dealer showroom. A local dealer is mainly helpful only when you need one or two tiny cut pieces quickly.",
+  },
+  {
+    q: "What Is the Current Granite Price Per Sq Ft in Chennai?",
+    a: "In Chennai and Krishnagiri markets, common South Indian flooring granites generally start around ₹65–₹90 per sq. ft., while mid-range brown, black, and white varieties typically range around ₹90–₹185+ per sq. ft. Rare colours and thicker specialty finishes cost more, excluding transport, cutting, and laying—request a live quote for exact rates.",
+  },
+  {
+    q: "Where to Buy Cheap Granite in Tamil Nadu Without Losing Quality?",
+    a: "Buying directly from stone yards in the Krishnagiri–Bargur–Hosur granite belt cuts out middleman margins compared to city retail showrooms. Always inspect full slabs in daylight for hairline cracks, even mirror polish, and uniform thickness before loading.",
+  },
+  {
+    q: "20mm or 30mm Granite Slab? Which Thickness Suits Your Kitchen?",
+    a: "20mm is the standard choice for most modern Indian kitchen countertops and modular cabinets because it is strong, lighter to lift, and more budget-friendly. Choose 30mm if your kitchen has heavy unsupported overhangs, a large island counter, or you want a bold thick edge.",
+  },
+  {
+    q: "Which Granite Colour Hides Kitchen Stains Best, Black or Brown?",
+    a: "Both dark colours handle daily Indian cooking well. Deep black stones like Black Galaxy or Black Pearl hide dark oil splashes and turmeric marks easily, while speckled browns like Tan Brown or Coffee Brown hide everyday dust, dry crumbs, and light water spots even better between wipes.",
+  },
+  {
+    q: "Lapotra Granite: Why More Home Owners Choose It for Floors",
+    a: "Lapotra granite has a soft satin sheen with light texture instead of a high-gloss mirror surface. It gives better foot grip when slightly wet, reduces harsh light glare, and hides footprints and everyday dust well on living room floors and staircases.",
+  },
+  {
+    q: "Granite or Tiles: Which One Should You Pick for Your Home Flooring?",
+    a: "Natural granite is denser, lasts for decades under heavy foot traffic, and can be re-polished years later, making it ideal for living rooms, kitchens, stairs, and outdoor steps. Tiles offer uniform printed designs, faster laying, and lower upfront cost for quick renovations or tight budgets.",
+  },
 ] as const;
+
+export const FAQS = HOME_FAQS;
 
 const FAQ_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: FAQS.map((item) => ({
+  mainEntity: HOME_FAQS.map((item) => ({
     "@type": "Question",
     name: item.q,
     acceptedAnswer: {
@@ -115,7 +149,7 @@ export function FaqSection() {
         </div>
 
         <div className="border-t border-line">
-          {FAQS.map((item, i) => {
+          {HOME_FAQS.map((item, i) => {
             const isOpen = openIndex === i;
             const buttonId = `faq-button-${i}`;
             const panelId = `faq-panel-${i}`;
