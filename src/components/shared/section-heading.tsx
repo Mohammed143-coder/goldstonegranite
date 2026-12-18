@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/shared/reveal";
 
 interface SectionHeadingProps {
-  eyebrow: string;
+  // eyebrow?: string;
   title: React.ReactNode;
   description?: string;
   align?: "left" | "center";
@@ -11,7 +11,7 @@ interface SectionHeadingProps {
 }
 
 export function SectionHeading({
-  eyebrow,
+  // eyebrow,
   title,
   description,
   align = "left",
@@ -40,7 +40,7 @@ export function SectionHeading({
             align === "center" && "hidden"
           )}
         />
-        {eyebrow}
+        {/* {eyebrow} */}
       </p>
       <h2
         className={cn(

@@ -113,15 +113,15 @@ export function Hero() {
     <section
       ref={sectionRef}
       aria-label="Goldstone Granites — granite and natural stone showroom"
-      className="grain relative min-h-svh overflow-hidden bg-[#0b0b0a] sm:h-svh sm:min-h-[620px]"
+      className="grain relative min-h-svh overflow-hidden bg-[#0b0b0a] sm:h-[80vh] sm:min-h-0"
     >
       {/* Static black-and-gold Alaska Gold granite hero + gradient vignette */}
       <div
         ref={bgRef}
-        className="absolute inset-0 overflow-hidden will-change-transform"
+        className="absolute inset-x-0 -bottom-[16%] -top-[2%] overflow-hidden will-change-transform"
       >
         <Image
-          src="/images/hero/home-hero.webp"
+          src="/images/hero/goldstone-home-hero.webp"
           alt="Polished Alaska Gold granite slab on an architectural easel in Goldstone Granites' black-and-gold showroom"
           fill
           priority
@@ -143,9 +143,9 @@ export function Hero() {
       <div className="relative flex min-h-svh items-center pt-20 sm:absolute sm:inset-0 sm:min-h-0 sm:items-end sm:pt-0">
         <div
           ref={contentRef}
-          className="mx-auto w-full max-w-[1440px] px-5 pb-24 pt-4 sm:px-8 sm:pb-28 sm:pt-0 lg:pb-32"
+          className="mx-auto w-full max-w-[1440px] px-5 pb-24 pt-4 sm:px-8 sm:pb-16 sm:pt-0 lg:pb-20"
         >
-          <p
+          {/* <p
             data-hero-fade
             style={{
               transform: "translateY(16px)",
@@ -156,9 +156,9 @@ export function Hero() {
             className="hidden md:block text-white md:eyebrow-light mb-3 bg-clip-text text-[11px] font-semibold tracking-[0.22em]  md:text-transparent sm:mb-5 sm:text-xs sm:tracking-[0.28em]"
           >
             Jagadevipalayam, Bargur Tk &middot; KRISHNAGIRI
-          </p>
+          </p> */}
 
-          <h1 className="display-1 text-ivory">
+          {/* <h1 className="display-1 text-ivory">
             <span
               data-hero-line
               style={{ transform: "translateY(16px)" }}
@@ -202,7 +202,7 @@ export function Hero() {
             style={{ transform: "translateY(16px)", opacity: 0 }}
             className="mt-4 max-w-md text-sm leading-relaxed text-white md:text-ivory/90 sm:mt-6 lg:text-base"
           >
-            Goldstone Granite, Krishnagiri's wholesale granite showroom, supplies top notch slabs for homes, interiors, and projects across South India.          </p>
+            Goldstone Granite, Krishnagiri's wholesale granite showroom, supplies top notch slabs for homes, interiors, and projects across South India.</p>
 
           <div
             data-hero-fade
@@ -219,21 +219,21 @@ export function Hero() {
             >
               Request a Quote
             </StoneButton>
-          </div>
+          </div> */}
 
           {/* Mobile location line */}
-          <p
+          {/* <p
             data-hero-fade
             style={{ transform: "translateY(16px)", opacity: 0 }}
             className="text-white font-bold md:eyebrow-light mt-6 text-[10px] sm:mt-10 lg:hidden"
           >
             KRISHNAGIRI • TAMIL NADU
-          </p>
+          </p> */}
         </div>
       </div>
 
       {/* Vertical location tag — desktop */}
-      <div
+      {/* <div
         data-hero-fade
         aria-hidden
         style={{ transform: "translateY(16px)", opacity: 0 }}
@@ -242,7 +242,7 @@ export function Hero() {
         <p className="eyebrow-light text-[10px] tracking-[0.45em] [writing-mode:vertical-rl]">
           KRISHNAGIRI • TAMIL NADU
         </p>
-      </div>
+      </div> */}
 
       {/* Scroll cue */}
       <div
@@ -251,7 +251,7 @@ export function Hero() {
         className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 md:flex"
       >
         <p className="eyebrow-light text-[9px] tracking-[0.4em]">SCROLL</p>
-        <span className="relative block h-12 w-px overflow-hidden bg-ivory/20">
+        <span className="relative block h-12 w-px overflow-hidden bg-ivory/40">
           <span
             ref={cueLineRef}
             className="absolute inset-0 block w-px bg-bronze"

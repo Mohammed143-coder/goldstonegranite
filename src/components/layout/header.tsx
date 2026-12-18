@@ -133,21 +133,21 @@ export function Header() {
             aria-label={`${business.legalName} — home`}
           >
             <Image
-              src="/images/gold-stone-favicon_io/android-chrome-192x192.png"
+              src="/images/hero/goldstone-logo.png"
               alt=""
-              width={32}
-              height={32}
+              width={160}
+              height={90}
               priority
-              className="h-7 w-7 shrink-0 rounded-xl bg-charcoal/90 object-contain p-0.5 ring-1 ring-ivory/20 sm:h-8 sm:w-8"
+              className="h-14 w-auto shrink-0 object-contain sm:h-16 md:h-32"
             />
-            <span
+            {/* <span
               className={cn(
                 "display-1 whitespace-nowrap text-base tracking-[0.08em] transition-colors sm:text-xl",
                 isSolid ? "text-charcoal" : "text-ivory"
               )}
             >
               {business.name}
-            </span>
+            </span> */}
           </Link>
 
           {/* Desktop nav */}

@@ -36,7 +36,7 @@ export default function ContactPage() {
               </>
             }
             description="Send an enquiry, message us on WhatsApp, or visit the showroom — whichever suits you."
-            image="/images/about/arch-01.jpg"
+            image="/images/gallery/kitchen-counter.webp"
             imageAlt="Natural stone wall with dramatic raking light"
           />
       {/* Hero */}

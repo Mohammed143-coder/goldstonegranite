@@ -46,6 +46,12 @@ function SocialIcon({ kind }: { kind: SocialLink["key"] }) {
           <path d="M12.2 2C6.5 2 2.5 6 2.5 12s4 10 9.7 10c4 0 7-1.8 8.3-4.7l-1.9-.8c-1 2.2-3.3 3.5-6.4 3.5-4.5 0-7.6-3.2-7.6-8s3.1-8 7.6-8c4.4 0 7.1 2.8 7.1 7.1 0 2.6-1 4.2-2.6 4.2-1 0-1.6-.6-1.6-1.7V8.4h-2v1.2c-.6-.9-1.6-1.4-2.8-1.4-2.3 0-4 1.8-4 4.3 0 2.5 1.7 4.3 4 4.3 1.3 0 2.3-.5 2.9-1.4.4 1.1 1.4 1.8 2.8 1.8 2.8 0 4.6-2.4 4.6-6.1C21.3 5.6 17.7 2 12.2 2zm-.5 12.9c-1.3 0-2.2-1-2.2-2.4s.9-2.4 2.2-2.4 2.2 1 2.2 2.4-.9 2.4-2.2 2.4z" />
         </svg>
       );
+    case "youtube":
+      return (
+        <svg className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
+        </svg>
+      );
     case "google":
       return <MapPin className="h-[18px] w-[18px]" aria-hidden="true" />;
   }
@@ -138,14 +144,14 @@ export function Footer() {
                         {business.phoneDisplay || business.phone}
                       </a>
                     )}
-                    {/* {business.secondaryPhone && (
+                    {business.secondaryPhone && (
                       <a
                         href={`tel:${business.secondaryPhone}`}
                         className="link-underline w-fit"
                       >
                         {business.secondaryPhoneDisplay || business.secondaryPhone}
                       </a>
-                    )} */}
+                    )}
                   </div>
                 </div>
               )}

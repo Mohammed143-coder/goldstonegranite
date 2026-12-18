@@ -199,7 +199,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <section className="border-t border-line bg-ivory py-16 sm:py-24">
         <div className="mx-auto px-5 sm:px-8">
           <SectionHeading
-            eyebrow="RELATED STONES"
+            // eyebrow="RELATED STONES"
             title="YOU MAY ALSO LIKE."
           />
           <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">

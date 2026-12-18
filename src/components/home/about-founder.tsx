@@ -18,7 +18,7 @@ export function AboutFounder() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
         <Reveal>
           <SectionHeading
-            eyebrow="08 — THE FOUNDER"
+            // eyebrow="08 — THE FOUNDER"
             title={
               <span id="about-founder-heading">
                 BUILT FROM{" "}
@@ -47,11 +47,8 @@ export function AboutFounder() {
 
             {/* Right — Founder statement + right-aligned signature */}
             <div className="flex flex-1 flex-col">
-              <p className="text-base leading-relaxed text-stonegray sm:text-lg">
-                &ldquo;Our principle has never changed: stand behind every
-                block, show the full slab under honest daylight, and treat every
-                homeowner, architect, and contractor with straight-talking
-                care.&rdquo;
+              <p className="text-base leading-relaxed text-stonegray sm:text-lg max-w-4xl">
+                &ldquo;25+ years of granite expertise, we treat every slab as a promise that lasts for generations. Homeowners, architects, and builders trust us for full-slab daylight viewing, fair pricing, and dependable guidance from yard to site.&rdquo;
               </p>
 
               <div className="mt-6 flex flex-col items-end text-right">

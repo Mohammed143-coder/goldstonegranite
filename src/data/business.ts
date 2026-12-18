@@ -19,8 +19,8 @@ export const business = {
   // Contact channels — UI hides empty values until populated.
   phone: "+919150650736",
   phoneDisplay: "+91 91506 50736",
-  // secondaryPhone: "+919443235106",
-  // secondaryPhoneDisplay: "+91 94432 35106",
+  secondaryPhone: "+919443235016",
+  secondaryPhoneDisplay: "+91 94432 35016",
   whatsapp: "+919150650736",
   email: "goldstonegranites123@gmail.com",
   // secondaryEmail: "[EMAIL_ADDRESS]",
@@ -30,7 +30,7 @@ export const business = {
     role: "Managing Director",
   },
   address:
-    "S.No.405/1B, Thiruvannamalai Main Road,Jagadevipalayam, Bargur Tk, Krishnagiri Dt. Tamilnadu, India",
+    "Thiruvannamalai Main Road, Jagadevipalayam, Bargur Tk, Krishnagiri Dt. Tamilnadu, India",
   openingHours: [] as string[],
   // Google Maps directions link — region/address query until Place ID is supplied.
   mapsUrl:"https://www.google.com/maps/place/GOLDSTONE+GRANITES/@12.4833266,78.3062527,17z/data=!3m1!4b1!4m6!3m5!1s0x3bac4baf39b341eb:0x3cea545a2ddd9c11!8m2!3d12.4833266!4d78.3088276!16s%2Fg%2F11z74yjvkk?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
@@ -72,13 +72,19 @@ export function whatsappUrl(productName?: string): string | null {
 }
 
 export interface SocialLink {
-  key: "instagram" | "facebook" | "pinterest" | "threads" | "google";
+  key: "youtube"| "instagram" | "facebook" | "google" | "pinterest" | "threads"  ;
   label: string;
   ariaLabel: string;
   href: string;
 }
 
 export const SOCIAL_LINKS: readonly SocialLink[] = [
+  {
+    key: "youtube",
+    label: "YouTube",
+    ariaLabel: "Goldstone Granites on YouTube",
+    href: "https://www.youtube.com/@Goldstone_Granites",
+  },
   {
     key: "instagram",
     label: "Instagram",
@@ -92,6 +98,12 @@ export const SOCIAL_LINKS: readonly SocialLink[] = [
     href: "https://www.facebook.com/profile.php?id=61589440536782",
   },
   {
+    key: "google",
+    label: "Google Maps",
+    ariaLabel: "Goldstone Granites on Google Maps",
+    href: "https://share.google/JlGJ7Rnij0I9lSlPD",
+  },
+  {
     key: "pinterest",
     label: "Pinterest",
     ariaLabel: "Goldstone Granites on Pinterest",
@@ -103,10 +115,6 @@ export const SOCIAL_LINKS: readonly SocialLink[] = [
     ariaLabel: "Goldstone Granites on Threads",
     href: "https://www.threads.com/@goldstone_granites",
   },
-  {
-    key: "google",
-    label: "Google Maps",
-    ariaLabel: "Goldstone Granites on Google Maps",
-    href: "https://share.google/JlGJ7Rnij0I9lSlPD",
-  },
+  
+  
 ] as const;

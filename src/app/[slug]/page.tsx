@@ -66,7 +66,7 @@ export default async function SiloGuidePage({
       <section className="bg-offwhite py-20 sm:py-28">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
           <SectionHeading
-            eyebrow="Overview"
+            // eyebrow="Overview"
             title="HOW WE HELP YOU CHOOSE."
           />
           <div className="mt-12 grid gap-8 md:grid-cols-3">
@@ -105,7 +105,7 @@ export default async function SiloGuidePage({
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
-              eyebrow="Selected Varieties"
+              // eyebrow="Selected Varieties"
               title="STONES TO EXPLORE."
             />
             <StoneLink href="/products" variant="outline" withArrow>

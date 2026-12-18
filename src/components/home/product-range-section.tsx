@@ -38,7 +38,7 @@ export function ProductRangeSection() {
       <div className="mx-auto max-w-[100vw] px-5 sm:px-8 ">
         <SectionHeading
           align="center"
-          eyebrow="02 — OUR PRODUCT RANGE"
+          // eyebrow="02 — OUR PRODUCT RANGE"
           title={
             <span id="product-range-heading">
               OUR PRODUCT{" "}

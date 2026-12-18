@@ -18,7 +18,7 @@ export function FeaturedStones() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHeading
-            eyebrow="03 — SELECTED"
+            // eyebrow="03 — SELECTED"
             title="SELECTED STONES."
             description="A cross-section of the yard — popular granites across the palette, each chosen slab by slab."
           />
@@ -36,16 +36,16 @@ export function FeaturedStones() {
                 href={`/products/${stone.slug}`}
                 data-cursor-label="VIEW STONE"
                 aria-label={`View ${stone.name} granite`}
-                className="group block overflow-hidden rounded-3xl border border-line bg-offwhite transition-all duration-300 ease-in-out hover:scale-105 hover:border-bronze/40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze"
+                className="group block overflow-hidden rounded-3xl border border-line bg-offwhite transition-colors duration-300 ease-in-out hover:border-bronze/40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze"
               >
-                <div className="relative aspect-[4/5] overflow-hidden bg-sand">
+                <div className="relative aspect-[4/3] overflow-hidden bg-[#F4F2EE] p-2">
                   <Image
                     src={stone.images[0]}
                     alt={`${stone.name} — ${stone.colour.toLowerCase()} granite slab texture`}
                     fill
                     quality={75}
                     sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    className="object-contain object-center"
                   />
                   <div
                     aria-hidden

@@ -38,7 +38,7 @@ export function ProductCard({
         className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze"
       >
         {/* Image */}
-        <div className="relative aspect-[4/5] overflow-hidden bg-sand">
+        <div className="relative aspect-[4/3] overflow-hidden bg-[#F4F2EE] p-2">
           <Image
             src={product.images[0]}
             alt={
@@ -48,13 +48,7 @@ export function ProductCard({
             fill
             sizes="(min-width: 1280px) 25vw, (min-width: 640px) 45vw, 340px"
             quality={70}
-            className={cn(
-              "object-cover",
-              "transition-transform duration-700 ease-out",
-              "group-hover:scale-[1.04]",
-              "motion-reduce:transition-none",
-              "motion-reduce:group-hover:scale-100"
-            )}
+            className="object-contain object-center"
           />
 
           {/* Subtle image overlay */}

@@ -20,14 +20,15 @@ interface SlabViewerProps {
 }
 
 /**
- * Square slab viewer with ref-driven desktop 2× cursor-lens grain inspection
- * and click/tap Lightbox fallback on all devices.
+ * Uncropped studio-framed slab viewer with ref-driven desktop 2× cursor-lens
+ * grain inspection (mapped to actual painted image bounds) and Lightbox fallback.
  */
 export function SlabViewer({ images, alt, name }: SlabViewerProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const containerRef = useRef<HTMLButtonElement>(null);
   const lensRef = useRef<HTMLDivElement>(null);
+  const naturalRef = useRef<{ w: number; h: number } | null>(null);
 
   const currentSrc = images[activeIndex] ?? images[0];
 
@@ -39,14 +40,35 @@ export function SlabViewer({ images, alt, name }: SlabViewerProps) {
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
 
-    const maxX = rect.width * ZOOM - LENS_SIZE;
-    const maxY = rect.height * ZOOM - LENS_SIZE;
-    const bx = Math.min(0, Math.max(-maxX, LENS_SIZE / 2 - x * ZOOM));
-    const by = Math.min(0, Math.max(-maxY, LENS_SIZE / 2 - y * ZOOM));
+    // Compute exact rendered image bounds inside the object-contain container.
+    const nat = naturalRef.current;
+    let imgW = rect.width;
+    let imgH = rect.height;
+    let offX = 0;
+    let offY = 0;
+    if (nat && nat.w > 0 && nat.h > 0) {
+      const scale = Math.min(rect.width / nat.w, rect.height / nat.h);
+      imgW = nat.w * scale;
+      imgH = nat.h * scale;
+      offX = (rect.width - imgW) / 2;
+      offY = (rect.height - imgH) / 2;
+    }
+
+    const ix = x - offX;
+    const iy = y - offY;
+    if (ix < 0 || ix > imgW || iy < 0 || iy > imgH) {
+      lens.style.opacity = "0";
+      return;
+    }
+
+    const maxX = Math.max(0, imgW * ZOOM - LENS_SIZE);
+    const maxY = Math.max(0, imgH * ZOOM - LENS_SIZE);
+    const bx = Math.min(0, Math.max(-maxX, LENS_SIZE / 2 - ix * ZOOM));
+    const by = Math.min(0, Math.max(-maxY, LENS_SIZE / 2 - iy * ZOOM));
 
     lens.style.opacity = "1";
     lens.style.backgroundImage = `url("${currentSrc}")`;
-    lens.style.backgroundSize = `${rect.width * ZOOM}px ${rect.height * ZOOM}px`;
+    lens.style.backgroundSize = `${imgW * ZOOM}px ${imgH * ZOOM}px`;
     lens.style.transform = `translate(${x - LENS_SIZE / 2}px, ${y - LENS_SIZE / 2}px)`;
     lens.style.backgroundPosition = `${bx}px ${by}px`;
   }
@@ -73,7 +95,7 @@ export function SlabViewer({ images, alt, name }: SlabViewerProps) {
         onMouseLeave={handleLeave}
         data-cursor-label="INSPECT"
         aria-label={`Inspect mineral grain — ${name}, click to open full view`}
-        className="relative block aspect-square w-full cursor-zoom-in overflow-hidden border border-line bg-[#111] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze"
+        className="relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden border border-line bg-[#F7F6F3] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze"
       >
         <Image
           key={currentSrc}
@@ -83,7 +105,13 @@ export function SlabViewer({ images, alt, name }: SlabViewerProps) {
           priority
           fetchPriority="high"
           sizes="(max-width: 1024px) 100vw, 560px"
-          className="object-cover"
+          onLoad={(e) => {
+            naturalRef.current = {
+              w: e.currentTarget.naturalWidth,
+              h: e.currentTarget.naturalHeight,
+            };
+          }}
+          className="object-contain object-center"
         />
 
         {/* Desktop 2× cursor-tracking lens (ref-driven — zero re-renders on move) */}
@@ -115,11 +143,14 @@ export function SlabViewer({ images, alt, name }: SlabViewerProps) {
             <button
               key={src}
               type="button"
-              onClick={() => setActiveIndex(idx)}
+              onClick={() => {
+                naturalRef.current = null;
+                setActiveIndex(idx);
+              }}
               aria-label={`View ${name} image ${idx + 1}`}
               aria-pressed={activeIndex === idx}
               className={cn(
-                "relative h-16 w-16 overflow-hidden border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze",
+                "relative h-16 w-16 overflow-hidden border bg-[#F7F6F3] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze",
                 activeIndex === idx
                   ? "border-bronze ring-1 ring-bronze"
                   : "border-line opacity-75 hover:opacity-100"
@@ -130,7 +161,7 @@ export function SlabViewer({ images, alt, name }: SlabViewerProps) {
                 alt=""
                 fill
                 sizes="64px"
-                className="object-cover"
+                className="object-contain object-center"
               />
             </button>
           ))}
