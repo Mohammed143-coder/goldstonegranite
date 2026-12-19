@@ -116,7 +116,7 @@ export function Header() {
         className={cn(
           "fixed inset-x-0 top-0 z-[70] transition-all duration-500",
           isSolid
-            ? "border-b border-line/80 bg-offwhite/95 shadow-[0_1px_24px_rgba(28,28,26,0.06)] backdrop-blur-md"
+            ? "border-b border-line/80 bg-offwhite/90 shadow-[0_1px_24px_rgba(28,28,26,0.06)] backdrop-blur-md"
             : "bg-transparent"
         )}
       >
@@ -126,28 +126,34 @@ export function Header() {
             isSolid ? "h-16" : "h-20"
           )}
         >
-          {/* Logo */}
+          {/* Logo — white on dark hero, gold on scrolled/solid light bar */}
           <Link
             href="/"
-            className="group flex shrink-0 items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze"
+            className="group relative flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bronze"
             aria-label={`${business.legalName} — home`}
           >
             <Image
               src="/images/hero/goldstone-logo.png"
-              alt=""
+              alt={`${business.legalName} logo`}
               width={160}
               height={90}
               priority
-              className="h-14 w-auto shrink-0 object-contain sm:h-16 md:h-32"
-            />
-            {/* <span
               className={cn(
-                "display-1 whitespace-nowrap text-base tracking-[0.08em] transition-colors sm:text-xl",
-                isSolid ? "text-charcoal" : "text-ivory"
+                "h-14 w-auto shrink-0 object-contain transition-opacity duration-300 sm:h-16 md:h-28",
+                isSolid ? "pointer-events-none opacity-0" : "opacity-100"
               )}
-            >
-              {business.name}
-            </span> */}
+            />
+            <Image
+              src="/images/hero/goldstone-gold.png"
+              alt={`${business.legalName} logo`}
+              width={160}
+              height={55}
+              priority
+              className={cn(
+                "pointer-events-none absolute left-0 top-1/2 h-9 w-auto -translate-y-1/2 object-contain transition-opacity duration-300 sm:h-10 md:h-12",
+                isSolid ? "opacity-100" : "opacity-0"
+              )}
+            />
           </Link>
 
           {/* Desktop nav */}

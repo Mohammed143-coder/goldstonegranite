@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
 
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { StoneButton, StoneLink } from "@/components/shared/stone-button";
@@ -113,23 +112,26 @@ export function Hero() {
     <section
       ref={sectionRef}
       aria-label="Goldstone Granites — granite and natural stone showroom"
-      className="grain relative min-h-svh overflow-hidden bg-[#0b0b0a] sm:h-[80vh] sm:min-h-0"
+      className="grain relative min-h-svh overflow-hidden bg-[#0b0b0a] sm:h-[83vh] sm:min-h-0"
     >
-      {/* Static black-and-gold Alaska Gold granite hero + gradient vignette */}
+      {/* Responsive hero artwork: dedicated portrait slab on mobile (<768px), widescreen on md+ */}
       <div
         ref={bgRef}
         className="absolute inset-x-0 -bottom-[16%] -top-[2%] overflow-hidden will-change-transform"
       >
-        <Image
-          src="/images/hero/goldstone-home-hero.webp"
-          alt="Polished Alaska Gold granite slab on an architectural easel in Goldstone Granites' black-and-gold showroom"
-          fill
-          priority
-          fetchPriority="high"
-          quality={75}
-          sizes="100vw"
-          className="object-cover object-[72%_center] sm:object-center"
-        />
+        <picture className="block h-full w-full">
+          <source
+            media="(min-width: 768px)"
+            srcSet="/images/hero/goldstone-home-hero.webp"
+          />
+          <img
+            src="/images/hero/mobile-hero.webp"
+            alt="Polished Alaska Gold granite slab on an architectural easel in Goldstone Granites' black-and-gold showroom"
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full object-cover object-center"
+          />
+        </picture>
 
         {/* Soft black-and-gold vignette overlays for crisp text contrast */}
         {/* <div
