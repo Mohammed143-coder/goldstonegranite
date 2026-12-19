@@ -123,7 +123,7 @@ export function Header() {
         <div
           className={cn(
             "mx-auto flex max-w-[1440px] items-center justify-between px-5 transition-all duration-500 sm:px-8",
-            isSolid ? "h-16" : "h-20"
+            isSolid ? "h-18" : "h-20"
           )}
         >
           {/* Logo — white on dark hero, gold on scrolled/solid light bar */}
