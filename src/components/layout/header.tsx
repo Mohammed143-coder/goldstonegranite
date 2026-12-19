@@ -139,7 +139,7 @@ export function Header() {
               height={90}
               priority
               className={cn(
-                "h-14 w-auto shrink-0 object-contain transition-opacity duration-300 sm:h-16 md:h-28",
+                "h-24 w-auto shrink-0 object-contain transition-opacity duration-300 md:h-28",
                 isSolid ? "pointer-events-none opacity-0" : "opacity-100"
               )}
             />

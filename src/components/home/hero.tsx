@@ -23,6 +23,8 @@ export function Hero() {
     const section = sectionRef.current;
     if (!section) return;
 
+    let mm: gsap.MatchMedia | undefined;
+
     const ctx = gsap.context(() => {
       const reduced = prefersReducedMotion();
 
@@ -71,16 +73,19 @@ export function Hero() {
         );
       }
 
-      // ── Scroll parallax (scrub, transform only) ────────────────
-      gsap.to(bgRef.current, {
-        yPercent: -12,
-        ease: "none",
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
+      // ── Scroll parallax (scrub, transform only; bg parallax desktop-only so mobile inset-0 never exposes bottom gap) ──
+      mm = gsap.matchMedia();
+      mm.add("(min-width: 768px)", () => {
+        gsap.to(bgRef.current, {
+          yPercent: -12,
+          ease: "none",
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
       });
       gsap.to(contentRef.current, {
         yPercent: 25,
@@ -105,7 +110,10 @@ export function Hero() {
       });
     }, section);
 
-    return () => ctx.revert();
+    return () => {
+      mm?.revert();
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -117,7 +125,7 @@ export function Hero() {
       {/* Responsive hero artwork: dedicated portrait slab on mobile (<768px), widescreen on md+ */}
       <div
         ref={bgRef}
-        className="absolute inset-x-0 -bottom-[16%] -top-[2%] overflow-hidden will-change-transform"
+        className="absolute inset-0 overflow-hidden bg-gradient-to-b from-[#523716] via-[#7c5925] to-[#16120c] will-change-transform md:inset-x-0 md:-bottom-[16%] md:-top-[2%] md:bg-none"
       >
         <picture className="block h-full w-full">
           <source
@@ -129,7 +137,7 @@ export function Hero() {
             alt="Polished Alaska Gold granite slab on an architectural easel in Goldstone Granites' black-and-gold showroom"
             fetchPriority="high"
             decoding="async"
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full object-cover md:object-cover md:px-0"
           />
         </picture>
 
