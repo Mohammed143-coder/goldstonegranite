@@ -35,7 +35,7 @@ export default function ContactPage() {
                 stones.
               </>
             }
-            description="Send an enquiry, message us on WhatsApp, or visit the showroom — whichever suits you."
+            description="Send an enquiry, message us on WhatsApp, or visit us at our showroom, whichever suits you."
             image="/images/gallery/kitchen-counter.webp"
             imageAlt="Natural stone wall with dramatic raking light"
           />

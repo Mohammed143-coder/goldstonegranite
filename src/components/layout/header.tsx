@@ -133,7 +133,7 @@ export function Header() {
             aria-label={`${business.legalName} — home`}
           >
             <Image
-              src="/images/hero/goldstone-logo.png"
+              src="/images/hero/goldstone-big-logo.png"
               alt={`${business.legalName} logo`}
               width={160}
               height={90}
@@ -144,7 +144,7 @@ export function Header() {
               )}
             />
             <Image
-              src="/images/hero/goldstone-gold.png"
+              src="/images/hero/goldstone-gold-logo.png"
               alt={`${business.legalName} logo`}
               width={160}
               height={55}

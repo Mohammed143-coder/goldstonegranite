@@ -38,7 +38,7 @@ export default function ProductsPage() {
                 </>
               }
               description="A top quality granites, marbles and natural stones showroom in Jagadevipalayam, Bargur Taluk, Krishnagiri District, Tamil Nadu — built around one idea, stone that defines space."
-              image="/images/about/arch-01.jpg"
+              image="/images/gallery/stone-gallery.avif"
               imageAlt="Natural stone wall with dramatic raking light"
             />
       

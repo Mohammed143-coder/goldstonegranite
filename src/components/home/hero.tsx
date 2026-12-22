@@ -77,7 +77,7 @@ export function Hero() {
       mm = gsap.matchMedia();
       mm.add("(min-width: 768px)", () => {
         gsap.to(bgRef.current, {
-          yPercent: -12,
+          yPercent: -5,
           ease: "none",
           scrollTrigger: {
             trigger: section,
@@ -120,24 +120,24 @@ export function Hero() {
     <section
       ref={sectionRef}
       aria-label="Goldstone Granites — granite and natural stone showroom"
-      className="grain relative min-h-svh overflow-hidden bg-[#0b0b0a] sm:h-[80vh] md:h-[83vh] sm:min-h-0"
+      className="grain relative aspect-[9/16] w-full overflow-hidden bg-[#0b0b0a] md:aspect-auto md:h-[83vh]"
     >
       {/* Responsive hero artwork: dedicated portrait slab on mobile (<768px), widescreen on md+ */}
       <div
         ref={bgRef}
-        className="absolute inset-0 overflow-hidden bg-gradient-to-b from-[#523716] via-[#7c5925] to-[#16120c] will-change-transform md:inset-x-0 md:-bottom-[16%] md:-top-[2%] md:bg-none"
+        className="absolute inset-0 overflow-hidden will-change-transform md:inset-x-0 md:-top-[8%] md:-bottom-[6%]"
       >
         <picture className="block h-full w-full">
           <source
             media="(min-width: 768px)"
-            srcSet="/images/hero/goldstone-home-hero.webp"
+            srcSet="/images/hero/home-hero.webp"
           />
           <img
-            src="/images/hero/mobile-hero.webp"
+            src="/images/hero/home-hero-mobile.webp"
             alt="Polished Alaska Gold granite slab on an architectural easel in Goldstone Granites' black-and-gold showroom"
             fetchPriority="high"
             decoding="async"
-            className="h-full w-full object-cover md:object-cover md:px-0"
+            className="h-full w-full object-cover object-center md:object-contain lg:object-cover lg:object-[center_72%]"
           />
         </picture>
 
@@ -149,8 +149,8 @@ export function Hero() {
         
       </div>
 
-      {/* Content — centered on mobile for balanced clearance; bottom-left on sm+ */}
-      <div className="relative flex min-h-svh items-center pt-20 sm:absolute sm:inset-0 sm:min-h-0 sm:items-end sm:pt-0">
+      {/* Content — centered on mobile; bottom-left on md+ */}
+      <div className="absolute inset-0 flex items-center pt-20 md:items-end md:pt-0">
         <div
           ref={contentRef}
           className="mx-auto w-full max-w-[1440px] px-5 pb-24 pt-4 sm:px-8 sm:pb-16 sm:pt-0 lg:pb-20"
