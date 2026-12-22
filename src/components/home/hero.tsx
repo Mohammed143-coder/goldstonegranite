@@ -75,7 +75,7 @@ export function Hero() {
 
       // ── Scroll parallax (scrub, transform only; bg parallax desktop-only so mobile inset-0 never exposes bottom gap) ──
       mm = gsap.matchMedia();
-      mm.add("(min-width: 768px)", () => {
+      mm.add("(min-width: 1024px)", () => {
         gsap.to(bgRef.current, {
           yPercent: -5,
           ease: "none",
@@ -120,16 +120,16 @@ export function Hero() {
     <section
       ref={sectionRef}
       aria-label="Goldstone Granites — granite and natural stone showroom"
-      className="grain relative aspect-[9/16] w-full overflow-hidden bg-[#0b0b0a] md:aspect-auto md:h-[83vh]"
+      className="grain relative aspect-[9/16] w-full overflow-hidden bg-[#0b0b0a] md:aspect-auto md:h-[88svh] lg:h-[83vh]"
     >
       {/* Responsive hero artwork: dedicated portrait slab on mobile (<768px), widescreen on md+ */}
       <div
         ref={bgRef}
-        className="absolute inset-0 overflow-hidden will-change-transform md:inset-x-0 md:-top-[8%] md:-bottom-[6%]"
+        className="absolute inset-0 overflow-hidden will-change-transform lg:inset-x-0 lg:-top-[8%] lg:-bottom-[6%]"
       >
         <picture className="block h-full w-full">
           <source
-            media="(min-width: 768px)"
+            media="(min-width: 1024px)"
             srcSet="/images/hero/home-hero.webp"
           />
           <img
@@ -137,7 +137,7 @@ export function Hero() {
             alt="Polished Alaska Gold granite slab on an architectural easel in Goldstone Granites' black-and-gold showroom"
             fetchPriority="high"
             decoding="async"
-            className="h-full w-full object-cover object-center md:object-contain lg:object-cover lg:object-[center_72%]"
+            className="h-full w-full object-cover object-center md:object-[center_40%] lg:object-[center_72%]"
           />
         </picture>
 
@@ -150,7 +150,7 @@ export function Hero() {
       </div>
 
       {/* Content — centered on mobile; bottom-left on md+ */}
-      <div className="absolute inset-0 flex items-center pt-20 md:items-end md:pt-0">
+      <div className="absolute inset-0 flex items-center pt-20 lg:items-end lg:pt-0">
         <div
           ref={contentRef}
           className="mx-auto w-full max-w-[1440px] px-5 pb-24 pt-4 sm:px-8 sm:pb-16 sm:pt-0 lg:pb-20"

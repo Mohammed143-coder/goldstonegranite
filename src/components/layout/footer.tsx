@@ -273,7 +273,7 @@ export function Footer() {
           className="mt-16 select-none overflow-hidden text-center"
         >
           <p
-            className="display-1 whitespace-nowrap text-[13.5vw] font-semibold leading-[0.88] tracking-[0.04em] text-transparent"
+            className="display-1 whitespace-nowrap text-[clamp(2.75rem,13vw,11.5rem)] font-semibold leading-[0.88] tracking-[0.04em] text-transparent"
             style={{ WebkitTextStroke: "1px rgba(245, 241, 234, 0.14)" }}
           >
             Goldstone

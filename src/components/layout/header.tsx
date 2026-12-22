@@ -157,7 +157,7 @@ export function Header() {
           </Link>
 
           {/* Desktop nav */}
-          <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
             {nav.map((item) => {
               const active =
                 item.href === "/"
@@ -322,7 +322,7 @@ export function Header() {
             <NavSearch scrolled={isSolid} menuOpen={menuOpen} />
             <button
               className={cn(
-                "flex h-11 w-11 items-center justify-center md:hidden",
+                "flex h-11 w-11 items-center justify-center lg:hidden",
                 isSolid ? "text-charcoal" : "text-ivory"
               )}
               onClick={() => setMenuOpen((v) => !v)}
@@ -338,7 +338,7 @@ export function Header() {
       {/* Mobile menu — rendered outside <header> so backdrop-blur doesn't trap fixed positioning */}
       <div
         className={cn(
-          "fixed inset-x-0 top-16 bottom-0 z-[65] flex flex-col overflow-y-auto bg-offwhite transition-all duration-400 md:hidden",
+          "fixed inset-x-0 top-16 bottom-0 z-[65] flex flex-col overflow-y-auto bg-offwhite transition-all duration-400 lg:hidden",
           menuOpen
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-2 opacity-0"
