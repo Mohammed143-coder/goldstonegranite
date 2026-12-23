@@ -120,7 +120,7 @@ export function Hero() {
     <section
       ref={sectionRef}
       aria-label="Goldstone Granites — granite and natural stone showroom"
-      className="grain relative aspect-[9/16] w-full overflow-hidden bg-[#0b0b0a] lg:aspect-auto lg:h-[83vh]"
+      className="grain relative aspect-[9/16] w-full overflow-hidden bg-[#0b0b0a] md:-mt-28 lg:mt-0 lg:aspect-auto lg:h-[83vh]"
     >
       {/* Responsive hero artwork: dedicated portrait slab on mobile (<768px), widescreen on md+ */}
       <div
