@@ -125,7 +125,7 @@ export function Hero() {
       {/* Responsive hero artwork: dedicated portrait slab on mobile (<768px), widescreen on md+ */}
       <div
         ref={bgRef}
-        className="absolute inset-0 overflow-hidden will-change-transform lg:inset-x-0 lg:-top-[14%] lg:-bottom-[6%] xl:inset-x-0 2xl:-top-[6%] 2xl:-bottom-[6%]"
+        className="absolute inset-0 overflow-hidden will-change-transform lg:inset-x-0 lg:-top-[14%] lg:-bottom-[6%] xl:inset-x-0 2xl:-top-[10%] 2xl:-bottom-[6%]"
       >
         <picture className="block h-full w-full">
           <source
