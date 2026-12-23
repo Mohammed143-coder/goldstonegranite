@@ -15,7 +15,7 @@ import { AboutFounder } from "@/components/home/about-founder";
 import { HowWeWork } from "@/components/home/how-we-work";
 import { Testimonials } from "@/components/home/testimonials";
 import { FaqSection } from "@/components/home/faq-section";
-import { FinalCta } from "@/components/home/final-cta";
+// import { FinalCta } from "@/components/home/final-cta";
 
 export const metadata: Metadata = pageMetadata({
   title: "Stone That Defines Space — Granite & Natural Stone Showroom",

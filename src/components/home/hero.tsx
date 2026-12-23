@@ -120,12 +120,12 @@ export function Hero() {
     <section
       ref={sectionRef}
       aria-label="Goldstone Granites — granite and natural stone showroom"
-      className="grain relative aspect-[9/16] w-full overflow-hidden bg-[#0b0b0a] md:aspect-auto md:h-[88svh] lg:h-[83vh]"
+      className="grain relative aspect-[9/16] w-full overflow-hidden bg-[#0b0b0a] lg:aspect-auto lg:h-[83vh]"
     >
       {/* Responsive hero artwork: dedicated portrait slab on mobile (<768px), widescreen on md+ */}
       <div
         ref={bgRef}
-        className="absolute inset-0 overflow-hidden will-change-transform lg:inset-x-0 lg:-top-[8%] lg:-bottom-[6%]"
+        className="absolute inset-0 overflow-hidden will-change-transform lg:inset-x-0 lg:-top-[14%] lg:-bottom-[6%] xl:inset-x-0 2xl:-top-[6%] 2xl:-bottom-[6%]"
       >
         <picture className="block h-full w-full">
           <source
@@ -137,7 +137,7 @@ export function Hero() {
             alt="Polished Alaska Gold granite slab on an architectural easel in Goldstone Granites' black-and-gold showroom"
             fetchPriority="high"
             decoding="async"
-            className="h-full w-full object-cover object-center md:object-[center_40%] lg:object-[center_72%]"
+            className="h-full w-full object-cover object-center lg:object-[center_58%] 2xl:object-[center_30%]"
           />
         </picture>
 
